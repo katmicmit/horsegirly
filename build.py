@@ -1,8 +1,10 @@
 """Builds index.html (the homepage), sires.html, stables.html, quarterish.html (served at /sires, /stables and /quarterish) and sitemap.xml from the design file: python3 build.py path/to/ArrivalsBoard.dc.html
-Then run: node prerender.cjs, which adds a plain copy of each page for search engines."""
+With a second folder, python3 build.py design.dc.html ../quarterish, Quarterish becomes its own website there, at quarterish.com, and quarterish.html here only forwards to it.
+Then run: node prerender.cjs in each folder, which adds a plain copy of each page for search engines."""
 import datetime, json, re, sys
 
-SITE = 'https://horsegirly.com/'
+SITE, NEWS = 'https://horsegirly.com/', 'https://quarterish.com/'
+SPLIT = sys.argv[2] if len(sys.argv) > 2 else ''
 source = open(sys.argv[1], encoding='utf8').read()
 # The page titles live in the design file, which also uses them when someone moves between pages.
 titles = dict(re.findall(r"(home|sires|stables|quarterish): '([^']*)'", re.search(r'const TITLES = \{(.*?)\};', source)[1]))
@@ -27,26 +29,31 @@ def swap(pattern, new):
 
 for name, file, path, short, about in PAGES:
     s = source
-    swap(r'<html lang="en">', f'<html lang="en" data-page="{name}">')
+    own = SPLIT and name == 'quarterish'  # Quarterish on its own website
+    home, brand = (NEWS, 'Quarterish') if own else (SITE, 'HorseGirly')
+    if own:
+        file, path = SPLIT + '/index.html', ''
+        s = s.replace('src="./banner.jpg"', 'src="data:,"')  # HorseGirly's banner never shows there
+    swap(r'<html lang="en">', f'<html lang="en" data-page="{name}"' + (f' data-other="{SITE if own else NEWS}"' if SPLIT else '') + '>')
     swap(r'<title>.*?</title>', f'<title>{titles[name]}</title>')
     swap(r'<meta name="description"[^>]*>', '\n'.join([
         f'<meta name="description" content="{about}">',
-        f'<link rel="canonical" href="{SITE}{path}">',
-        '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
+        f'<link rel="canonical" href="{home}{path}">',
+        *([] if own else ['<link rel="icon" href="favicon.svg" type="image/svg+xml">']),
         '<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">',
         '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="' + ('Quarterish' if name == 'quarterish' else 'HorseGirly') + '">',
         f'<meta property="og:title" content="{short}">',
         f'<meta property="og:description" content="{about}">',
-        f'<meta property="og:url" content="{SITE}{path}">',
-        f'<meta property="og:image" content="{SITE}{"preview-quarterish.png" if name == "quarterish" else "preview.png"}">',
+        f'<meta property="og:url" content="{home}{path}">',
+        f'<meta property="og:image" content="{home}{"preview-quarterish.png" if name == "quarterish" else "preview.png"}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<script type="application/ld+json">' + json.dumps({
-            '@context': 'https://schema.org', '@type': 'WebSite', 'name': 'HorseGirly',
-            'alternateName': 'HorseGirly Foal Watch', 'url': SITE, 'description': PAGES[0][4]}) + '</script>',
+            '@context': 'https://schema.org', '@type': 'WebSite', 'name': brand,
+            'alternateName': 'Quarterish News' if own else 'HorseGirly Foal Watch', 'url': home, 'description': about if own else PAGES[0][4]}) + '</script>',
     ]))
     tag = '<script src="./support.js"></script>'
     swap(re.escape(tag), tag + '\n<script src="./links.js" defer></script>')
@@ -55,6 +62,24 @@ for name, file, path, short, about in PAGES:
     swap(r'</head>', helmet + '\n<style>x-dc{display:none}</style>\n</head>')
     open(file, 'w', encoding='utf8').write(s)
 
+if SPLIT:
+    open('quarterish.html', 'w', encoding='utf8').write(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{titles['quarterish']}</title>
+<link rel="canonical" href="{NEWS}">
+<script>location.replace('{NEWS}' + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url={NEWS}"></noscript>
+</head>
+<body><p>Quarterish moved to <a href="{NEWS}">quarterish.com</a>.</p></body>
+</html>
+""")
+
 today = datetime.date.today().isoformat()
-open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'<url><loc>{SITE}{p[2]}</loc><lastmod>{today}</lastmod></url>\n' for p in PAGES) + '</urlset>\n')
+def sitemap(folder, urls):
+    open(folder + 'sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+sitemap('', [SITE + p[2] for p in PAGES if not (SPLIT and p[0] == 'quarterish')])
+if SPLIT:
+    sitemap(SPLIT + '/', [NEWS])

@@ -1,4 +1,4 @@
-// Puts a plain copy of the finished page into index.html, sires.html, stables.html and quarterish.html, for search engines and link previews that don't run scripts.
+// Puts a plain copy of the finished page into every page that build.py made, for search engines and link previews that don't run scripts.
 // The live page takes its place as soon as it starts. Needs Playwright: PLAYWRIGHT=/path/to/playwright node prerender.cjs
 const fs = require('fs'), http = require('http'), path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
@@ -9,7 +9,7 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
   }).listen(0, '127.0.0.1');
   await new Promise((ok) => server.on('listening', ok));
   const browser = await chromium.launch();
-  await Promise.all(['index.html', 'sires.html', 'stables.html', 'quarterish.html'].map(async (file) => {
+  await Promise.all(fs.readdirSync(__dirname).filter((f) => f.endsWith('.html') && fs.readFileSync(path.join(__dirname, f), 'utf8').includes('data-page=')).map(async (file) => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto('http://127.0.0.1:' + server.address().port + '/' + file);
   await page.waitForFunction(() => document.querySelectorAll('#dc-root h1').length === 1);

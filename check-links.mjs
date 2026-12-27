@@ -3,7 +3,7 @@
 // Sites that refuse automated visits (403, 429 and so on) are left alone, because the link usually works for people.
 import { readFile, writeFile } from 'node:fs/promises';
 
-const SKIP = /^https?:\/\/(fonts\.|www\.w3\.org|schema\.org|horsegirly\.com|www\.youtube-nocookie\.com|i\.ytimg\.com\/vi\/$)/;
+const SKIP = /^https?:\/\/(fonts\.|www\.w3\.org|schema\.org|horsegirly\.com|quarterish\.com|www\.youtube-nocookie\.com|i\.ytimg\.com\/vi\/$)/;
 const FILE = 'broken-links.json';
 const html = await readFile('index.html', 'utf8');
 const urls = [...new Set([...html.matchAll(/https?:\/\/[^\s"'<>\\`)]+/g)].map((m) => m[0].replace(/&quot;.*$/, '').replace(/&amp;/g, '&')))].filter((u) => !SKIP.test(u));

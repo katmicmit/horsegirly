@@ -880,6 +880,7 @@ html{scroll-padding-top:60px}
 <p>It gathers stories from many places so you don't have to visit each one. We read the horse publications, sale companies and ranch news, sum up each story in a line or two, and link you to the full version. A few of those sites may ask you to subscribe, but you'll always know what happened and who reported it.</p>
 <p>Accuracy is a priority, and we strive for 100%. Checking details can be difficult and take time, so if you spot something off, please <button type="button" class="tours" onClick="{{ shareOpenUp }}">tell us</button>.</p>
 <p>We choose stories by how big the news is, how many sources cover it, how new it is, and whether it involves horses our readers follow. No one can pay to be in the news or to move up the page.</p>
+<p>Quarterish is independent. We are not connected to Quarter Horse News, AQHA or any other publication, association or ranch we link to.</p>
 </div>
 </section>
 </main>
@@ -929,8 +930,12 @@ html{scroll-padding-top:60px}
 <textarea rows="2" value="{{ form.note }}" onChange="{{ setNote }}" style="font: inherit; font-weight: 400; font-size: 16px; color: #1E1C1A; background: #FFFFFF; border: 1px solid #8F8676; border-radius: 2px; padding: 6px 10px; min-height: 40px; width: 100%; box-sizing: border-box; resize: vertical"></textarea>
 <sc-if value="{{ noNote }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-weight: 400; font-size: 14px; color: #8A332B">Tell us a little about what you think.</span></sc-if></label>
 </div>
-<button type="button" onClick="{{ send }}" style="margin-top: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 11px 20px; min-height: 44px; border-radius: 2px; border: 1px solid #1E1C1A; background: #1E1C1A; color: #FAF8F5">Write the email</button>
-<p style="margin: 8px 0 0; font-size: 13px; color: #6B645A">Opens your email app with this filled in. Or write to <a href="{{ mailLink }}">{{ contactEmail }}</a>.</p>
+<label style="display: flex; flex-direction: column; gap: 3px; margin-top: 10px; font-size: 14px; font-weight: 600">Your email, only if you'd like a reply
+<input type="email" autocomplete="email" value="{{ form.from }}" onChange="{{ setFrom }}" style="font: inherit; font-weight: 400; font-size: 16px; color: #1E1C1A; background: #FFFFFF; border: 1px solid #8F8676; border-radius: 2px; padding: 6px 10px; min-height: 40px; width: 100%; box-sizing: border-box">
+<sc-if value="{{ badFrom }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-weight: 400; font-size: 14px; color: #8A332B">That doesn't look like an email address. Check it, or leave it blank.</span></sc-if></label>
+<button type="button" onClick="{{ send }}" aria-disabled="{{ sending }}" style="margin-top: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 11px 20px; min-height: 44px; border-radius: 2px; border: 1px solid #1E1C1A; background: #1E1C1A; color: #FAF8F5">{{ sendWord }}</button>
+<sc-if value="{{ sendFailed }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 8px 0 0; font-size: 14px; color: #8A332B">That didn't go through. Your note is still here, so please try again in a minute.</p></sc-if>
+<p style="margin: 8px 0 0; font-size: 13px; color: #6B645A">Your note is private. We only use your email to reply.</p>
 </div>
 </sc-if>
 <sc-if value="{{ noContact }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 15px; color: #4A453E">Our inbox for foal news and corrections opens soon. Please check back.</p></sc-if>
@@ -958,7 +963,10 @@ const TITLES = { home: 'Foal Watch 2027: Quarter Horse Foals and Due Dates | Hor
 const live = document.documentElement.dataset.page;
 const pageNow = st.page || live || 'home';
 const pageOf = (id) => id === 'sires' || id === 'stables' ? id : /^(quarterish$|q-)/.test(id) ? 'quarterish' : 'home';
-const hrefOf = (id) => !live ? '#' + id : /^q-/.test(id) ? (pageNow === 'quarterish' ? '' : './quarterish') + '#' + id : pageOf(id) !== 'home' ? './' + id : (pageNow === 'home' ? '' : './') + (id === 'top' && pageNow !== 'home' ? '' : '#' + id);
+// Quarterish can also be its own website. The build then gives each site the other one's address in data-other, and links between them become ordinary links.
+const other = document.documentElement.dataset.other;
+const crosses = (id) => !!other && (pageOf(id) === 'quarterish') !== (live === 'quarterish');
+const hrefOf = (id) => crosses(id) ? other + (/^(top|quarterish)$/.test(id) ? '' : /^(sires|stables)$/.test(id) ? id : '#' + id) : other && id === 'quarterish' ? './' : !live ? '#' + id : /^q-/.test(id) ? (pageNow === 'quarterish' ? '' : './quarterish') + '#' + id : pageOf(id) !== 'home' ? './' + id : (pageNow === 'home' ? '' : './') + (id === 'top' && pageNow !== 'home' ? '' : '#' + id);
 const turnTo = (name) => {
 if (name === pageNow) return {};
 if (live) { try { history.pushState(null, '', name === 'home' ? './' : './' + name); document.title = TITLES[name]; } catch (e) {} }
@@ -967,8 +975,8 @@ return { page: name };
 if (live && !this.backOn) {
 this.backOn = true;
 // Old links to the news sections that moved to Quarterish.
-if (live === 'home' && /^#(talk|news-)/.test(location.hash)) location.replace('./quarterish');
-window.addEventListener('popstate', () => { const name = (location.pathname.match(/\/(sires|stables|quarterish)(\.html)?$/) || [])[1] || 'home'; document.title = TITLES[name]; this.setState({ page: name, menu: '', favOpen: false }); });
+if (live === 'home' && /^#(talk|news-)/.test(location.hash)) location.replace(other || './quarterish');
+window.addEventListener('popstate', () => { const name = (location.pathname.match(/\/(sires|stables|quarterish)(\.html)?$/) || [])[1] || (other ? live : 'home'); document.title = TITLES[name]; this.setState({ page: name, menu: '', favOpen: false }); });
 }
 const tab = st.tab || 'now';
 // Favorites are kept in this browser when it allows it, otherwise until the page is reloaded.
@@ -999,6 +1007,7 @@ this.setState({ followed: next });
 },
 // Opens whatever the item is folded inside, then scrolls to it.
 go: () => {
+if (crosses(section)) { location.href = other + (pageOf(section) === 'home' || pageOf(section) === 'quarterish' ? '' : section) + '#' + (pageOf(section) === 'quarterish' ? section : id); return; }
 this.setState({ ...turnTo(pageOf(section)), ...(section === 'board' ? { tab: 'now' } : section === 'studnews' ? { tab: 'future' } : {}), ...(reveal ? reveal() : {}), favOpen: false, menu: '' });
 setTimeout(() => { const el = document.getElementById(id) || document.getElementById(section); if (el) el.scrollIntoView({ block: el.id === id ? 'center' : 'start' }); }, 350);
 }
@@ -1349,6 +1358,7 @@ const openStable = (view) => (e) => {
 if (e && (e.metaKey || e.ctrlKey || e.shiftKey)) return;
 if (e && e.preventDefault) e.preventDefault();
 restMenus();
+if (crosses('stables')) { location.href = other + 'stables' + (view === 'shared' ? '#shared' : ''); return; }
 if (live) { try { history.pushState(null, '', './stables' + (view === 'shared' ? '#shared' : '')); document.title = TITLES.stables; } catch (x) {} }
 this.setState({ page: 'stables', stableView: view, favOpen: false, menu: '', pickOpen: false });
 setTimeout(() => window.scrollTo(0, 0), 60);
@@ -1359,6 +1369,7 @@ intro: onShared ? 'To join: star up to five foals, go to your selections, then a
 // The ranch chooser sits under the list, so a choice opens the ranch and scrolls up to it once it has unfolded.
 const goTo = (id, change) => {
 clearTimeout(this.menuTimer);
+if (crosses(id)) { location.href = hrefOf(id); return; }
 const moved = turnTo(pageOf(id));
 if (/^(board|ranch-|foal-)/.test(id)) change = { tab: 'now', ...change };
 this.setState({ ...moved, ...change, pickOpen: false, menu: '', favOpen: false });
@@ -1425,18 +1436,18 @@ day: fmt(u.on).replace(/, \d+$/, ''), text: u.text, ranch: u.src.ranch, breeder:
 linkLabel: u.src.linkText + ' from ' + u.src.ranch
 }));
 
-// Contact details. While the email is blank, the page hides the form and says the inbox opens soon.
-const CONTACT_EMAIL = 'removed@example.com';
-const form = { kind: 'Foal news', who: '', link: '', note: '', ...st.form };
+// Notes go to the same Google script as the public list (barn-list.gs), which emails them on. No address appears in the page.
+const form = { kind: 'Foal news', who: '', link: '', note: '', from: '', ...st.form };
 const setField = (k) => (e) => this.setState({ form: { ...form, [k]: e.target.value } });
 const feedback = form.kind === 'Feedback on the site';
+const badFrom = !!form.from.trim() && !/^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]{2,}$/.test(form.from.trim());
 const noWho = !feedback && !form.who.trim();
 const noNote = feedback && !form.note.trim();
 const notLink = !feedback && !!form.link.trim() && !/^(https?:\/\/)?[^\s\/]+\.[^\s]{2,}$/i.test(form.link.trim());
 // The form sits in the bottom corner. Links to it open it, some with the kind of note already picked.
 const openShare = (kind) => (e) => {
 if (e && e.preventDefault) e.preventDefault();
-this.setState({ shareOpen: true, ...(kind ? { sent: false, tried: false, form: { ...form, kind } } : {}) });
+this.setState({ shareOpen: true, ...(kind ? { sent: false, tried: false, sendFailed: false, form: { ...form, kind } } : {}) });
 setTimeout(() => { const el = document.getElementById('share-title'); if (el) el.focus(); }, 60);
 };
 const closeShare = () => {
@@ -1450,15 +1461,17 @@ form, setKind: setField('kind'), aboutHorse: feedback ? 'none' : 'flex', noNote:
 noteLabel: { 'A correction': 'What should we fix?', 'A horse or breeder to follow': 'Why should we follow them?', 'Feedback on the site': 'What do you like, and what would make it better?' }[form.kind] || "What's the news?",
 setWho: setField('who'), setLink: setField('link'), setNote: setField('note'),
 missing: !!st.tried && noWho, badLink: !!st.tried && notLink,
-asking: !!CONTACT_EMAIL && !st.sent, sent: !!CONTACT_EMAIL && !!st.sent, noContact: !CONTACT_EMAIL,
-canWrite: !!CONTACT_EMAIL, contactEmail: CONTACT_EMAIL, mailLink: 'mailto:' + CONTACT_EMAIL,
-thanks: "Your email app should be open with your note ready. Press send there. We read every note, and we check news before anything goes on Foal Watch.",
+setFrom: setField('from'), badFrom: !!st.tried && badFrom,
+asking: !!BARN_LIST && !st.sent, sent: !!st.sent, noContact: !BARN_LIST,
+sending: String(!!st.sending), sendWord: st.sending ? 'Sending…' : 'Send', sendFailed: !!st.sendFailed,
+thanks: 'Thank you, your note is on its way. We read every one, and we check news before anything goes on the page.',
 send: () => {
-if (noWho || noNote || notLink) return this.setState({ tried: true });
-const body = feedback ? form.note.trim() : ['Type: ' + form.kind, 'About: ' + form.who.trim(), 'Link: ' + (form.link.trim() || 'none'), '', form.note.trim()].join('\n');
-const subject = feedback ? 'HorseGirly feedback' : 'Foal Watch: ' + form.who.trim();
-window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-this.setState({ sent: true, tried: false });
+if (st.sending) return;
+if (noWho || noNote || notLink || badFrom) return this.setState({ tried: true });
+this.setState({ sending: true, sendFailed: false });
+askList({ act: 'note', site: pageNow === 'quarterish' ? 'Quarterish' : 'HorseGirly', kind: form.kind, about: feedback ? '' : form.who.trim(), link: feedback ? '' : form.link.trim(), text: form.note.trim(), from: form.from.trim() })
+.then((a) => { if (!a.ok) throw new Error(a.error); this.setState({ sending: false, sent: true, tried: false }); })
+.catch(() => this.setState({ sending: false, sendFailed: true }));
 },
 again: () => this.setState({ sent: false, tried: false, form: {} })
 };
@@ -1481,7 +1494,8 @@ Promise.all([count('?start=' + day + '&end=' + day), count('')])
 .then(([today, total]) => { if (total >= VIEWS_FROM) this.setState({ views: today, viewsTotal: Math.max(today, total) }); })
 .catch(() => {});
 // Count visits on the real site only, not in the design or in tests.
-if (/(^|\.)horsegirly\.com$|\.github\.io$/.test(location.hostname)) {
+if (/(^|\.)(horsegirly|quarterish)\.com$|\.github\.io$/.test(location.hostname)) {
+if (other && live === 'quarterish') window.goatcounter = { path: '/quarterish' };
 const tag = document.createElement('script');
 tag.async = true;
 tag.src = 'https://gc.zgo.at/count.js';
@@ -1818,6 +1832,18 @@ if (at < 0) document.getElementById('seek').focus(); else if (hits[at]) hits[at]
 }
 };
 // Runs last, once every item has its star.
+// A link from the other website can point at one foal, ranch or saved item. This opens whatever it is folded inside.
+if (live && !this.arrived) {
+this.arrived = true;
+const aim = decodeURIComponent(location.hash.slice(1));
+const foal = FOALS.find((f) => 'foal-' + f.id === aim), ranch = people.find((n) => 'ranch-' + slug(n) === aim);
+const open = favs[aim] ? favs[aim].go
+: foal ? () => goTo(aim, { sort: 'soonest', filter: 'All', opened: { ...opened, [QUIET]: true }, unfolded: { ...unfolded, [foal.id]: true } })
+: ranch ? () => goTo(aim, { sort: 'ranch', filter: 'All', opened: { ...opened, [ranch]: true } })
+: aim === 'studnews' ? () => goTo(aim, { tab: 'future' })
+: aim ? () => { const el = document.getElementById(aim); if (el) el.scrollIntoView({ block: 'start' }); } : null;
+if (open) setTimeout(open, 100);
+}
 const picked = Object.values(favs).filter((f) => f.on);
 const savedGroups = FAV_GROUPS.filter((title) => title !== 'Foals').map((title) => ({ title: 'Also saved: ' + title.charAt(0).toLowerCase() + title.slice(1), items: picked.filter((f) => f.group === title) })).filter((g) => g.items.length);
 return {

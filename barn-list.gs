@@ -1,5 +1,6 @@
 /**
- * HorseGirly fantasy barns. Keeps the public barn list in this Google Sheet.
+ * HorseGirly and Quarterish. Keeps the public barn list in this Google Sheet,
+ * and emails you the notes people send from the websites.
  * To take a barn off the website, type x in its Hide column, or delete its row.
  * @OnlyCurrentDoc
  */
@@ -9,6 +10,9 @@ const RUDE = /fuck|shit|cunt|nigg|fagg|bitch|whore|slut|(?<!g)rape|nazi|penis|va
 const MOST_PICKS = 5;
 const MOST_NEW_PER_HOUR = 200;
 const MOST_BARNS = 5000;
+const MOST_NOTES_PER_DAY = 60;
+// Notes go to the Google account that owns this sheet. To use another inbox, type its address between the quotes.
+const SEND_NOTES_TO = '';
 
 // The website reads the list here.
 function doGet() {
@@ -30,13 +34,57 @@ function doPost(e) {
   try {
     lock.waitLock(10000);
     const ask = JSON.parse(e.postData.contents);
-    answer = ask.act === 'open' ? openBarn(ask) : saveBarn(ask);
+    answer = ask.act === 'note' ? sendNote(ask) : ask.act === 'open' ? openBarn(ask) : saveBarn(ask);
   } catch (err) {
     answer = { error: 'busy' };
   } finally {
     lock.releaseLock();
   }
   return ContentService.createTextOutput(JSON.stringify(answer)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Keeps each note in the Notes tab first, then emails it, so a note is never lost if the email fails.
+function sendNote(ask) {
+  const line = (v, most) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, most);
+  const kind = line(ask.kind, 40);
+  const about = line(ask.about, 120);
+  const link = line(ask.link, 500);
+  const text = String(ask.text || '').trim().slice(0, 4000);
+  const from = line(ask.from, 120);
+  const site = ask.site === 'Quarterish' ? 'Quarterish' : 'HorseGirly';
+  if (!about && !text) return { error: 'empty' };
+  if (from && !/^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]{2,}$/.test(from)) return { error: 'from' };
+  const cache = CacheService.getScriptCache();
+  const today = 'notes-' + Math.floor(Date.now() / 86400000);
+  const count = Number(cache.get(today) || 0);
+  if (count >= MOST_NOTES_PER_DAY) return { error: 'busy' };
+  cache.put(today, String(count + 1), 21600);
+  notesSheet().appendRow([new Date(), site, kind, about, link, text, from]);
+  const mail = {
+    to: SEND_NOTES_TO || Session.getEffectiveUser().getEmail(),
+    name: site,
+    subject: site + ' note: ' + (about || kind || 'Feedback'),
+    body: ['Kind: ' + (kind || 'not given'), 'About: ' + (about || 'not given'), 'Link: ' + (link || 'none'), 'Reply to: ' + (from || 'no email given'), '', text].join('\n')
+  };
+  if (from) mail.replyTo = from;
+  try { MailApp.sendEmail(mail); } catch (err) { console.error(err); /* The note is still in the Notes tab. */ }
+  return { ok: true };
+}
+function notesSheet() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = book.getSheetByName('Notes');
+  if (!sheet) {
+    sheet = book.insertSheet('Notes');
+    sheet.getRange('B:G').setNumberFormat('@');
+    sheet.appendRow(['When', 'Website', 'Kind', 'About', 'Link', 'Note', 'Reply to']);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+// Run this once from the editor. It asks for permission, then emails you a test note.
+function testNote() {
+  MailApp.sendEmail(SEND_NOTES_TO || Session.getEffectiveUser().getEmail(), 'HorseGirly test note', 'It works. Notes from the websites will arrive here.');
+  notesSheet();
 }
 
 function saveBarn(ask) {
