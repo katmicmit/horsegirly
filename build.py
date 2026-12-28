@@ -17,7 +17,7 @@ PAGES = [
      "and estimated stud fee."),
     ('stables', 'stables.html', 'stables', 'Fantasy Stables | HorseGirly',
      "Quarter horse fantasy league: draft five foals due in 2027, name your stable and share it with friends."),
-    ('quarterish', 'quarterish.html', 'quarterish', 'Quarterish',
+    ('quarterish', 'quarterish.html', 'quarterish', 'Quarterish: The Essential Quarter Horse News Aggregator',
      "The essential quarter horse news aggregator: show wins, big sales, top sires and ranch news, with a link to "
      "every source."),
 ]
@@ -50,10 +50,16 @@ for name, file, path, short, about in PAGES:
         f'<meta property="og:image" content="{home}{"preview-quarterish.png" if name == "quarterish" else "preview.png"}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="' + ('Quarterish, the essential quarter horse news aggregator' if name == 'quarterish' else 'HorseGirly, the quarter horse fantasy league') + '">',
         '<meta name="twitter:card" content="summary_large_image">',
-        '<script type="application/ld+json">' + json.dumps({
-            '@context': 'https://schema.org', '@type': 'WebSite', 'name': brand,
-            'alternateName': 'Quarterish News' if own else 'HorseGirly Foal Watch', 'url': home, 'description': about if own else PAGES[0][4]}) + '</script>',
+        '<meta name="robots" content="max-image-preview:large">',
+        # Tells search engines the site's name, who publishes it, its logo and when the page last changed.
+        '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [
+            {'@type': 'WebSite', '@id': home + '#site', 'name': brand, 'alternateName': 'Quarterish News' if own else 'HorseGirly Foal Watch',
+             'url': home, 'description': about if own else PAGES[0][4], 'publisher': {'@id': home + '#org'}},
+            {'@type': 'Organization', '@id': home + '#org', 'name': brand, 'url': home, 'logo': home + 'apple-touch-icon.png'},
+            {'@type': 'CollectionPage', '@id': home + path + '#page', 'name': titles[name], 'url': home + path, 'description': about,
+             'isPartOf': {'@id': home + '#site'}, 'dateModified': datetime.date.today().isoformat()}]}) + '</script>',
     ]))
     tag = '<script src="./support.js"></script>'
     swap(re.escape(tag), tag + '\n<script src="./links.js" defer></script>')
