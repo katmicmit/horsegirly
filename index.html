@@ -93,7 +93,7 @@ html{scroll-padding-top:60px}
 @media (min-width: 1320px){.cols{grid-template-columns:minmax(0,1fr) 288px;gap:40px}}
 @media (max-width: 1000px){.heads{display:none !important}.tail{flex-direction:column;align-items:flex-end}}
 .qnews{--q:#7A4524}.qnews .kick{color:var(--q)}.qh2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.2}
-.qwhen{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#6B645A}.qwhen b{font-weight:700;color:#1E1C1A}
+.qmark{padding:0 .28em 0 .2em;margin-left:-.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(97deg,rgba(251,236,158,0) 0,#FBEC9E .3em,#FCF3BF 45%,#FBEC9E calc(100% - .45em),rgba(251,236,158,0) 100%) 0 78%/100% 66% no-repeat;border-radius:.35em .1em .4em .15em}.qwhen .qnew{color:#8A4F28}.qwhen{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#6B645A}.qwhen b{font-weight:700;color:#1E1C1A}
 .qfront{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}.qfront .tours,.qsec .tours{display:block}.qlead h2{margin:6px 0 10px;font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(28px,2.8vw,39px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}.qlead>p{margin:0;font-size:18px;color:#4A453E;max-width:62ch}
 .qmore{margin-top:22px}.qstory{border-top:1px solid #D8D3C8;padding:16px 0 20px;font-size:14px}.qstory .thead{font-size:22px}.qstory p{margin:0}.qmain .tlinks{font-size:14px}
 @media (min-width:960px){.qfront{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.qfront{grid-template-rows:auto 1fr}.qside{position:relative;grid-column:2;grid-row:1/span 2}.qside::before{content:'';position:absolute;left:-24px;top:0;bottom:16px;border-left:1px solid #D8D3C8}.qside .qstory:first-child{border-top:0;padding-top:0}}@media (max-width:959px){.qmore{margin-top:4px}.qmore .qstory:first-child{border-top:0 !important}.qside{margin-top:22px}}
@@ -196,7 +196,7 @@ html{scroll-padding-top:60px}
 @media (min-width: 1320px){.cols{grid-template-columns:minmax(0,1fr) 288px;gap:40px}}
 @media (max-width: 1000px){.heads{display:none !important}.tail{flex-direction:column;align-items:flex-end}}
 .qnews{--q:#7A4524}.qnews .kick{color:var(--q)}.qh2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.2}
-.qwhen{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#6B645A}.qwhen b{font-weight:700;color:#1E1C1A}
+.qmark{padding:0 .28em 0 .2em;margin-left:-.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(97deg,rgba(251,236,158,0) 0,#FBEC9E .3em,#FCF3BF 45%,#FBEC9E calc(100% - .45em),rgba(251,236,158,0) 100%) 0 78%/100% 66% no-repeat;border-radius:.35em .1em .4em .15em}.qwhen .qnew{color:#8A4F28}.qwhen{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#6B645A}.qwhen b{font-weight:700;color:#1E1C1A}
 .qfront{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}.qfront .tours,.qsec .tours{display:block}.qlead h2{margin:6px 0 10px;font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(28px,2.8vw,39px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}.qlead>p{margin:0;font-size:18px;color:#4A453E;max-width:62ch}
 .qmore{margin-top:22px}.qstory{border-top:1px solid #D8D3C8;padding:16px 0 20px;font-size:14px}.qstory .thead{font-size:22px}.qstory p{margin:0}.qmain .tlinks{font-size:14px}
 @media (min-width:960px){.qfront{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.qfront{grid-template-rows:auto 1fr}.qside{position:relative;grid-column:2;grid-row:1/span 2}.qside::before{content:'';position:absolute;left:-24px;top:0;bottom:16px;border-left:1px solid #D8D3C8}.qside .qstory:first-child{border-top:0;padding-top:0}}@media (max-width:959px){.qmore{margin-top:4px}.qmore .qstory:first-child{border-top:0 !important}.qside{margin-top:22px}}
@@ -789,8 +789,8 @@ html{scroll-padding-top:60px}
 <div class="qmain" style="min-width: 0">
 <article class="qlead" id="{{ q.lead.anchor }}">
 <div class="qtag">Top story</div>
-<div class="qwhen"><b>{{ q.lead.name }}</b> · {{ q.lead.when }}</div>
-<h2 class="">{{ q.lead.head }}</h2>
+<div class="qwhen"><sc-if value="{{ q.lead.fresh }}" hint-placeholder-val="{{ false }}"><b class="qnew">{{ q.lead.fresh }}</b> · </sc-if><b>{{ q.lead.name }}</b> · {{ q.lead.when }}</div>
+<h2 class=""><span class="{{ q.lead.mark }}">{{ q.lead.head }}</span></h2>
 <p>{{ q.lead.text }}</p>
 <ul class="tlinks" aria-label="{{ q.lead.label }}">
 <sc-for list="{{ q.lead.links }}" as="k" hint-placeholder-count="3">
@@ -803,8 +803,8 @@ html{scroll-padding-top:60px}
 </div>
 <div class="qside qblue" style="min-width: 0">
 <sc-for list="{{ q.side }}" as="t" hint-placeholder-count="2"><article class="qstory" id="{{ t.anchor }}">
-<div class="qwhen"><b>{{ t.name }}</b> · {{ t.when }}</div>
-<h3 class="thead">{{ t.head }}</h3>
+<div class="qwhen"><sc-if value="{{ t.fresh }}" hint-placeholder-val="{{ false }}"><b class="qnew">{{ t.fresh }}</b> · </sc-if><b>{{ t.name }}</b> · {{ t.when }}</div>
+<h3 class="thead"><span class="{{ t.mark }}">{{ t.head }}</span></h3>
 <p>{{ t.text }}</p>
 <ul class="tlinks" aria-label="{{ t.label }}">
 <sc-for list="{{ t.links }}" as="k" hint-placeholder-count="3">
@@ -817,8 +817,8 @@ html{scroll-padding-top:60px}
 </div>
 <div class="qmore">
 <sc-for list="{{ q.under }}" as="t" hint-placeholder-count="1"><article class="qstory" id="{{ t.anchor }}">
-<div class="qwhen"><b>{{ t.name }}</b> · {{ t.when }}</div>
-<h3 class="thead">{{ t.head }}</h3>
+<div class="qwhen"><sc-if value="{{ t.fresh }}" hint-placeholder-val="{{ false }}"><b class="qnew">{{ t.fresh }}</b> · </sc-if><b>{{ t.name }}</b> · {{ t.when }}</div>
+<h3 class="thead"><span class="{{ t.mark }}">{{ t.head }}</span></h3>
 <p>{{ t.text }}</p>
 <ul class="tlinks" aria-label="{{ t.label }}">
 <sc-for list="{{ t.links }}" as="k" hint-placeholder-count="3">
@@ -843,7 +843,7 @@ html{scroll-padding-top:60px}
 <div class="ncols">
 <sc-for list="{{ q.groups }}" as="g" hint-placeholder-count="3"><div id="{{ g.anchor }}">
 <h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">{{ g.title }}</h3>
-<sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3"><article class="qstory" style="padding: 14px 0 16px"><div class="qwhen">{{ n.when }}</div><h4 class="thead" style="font-size: 20px">{{ n.head }}</h4><p>{{ n.text }}</p><a href="{{ n.url }}" target="_blank" rel="noopener" aria-label="{{ n.label }}" style="display: inline-block; padding-top: 6px">{{ n.source }} ↗</a></article></sc-for>
+<sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3"><article class="qstory" style="padding: 14px 0 16px"><div class="qwhen"><sc-if value="{{ n.fresh }}" hint-placeholder-val="{{ false }}"><b class="qnew">{{ n.fresh }}</b> · </sc-if>{{ n.when }}</div><h4 class="thead" style="font-size: 20px"><span class="{{ n.mark }}">{{ n.head }}</span></h4><p>{{ n.text }}</p><a href="{{ n.url }}" target="_blank" rel="noopener" aria-label="{{ n.label }}" style="display: inline-block; padding-top: 6px">{{ n.source }} ↗</a></article></sc-for>
 </div></sc-for>
 </div>
 </section>
@@ -852,8 +852,8 @@ html{scroll-padding-top:60px}
 <div class="kick">Around the horse world</div><h2 id="q-beyond-title" class="qh2" style="margin-bottom: 14px">Beyond the quarter horse</h2>
 <div class="qtwo">
 <sc-for list="{{ q.beyond }}" as="t" hint-placeholder-count="2"><article class="qstory" id="{{ t.anchor }}">
-<div class="qwhen"><b>{{ t.name }}</b> · {{ t.when }}</div>
-<h3 class="thead">{{ t.head }}</h3>
+<div class="qwhen"><sc-if value="{{ t.fresh }}" hint-placeholder-val="{{ false }}"><b class="qnew">{{ t.fresh }}</b> · </sc-if><b>{{ t.name }}</b> · {{ t.when }}</div>
+<h3 class="thead"><span class="{{ t.mark }}">{{ t.head }}</span></h3>
 <p>{{ t.text }}</p>
 <ul class="tlinks" aria-label="{{ t.label }}">
 <sc-for list="{{ t.links }}" as="k" hint-placeholder-count="3">
@@ -1223,19 +1223,19 @@ const TALK = [
 ['BarrelRacing.com', 'https://barrelracing.com/news/kassie-mowry-2026-world-champion/', 'How the title was won'],
 ['Rodeos USA', 'https://rodeosusa.com/news/nfr-2026-world-champions/', 'All the 2026 champions'],
 ['AVMA', 'https://www.avma.org/news/veterinarian-finishes-second-barrel-racing-national-finals-rodeo-horse-she-bred', 'The runner-up, a vet on a horse she bred herself']] },
-{ lead: true, name: 'Third Quarter', when: 'NCHA Futurity Sales · Dec 2026', head: 'A $2.1 Million Filly Leads a Record Sale', text: 'Rocking P Ranch bought Third Quarter, a 2-year-old by Third Edge. The nine sessions brought in $54.4 million in all.', links: [
+{ lead: true, updated: '2026-12-27', name: 'Third Quarter', when: 'NCHA Futurity Sales · Dec 2026', head: 'A $2.1 Million Filly Leads a Record Sale', text: 'Rocking P Ranch bought Third Quarter, a 2-year-old by Third Edge. The nine sessions brought in $54.4 million in all.', links: [
 ['Western Bloodstock', 'https://westernbloodstock.com/2026-ncha-futurity-sales-surpass-all-time-gross-record/', 'Totals from the sale company'],
 ['Solo Select Horses', 'https://www.soloselecthorses.com/news/3053000-for-nine-solo-selects-2-year-olds-shine-at-the-ncha-futurity-sale', "The seller's side"],
 ['Roundtable', 'https://roundtable.io/sports/rodeo/cutting-reining/history-made-at-ncha-futurity-sales-with-a-2-1-million-filly', 'Why it made history'],
 ['AGDAILY, on Yahoo Finance', 'https://finance.yahoo.com/markets/commodities/articles/two-cutting-horse-prospects-fetch-210031120.html', 'She sold for $135,000 a year earlier']] },
-{ name: 'Luxury Sin Tacha', when: 'Racing · Dec 2026', head: 'Luxury Sin Tacha Wins the Los Alamitos Two Million Futurity', text: 'The 2-year-old gelding won by half a length on December 13 and earned $816,091. Stewards later fined four riders, including his, for using the whip more than California allows.', links: [
+{ added: '2026-12-27', name: 'Luxury Sin Tacha', when: 'Racing · Dec 2026', head: 'Luxury Sin Tacha Wins the Los Alamitos Two Million Futurity', text: 'The 2-year-old gelding won by half a length on December 13 and earned $816,091. Stewards later fined four riders, including his, for using the whip more than California allows.', links: [
 ['StallioneSearch', 'https://www.stallionesearch.com/racing-news/luxury-sin-tacha-leads-dulce-sin-tacha-exacta-in-los-alamitos-two-million-futurity', 'How the race was won'],
 ['Paulick Report, on Yahoo Sports', 'https://sports.yahoo.com/horse-racing/articles/winning-rider-three-other-jockeys-201321403.html', 'The fines and suspensions'],
 ['StallioneSearch, Dec 23', 'https://www.stallionesearch.com/headline-news/four-jockeys-sanctioned-following-los-alamitos-two-million-futurity', 'The whip rule']] },
-{ name: 'Rdd Reasons For B', when: 'Racing · Dec 2026', head: 'An $18,000 Filly Wins the Louisiana Million Futurity', text: 'Rdd Reasons For B, bought for $18,000 as a yearling, won by a head on December 19. Her share was $445,000.', links: [
+{ added: '2026-12-27', name: 'Rdd Reasons For B', when: 'Racing · Dec 2026', head: 'An $18,000 Filly Wins the Louisiana Million Futurity', text: 'Rdd Reasons For B, bought for $18,000 as a yearling, won by a head on December 19. Her share was $445,000.', links: [
 ['Louisiana Quarter Horse Breeders Association', 'https://www.lqhba.com/default.asp?section=4&area=News&subarea=Headlines&banleft=1&storyid=41042', 'The race and her sale price'],
 ['StallioneSearch', 'https://www.stallionesearch.com/headline-news/2026-louisiana-million-futurity-rg1-recap-video', 'The race video and recap']] },
-{ name: 'Copper and Copper', when: 'Rodeo · Oct 2026', head: 'Two Horses Named Copper Are Rodeo Horses of the Year', text: 'Hezaluckysonofagun, ridden by Jake Long, won for heeling in team roping. Oke Colours, ridden by Rylee George, won for breakaway roping. Both go by Copper.', links: [
+{ added: '2026-12-27', name: 'Copper and Copper', when: 'Rodeo · Oct 2026', head: 'Two Horses Named Copper Are Rodeo Horses of the Year', text: 'Hezaluckysonofagun, ridden by Jake Long, won for heeling in team roping. Oke Colours, ridden by Rylee George, won for breakaway roping. Both go by Copper.', links: [
 ['AQHA, heel horse', 'https://www.aqha.com/-/2026-nutrena-heel-horse-of-the-year-presented-by-aqha', "Meet Jake Long's Copper"],
 ['AQHA, breakaway horse', 'https://www.aqha.com/-/2026-nutrena-breakaway-roping-horse-of-the-year-presented-by-aqha', "Meet Rylee George's Copper"],
 ['WPRA', 'https://wpra.com/2026-nutrena-horse-of-the-year-presented-by-aqha/', 'The October announcement']] },
@@ -1251,8 +1251,8 @@ const TALK = [
 ];
 const NEWS = [
 { title: 'Competitive riding', items: [
-{ when: 'Dec 2026 · Cutting', num: ['226', "Harleyy Quinnn's winning score at the NCHA Open Futurity"], name: 'Harleyy Quinnn', head: "Harleyy Quinnn Wins the NCHA Open Futurity", text: 'The red roan filly scored 226, ridden by Michael Cooper. Her sire is Stevie Rey Von. She is registered with the American Paint Horse Association as RVR Harleyy Quinnn.', source: 'Western Bloodstock', url: 'https://westernbloodstock.com/western-bloodstock-sale-graduates-sweep-the-2026-ncha-open-futurity-claiming-100000-in-sale-incentive-payouts/' },
-{ when: 'Dec 2026 · Reining', num: ['$350,000', "RM Cowboy Gunnachic's prize at the NRHA Futurity"], name: 'RM Cowboy Gunnachic', head: "RM Cowboy Gunnachic Wins $350,000 at the NRHA Futurity", text: 'The win came in the top open class, with Luca Fappani riding. They scored 227½, the high score of the finals, Reining Wire reports. The sire is Gunnatrashya.', source: 'NRHA Futurity', url: 'https://nrhafuturity.com/a-championship-written-in-the-bloodlines-luca-fappani-and-rm-cowboy-gunnachic-win-nrha-level-4-open-futurity/' },
+{ updated: '2026-12-27', when: 'Dec 2026 · Cutting', num: ['226', "Harleyy Quinnn's winning score at the NCHA Open Futurity"], name: 'Harleyy Quinnn', head: "Harleyy Quinnn Wins the NCHA Open Futurity", text: 'The red roan filly scored 226, ridden by Michael Cooper. Her sire is Stevie Rey Von. She is registered with the American Paint Horse Association as RVR Harleyy Quinnn.', source: 'Western Bloodstock', url: 'https://westernbloodstock.com/western-bloodstock-sale-graduates-sweep-the-2026-ncha-open-futurity-claiming-100000-in-sale-incentive-payouts/' },
+{ updated: '2026-12-27', when: 'Dec 2026 · Reining', num: ['$350,000', "RM Cowboy Gunnachic's prize at the NRHA Futurity"], name: 'RM Cowboy Gunnachic', head: "RM Cowboy Gunnachic Wins $350,000 at the NRHA Futurity", text: 'The win came in the top open class, with Luca Fappani riding. They scored 227½, the high score of the finals, Reining Wire reports. The sire is Gunnatrashya.', source: 'NRHA Futurity', url: 'https://nrhafuturity.com/a-championship-written-in-the-bloodlines-luca-fappani-and-rm-cowboy-gunnachic-win-nrha-level-4-open-futurity/' },
 { when: 'Nov 2026 · AQHA World Show', num: ['3 in a row', "Romeo's Superhorse titles at the AQHA World Show"], name: 'Sumac Gunnabeflashy (Romeo)', head: "Romeo Is Superhorse for the Third Year in a Row", text: 'Superhorse is the title for the open horse with the most points at the show. Romeo, registered as Sumac Gunnabeflashy, is the first to win it three years running. Bud Lyon was the rider. The sire is Gunnatrashya too.', source: 'Equine Chronicle', url: 'https://www.equinechronicle.com/2026-aqha-superhorse/' },
 { when: 'Spring 2026 · Barrel racing', name: 'HP Valentino', head: "Highpoint's HP Valentino Wins a Ruby Buckle Futurity Round", text: 'Cheyenne Wimberley rode the 5-year-old to a time of 16.861 seconds in Oklahoma, worth $8,000 to owner Highpoint Performance Horses. The sire is Winners Version.', source: 'BarrelRacing.com', url: 'https://barrelracing.com/news/wimberley-and-hp-valentino-win-ruby-futurity-round-2/' }
 ] },
@@ -1738,7 +1738,10 @@ moreStables: barnRows.length > shownStables, showMore: () => this.setState({ sho
 };
 
 // Quarterish, the news page. It shows the same approved news as the homepage, with nothing folded away. A horse with a full story isn't repeated in the columns.
-const told = TALK.map((t) => ({ ...t, label: 'Coverage of ' + t.head, anchor: 'q-story-' + slug(t.head), ours: '', go: undefined, ...ourLink(t), links: t.links.map(([source, url, adds]) => ({ source, url, adds })), talk: TALK_KINDS.filter((what) => (t.talk || {})[what]).map((what) => ({ what, items: t.talk[what].map(([name, url], i, all) => ({ name, url, after: i < all.length - 1 ? ', ' : '' })) })) }));
+// `added` or `updated` is the day we published it. For that day and the next, the story says "New" with a yellow highlighter on its headline, or just "Updated". Then both clear by themselves.
+const recent = (iso) => !!iso && daysTo(iso) >= -1;
+const freshOf = (t) => ({ fresh: recent(t.added) ? 'New' : recent(t.updated) ? 'Updated' : '', mark: recent(t.added) ? 'qmark' : '' });
+const told = TALK.map((t) => ({ ...t, ...freshOf(t), label: 'Coverage of ' + t.head, anchor: 'q-story-' + slug(t.head), ours: '', go: undefined, ...ourLink(t), links: t.links.map(([source, url, adds]) => ({ source, url, adds })), talk: TALK_KINDS.filter((what) => (t.talk || {})[what]).map((what) => ({ what, items: t.talk[what].map(([name, url], i, all) => ({ name, url, after: i < all.length - 1 ? ', ' : '' })) })) }));
 const horseNews = told.filter((t) => !t.beyond);
 const lead = horseNews.find((t) => t.lead) || horseNews[0];
 // About half the other stories sit beside the top story, so the two columns end near each other.
@@ -1750,7 +1753,7 @@ const quarterish = {
 banner: { src: './quarterish-banner.jpg', at: '100% 50%', alt: 'Dark brown horses in a misty golden field under a soft blue sky', say: 'Horses in the mist.', by: 'Joseph Daniel', url: 'https://unsplash.com/photos/three-people-riding-horses-on-brown-field-during-daytime-7FprFl6VIu8' },
 lead, side: others.slice(0, half), under: others.slice(half), beyond: told.filter((t) => t.beyond),
 nums: NEWS.flatMap((g) => g.items).filter((n) => n.num).slice(0, 4).map((n, i) => ({ big: n.num[0], what: n.num[1], url: n.url, bg: ['#F2CC72', '#D5E0D0', '#F1D3BB', '#E3DCEB'][i] })),
-groups: NEWS.map((g) => ({ title: g.title, anchor: 'q-' + slug(g.title), items: g.items.filter((n) => !TALK.some((t) => n.name.includes(t.name))).map((n) => ({ ...n, label: n.source + ' on ' + n.name })) })).filter((g) => g.items.length),
+groups: NEWS.map((g) => ({ title: g.title, anchor: 'q-' + slug(g.title), items: g.items.filter((n) => !TALK.some((t) => n.name.includes(t.name))).map((n) => ({ ...n, ...freshOf(n), label: n.source + ' on ' + n.name })) })).filter((g) => g.items.length),
 ranches: updates.filter((u, i) => !UPDATES[i].site).slice(0, 6),
 league: 'Pick five foals due in 2027 and build your own fantasy stable. ' + plural(waiting.length, 'foal') + ' on the way' + (nextDue ? ', the first around ' + new Date(nextDue + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : '') + '.'
 };
