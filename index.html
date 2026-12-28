@@ -100,6 +100,7 @@ html{scroll-padding-top:60px}
 .qmore{margin-top:22px}.qstory{border-top:1px solid #D8D3C8;padding:16px 0 20px;font-size:14px}.qstory .thead{font-size:22px}.qstory p{margin:0}.qmain .tlinks{font-size:14px}
 @media (min-width:960px){.qfront{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.qfront{grid-template-rows:auto 1fr}.qside{position:relative;grid-column:2;grid-row:1/span 2}.qside::before{content:'';position:absolute;left:-24px;top:0;bottom:16px;border-left:1px solid #D8D3C8}.qside .qstory:first-child{border-top:0;padding-top:0}}@media (max-width:959px){.qmore{margin-top:4px}.qmore .qstory:first-child{border-top:0 !important}.qside{margin-top:22px}}
 .qnums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media (min-width:900px){.qnums{grid-template-columns:repeat(4,minmax(0,1fr))}}.qnum{display:block;box-sizing:border-box;padding:12px 14px 14px;border-radius:4px;text-decoration:none;font-size:14px;color:#1E1C1A}.qnum:hover{color:#1E1C1A;box-shadow:inset 0 0 0 1px currentColor}.qnum b{display:block;font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.15}
+@media (min-width: 1100px){.qtwo.qthree{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .qsec{margin-top:28px;border-top:1px solid #1E1C1A;padding-top:14px}.qtwo{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}@media (min-width:760px){.qtwo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qlow{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px}@media (min-width:960px){.qlow{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}}
 .qday{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 14px;border-top:1px solid #D8D3C8;padding:12px 0;font-size:15px}
@@ -205,6 +206,7 @@ html{scroll-padding-top:60px}
 .qmore{margin-top:22px}.qstory{border-top:1px solid #D8D3C8;padding:16px 0 20px;font-size:14px}.qstory .thead{font-size:22px}.qstory p{margin:0}.qmain .tlinks{font-size:14px}
 @media (min-width:960px){.qfront{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.qfront{grid-template-rows:auto 1fr}.qside{position:relative;grid-column:2;grid-row:1/span 2}.qside::before{content:'';position:absolute;left:-24px;top:0;bottom:16px;border-left:1px solid #D8D3C8}.qside .qstory:first-child{border-top:0;padding-top:0}}@media (max-width:959px){.qmore{margin-top:4px}.qmore .qstory:first-child{border-top:0 !important}.qside{margin-top:22px}}
 .qnums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media (min-width:900px){.qnums{grid-template-columns:repeat(4,minmax(0,1fr))}}.qnum{display:block;box-sizing:border-box;padding:12px 14px 14px;border-radius:4px;text-decoration:none;font-size:14px;color:#1E1C1A}.qnum:hover{color:#1E1C1A;box-shadow:inset 0 0 0 1px currentColor}.qnum b{display:block;font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.15}
+@media (min-width: 1100px){.qtwo.qthree{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .qsec{margin-top:28px;border-top:1px solid #1E1C1A;padding-top:14px}.qtwo{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}@media (min-width:760px){.qtwo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qlow{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px}@media (min-width:960px){.qlow{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}}
 .qday{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 14px;border-top:1px solid #D8D3C8;padding:12px 0;font-size:15px}
@@ -854,6 +856,24 @@ html{scroll-padding-top:60px}
 </div>
 </section>
 
+<sc-if value="{{ q.anyWorld }}" hint-placeholder-val="{{ true }}"><section id="q-world" class="qsec" aria-labelledby="q-world-title">
+<div class="kick">World news</div><h2 id="q-world-title" class="qh2" style="margin-bottom: 14px">Quarter horses around the world</h2>
+<div class="qtwo qthree">
+<sc-for list="{{ q.world }}" as="t" hint-placeholder-count="2"><article class="qstory" id="{{ t.anchor }}">
+<div class="qwhen"><sc-if value="{{ t.fresh }}" hint-placeholder-val="{{ false }}"><b class="qnew">{{ t.fresh }}</b> · </sc-if><b>{{ t.name }}</b> · {{ t.when }}</div>
+<h3 class="thead"><span class="{{ t.mark }}">{{ t.head }}</span></h3>
+<p>{{ t.text }}</p>
+<ul class="tlinks" aria-label="{{ t.label }}">
+<sc-for list="{{ t.links }}" as="k" hint-placeholder-count="3">
+<li><a href="{{ k.url }}" target="_blank" rel="noopener">{{ k.source }} ↗</a> <span>{{ k.adds }}</span></li>
+</sc-for>
+</ul>
+<sc-for list="{{ t.talk }}" as="w" hint-placeholder-count="0"><p class="qtalk"><b>{{ w.what }}:</b> <sc-for list="{{ w.items }}" as="i" hint-placeholder-count="2"><a href="{{ i.url }}" target="_blank" rel="noopener">{{ i.name }}</a>{{ i.after }}</sc-for></p></sc-for>
+<sc-if value="{{ t.ours }}" hint-placeholder-val="{{ false }}"><button type="button" class="tours" onClick="{{ t.go }}">{{ t.ours }} →</button></sc-if>
+</article></sc-for>
+</div>
+</section></sc-if>
+
 <section id="q-beyond" class="qsec" aria-labelledby="q-beyond-title">
 <div class="kick">Around the horse world</div><h2 id="q-beyond-title" class="qh2" style="margin-bottom: 14px">Beyond the quarter horse</h2>
 <div class="qtwo">
@@ -1213,7 +1233,7 @@ const clipsOf = (v) => [
 // Big stories from any breed or sport. Each groups the coverage of one event, and every link was opened and read.
 // The red link under a story builds itself from the foal list, so counts and dates stay right. Set one of these, or neither:
 // `horse`, the exact registered name of a sire or mare in FOALS, or `topic`, a breed set on a foal or 'embryos'.
-// On Quarterish, `lead` marks the top story and `beyond` a story that isn't about quarter horses.
+// On Quarterish, `lead` marks the top story, `beyond` a story that isn't about quarter horses, and `world` quarter horse news from outside the US. Start a world story's `when` with the country, and say which language a link is in when it isn't English.
 // More coverage and talk under a story, as small lines of names: talk: { More: [[name, url]], 'Blogs and newsletters': [...], TikTok: [['@name', url]] }. Lines show in this order, and only when filled.
 const TALK_KINDS = ['More', 'Blogs and newsletters', 'TikTok', 'Instagram', 'YouTube', 'X', 'Reddit'];
 const TALK = [
@@ -1245,6 +1265,16 @@ const TALK = [
 ['AQHA, heel horse', 'https://www.aqha.com/-/2026-nutrena-heel-horse-of-the-year-presented-by-aqha', "Meet Jake Long's Copper"],
 ['AQHA, breakaway horse', 'https://www.aqha.com/-/2026-nutrena-breakaway-roping-horse-of-the-year-presented-by-aqha', "Meet Rylee George's Copper"],
 ['WPRA', 'https://wpra.com/2026-nutrena-horse-of-the-year-presented-by-aqha/', 'The October announcement']] },
+{ world: true, added: '2026-12-28', name: 'GP Sunrise At Six', when: 'Italy · Nov 2026', head: 'GP Sunrise At Six Wins the Reining Futurity in Cremona', text: 'The stallion scored 230.5 with French rider Arnaud Girinon to win the top class for 3-year-olds. His sire, Inferno Sixty Six, is a registered Quarter Horse. The reports do not give his own breed.', links: [
+['IRHA Futurity', 'https://futurity.it/en/2026/11/15/the-880000-added-irha-irhba-nrha-futurity-presented-by-foals-r-us-closes-with-girinon-crowned-champion-and-sicuro-surpassing-the-million-dollar-mark/', 'The final, from the show'],
+['Cavallo Magazine', 'https://www.cavallomagazine.it/western/all-futurity-round-up-country-festival-i-campioni-di-cremona-2026', 'All the champions (in Italian)']] },
+{ world: true, added: '2026-12-28', name: 'Inferno Sixty Six', when: 'Brazil · May 2026', head: 'Half of a Reining Stallion Sells for 44 Million Reais', text: 'Inferno Sixty Six, known in Brazil as Gênesis 66, was the top seller at the JBJ Ranch auction in Goiás. The price bought a half share. He is registered as both a Quarter Horse and a Paint.', links: [
+['Bloomberg Línea', 'https://www.bloomberglinea.com.br/agro/leilao-da-jbj-ranch-em-goias-tem-cavalo-vendido-a-r-44-milhoes-e-supera-expectativas/', 'The sale (in Portuguese)'],
+['Portal IN', 'https://www.portalin.com.br/negocios/jbj-ranch-movimenta-r-257-milhoes-em-goias-e-registra-venda-milionaria-de-genesis-66/', 'The auction totals (in Portuguese)'],
+['StallionCompare', 'https://stallioncompare.com/stallion/inferno-sixty-six', 'His parents and registries']] },
+{ world: true, added: '2026-12-28', name: 'Peligrosita Eagle', when: 'Mexico · Oct 2026', head: 'Peligrosita Eagle Wins Two Futurities in Mexico City', text: 'The filly won the Futurity Subasta Selecta by half a length in August, then the Futurity Desafío Crianza Mexicana by a head in October, StallioneSearch reports.', links: [
+['StallioneSearch, August', 'https://www.stallionesearch.com/racing-news/peligrosita-eagle-reigns-supreme-in-the-subasta-selecta-futurity-rg2', 'The August win'],
+['StallioneSearch, October', 'https://www.stallionesearch.com/racing-news/peligrosita-eagle-rallies-to-win-futurity-desafio-crianza-mexicana-in-photo-finish', 'The photo finish']] },
 { beyond: true, name: 'Thoroughbreds', when: 'Oct 2026', head: 'Fewer Thoroughbred Foals Are Expected in 2027', text: 'The Jockey Club projects 16,500 foals in North America, about 500 fewer than in 2026.', links: [
 ['Thoroughbred Daily News', 'https://www.thoroughbreddailynews.com/foal-crop-drops-again-sierra-leone-is-most-active-sire', 'The report and the busiest sires'],
 ['Racing Post', 'https://www.racingpost.com/bloodstock/bloodstock-news/international/north-american-foal-crop-forecast-to-fall-to-16500-by-2027-as-mares-covered-drop-30-per-cent-in-11-years-a5nho7X8uxla/', 'The 11-year trend'],
@@ -1748,7 +1778,7 @@ moreStables: barnRows.length > shownStables, showMore: () => this.setState({ sho
 const recent = (iso) => !!iso && daysTo(iso) >= -1;
 const freshOf = (t) => ({ fresh: recent(t.added) ? 'New' : recent(t.updated) ? 'Updated' : '', mark: recent(t.added) ? 'qmark' : '' });
 const told = TALK.map((t) => ({ ...t, ...freshOf(t), label: 'Coverage of ' + t.head, anchor: 'q-story-' + slug(t.head), ours: '', go: undefined, ...ourLink(t), links: t.links.map(([source, url, adds]) => ({ source, url, adds })), talk: TALK_KINDS.filter((what) => (t.talk || {})[what]).map((what) => ({ what, items: t.talk[what].map(([name, url], i, all) => ({ name, url, after: i < all.length - 1 ? ', ' : '' })) })) }));
-const horseNews = told.filter((t) => !t.beyond);
+const horseNews = told.filter((t) => !t.beyond && !t.world);
 const lead = horseNews.find((t) => t.lead) || horseNews[0];
 // About half the other stories sit beside the top story, so the two columns end near each other.
 const half = Math.max(2, Math.ceil((horseNews.length - 1) / 2));
@@ -1757,7 +1787,7 @@ const monthOf = (t) => Date.parse('1 ' + t.when.split(' · ').pop()) || 0;
 const others = horseNews.filter((t) => t !== lead).sort((a, b) => monthOf(b) - monthOf(a));
 const quarterish = {
 banner: { src: './quarterish-banner.jpg', at: '100% 50%', alt: 'Dark brown horses in a misty golden field under a soft blue sky', say: 'Horses in the mist.', by: 'Joseph Daniel', url: 'https://unsplash.com/photos/three-people-riding-horses-on-brown-field-during-daytime-7FprFl6VIu8' },
-lead, side: others.slice(0, half), under: others.slice(half), beyond: told.filter((t) => t.beyond),
+lead, side: others.slice(0, half), under: others.slice(half), beyond: told.filter((t) => t.beyond), world: told.filter((t) => t.world), anyWorld: told.some((t) => t.world),
 nums: NEWS.flatMap((g) => g.items).filter((n) => n.num).slice(0, 4).map((n, i) => ({ big: n.num[0], what: n.num[1], url: n.url, bg: ['#F2CC72', '#D5E0D0', '#F1D3BB', '#E3DCEB'][i] })),
 groups: NEWS.map((g) => ({ title: g.title, anchor: 'q-' + slug(g.title), items: g.items.filter((n) => !TALK.some((t) => n.name.includes(t.name))).map((n) => ({ ...n, ...freshOf(n), label: n.source + ' on ' + n.name })) })).filter((g) => g.items.length),
 ranches: updates.filter((u, i) => !UPDATES[i].site).slice(0, 6),
