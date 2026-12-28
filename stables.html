@@ -1794,7 +1794,7 @@ noteClose: () => { try { localStorage.setItem(NOTE_KEY, '1'); } catch (e) {} thi
 sires, topSires, topTied, updates, stats, views, rank,
 q: quarterish, newsPage: link('quarterish'), onNews: pageNow === 'quarterish', offNews: pageNow !== 'quarterish', shell: pageNow === 'quarterish' ? 'qpage' : '', onHome: pageNow === 'home', onSires: pageNow === 'sires', onBarns: pageNow === 'stables', barnsPage: link('stables'), ...barns,
 stable, favTurn: st.favOpen ? 'rotate(180deg)' : 'rotate(0deg)', favShut: () => { restMenus(); this.setState({ favOpen: false }); },
-favKey: (e) => { if (e.key === 'Escape' && st.favOpen) { this.setState({ favOpen: false }); const el = document.querySelector('.favs'); if (el) el.focus(); } }, homePage: link('top'), siresPage: link('sires'), aboutLink: link('about'),
+favKey: (e) => { if (e.key === 'Escape' && st.favOpen) { this.setState({ favOpen: false }); const el = document.querySelector('.favs'); if (el) el.focus(); } }, homePage: link('top'), siresPage: link('sires'), aboutLink: link(pageNow === 'quarterish' ? 'q-about' : 'about'),
 tabNow: tab === 'now', tabFuture: tab === 'future',
 tabs: [['now', 'Foals on the way', waiting.length], ['future', 'Foals of the future', embryoCount]].map(([key, name, count]) => ({ name, count, on: tab === key, go: () => this.setState({ tab: key }) })),
 embryoLine: plural(embryoCount, 'embryo') + ' waiting for a mare',
