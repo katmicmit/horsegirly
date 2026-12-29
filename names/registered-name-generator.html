@@ -33,6 +33,8 @@ button.go{background:var(--ink);color:#fff}button:hover{background:#fff}button.g
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 .look{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.look p{flex:1 1 280px}.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:4px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none}.btn:hover{background:#3b3733}
 .rnd{display:inline-flex;align-items:center;gap:9px;border-color:#5b3a8c;background:#5b3a8c;color:#fff;font-weight:600}button.rnd:hover{background:#472c70}
+.pick{position:relative;display:flex;align-items:center;height:46px;padding:0 40px 0 14px;border-radius:4px;font-weight:500;background:#8fcbe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 14 14' fill='none' stroke='%231e1c1a' stroke-width='1.8'%3E%3Cpath d='M2 4.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}.pick:hover{background-color:#7cbfde}.pick select{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--deep);outline-offset:2px}
+#f .grp input{background:#fff3ea;border-color:#d98a50}#f .grp label:nth-of-type(3n+2) input{background:#fffae6;border-color:#c9a52f}#f .grp label:nth-of-type(3n) input{background:#fef1f6;border-color:#d97fa1}#f .go{background:#0f6b57;border-color:#0f6b57}#f .go:hover{background:#0a5344}
 .play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);padding-block:36px 48px}
 form{display:grid;gap:16px;align-content:start}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -68,7 +70,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <div class="look"><a class="btn" id="look" href="https://quarterhorseresource.com/home">Copy it and look it up</a><p class="hint" id="lookhint">Opens Quarter Horse Resource, AQHA’s free lookup. Paste the name there. If a horse comes up, the name is in use.</p></div></div></section>
 <main class="w play">
 <form id="f" autocomplete="off">
-<label for="mode">How should we build it?<select id="mode"><option value="fun">Fun questions</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></label>
+<div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div>
 <div class="grp" data-for="an vn nv van"><p class="hint">Add your own words, or leave them blank and we’ll choose.</p>
 <label for="verb" data-for="vn nv van">Verb <small>Something you do</small><input id="verb" maxlength="20" placeholder="Dance"></label>
 <label for="adj" data-for="an van">Adjective <small>A word that describes</small><input id="adj" maxlength="20" placeholder="Golden"></label>
