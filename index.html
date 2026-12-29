@@ -949,15 +949,14 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <section id="q-about" class="qsec" aria-labelledby="q-about-title">
 <div class="kick">About Quarterish</div><h2 id="q-about-title" class="qh2" style="margin-bottom: 10px">What is a news aggregator?</h2>
 <div class="qabout">
-<p>It gathers stories from many places so you don't have to visit each one. We read the horse publications, sale companies and ranch news, sum up each story in a line or two, and link you to the full version. A few of those sites may ask you to subscribe, but you'll always know what happened and who reported it.</p>
-<p>Accuracy is a priority, and we strive for 100%. Checking details can be difficult and take time, so if you spot something off, please <button type="button" class="tours" onClick="{{ shareOpenUp }}">tell us</button>.</p>
-<p>We choose stories by how big the news is, how many sources cover it, how new it is, and whether it involves horses our readers follow. No one can pay to be in the news or to move up the page.</p>
-<div><p>Quarterish is independent. We are not connected to Quarter Horse News, AQHA or any other publication, association or ranch we link to.</p><p>We aggregate the news, not the creators. We love the breeders and creators who share their horses. Their photos and videos stay theirs, and we link to them so you can follow along.</p></div>
+<p>It gathers stories from many places so you don't have to visit each one. We sum up each story in a line or two and link you to the full version. A few of those sites may ask you to subscribe.</p>
+<p>We choose stories by how big and how new they are, and how many sources cover them. No one can pay to be in the news or to move up the page. We strive for 100% accuracy, so if you spot something off, please <button type="button" class="tours" onClick="{{ shareOpenUp }}">tell us</button>.</p>
 </div>
 <details id="q-allowed" class="qask"><summary>Wait, can you do that?</summary>
 <div class="qabout">
 <div><p>Yes, it's a real thing. News aggregators have been pointing readers to good reporting for more than 20 years. You have probably used one today.</p>
-<p>Here's how we do it. We write our own short summaries, name the source and link you straight to it. We don't copy articles or use their photos. The reporters did the hard work, so we want you to go read it.</p></div>
+<p>We write our own short summaries and don't copy articles or use their photos. The reporters did the hard work, so we want you to go read it.</p>
+<p>Did you publish one of these stories? Thank you. If you'd like a link changed or removed, <button type="button" class="tours" onClick="{{ shareOpenUp }}">send us a note</button>.</p></div>
 <div><p>A few other great news aggregators to explore:</p>
 <ul>
 <li><a href="https://news.google.com/" target="_blank" rel="noopener">Google News ↗</a> <span style="color: #6B645A">top stories from everywhere</span></li>
@@ -966,7 +965,6 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <li><a href="https://ground.news/" target="_blank" rel="noopener">Ground News ↗</a> <span style="color: #6B645A">how different outlets cover one story</span></li>
 <li><a href="https://flipboard.com/" target="_blank" rel="noopener">Flipboard ↗</a> <span style="color: #6B645A">stories sorted by what you love</span></li>
 </ul></div>
-<div><p>Did you publish one of these stories? Thank you for the work you do. If you'd like a link changed or removed, <button type="button" class="tours" onClick="{{ shareOpenUp }}">send us a note</button> and we'll take care of it.</p></div>
 </div>
 </details>
 </section>
@@ -975,9 +973,10 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 
 <footer style="border-top: 1px solid #1E1C1A; background: #F4F0E8">
 <div style="max-width: var(--page,1440px); box-sizing: border-box; margin: 0 auto; padding: 36px clamp(20px, 3.4vw, 48px) 72px; display: flex; flex-wrap: wrap; gap: 28px 56px; font-size: 14px; color: #4A453E">
+<sc-if value="{{ offNews }}" hint-placeholder-val="{{ true }}">
 <section id="transparency" style="flex: 2 1 420px; min-width: 0">
 <h2 style="margin: 0 0 6px; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 20px; color: #1E1C1A">Full transparency</h2>
-<p style="margin: 0"><sc-if value="{{ onNews }}" hint-placeholder-val="{{ false }}"><span>Quarterish is the news page of HorseGirly. </span></sc-if>HorseGirly is an experimental fan site, compiled from publicly available information. We strive for accuracy, so feel free to provide updates or corrections. We are not affiliated with any breeder or breed association.</p>
+<p style="margin: 0">HorseGirly is an experimental fan site, compiled from publicly available information. We strive for accuracy, so feel free to provide updates or corrections. We are not affiliated with any breeder or breed association.</p>
 </section>
 <section id="fills" style="flex: 1 1 300px; min-width: 0">
 <h2 style="margin: 0 0 6px; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 20px; color: #1E1C1A">How Foal Watch fills up</h2>
@@ -989,6 +988,15 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <a href="#share" onClick="{{ shareOpenUp }}" style="padding: 12px 0">Contact</a>
 </div>
 <p style="flex: 1 1 100%; margin: -16px 0 0; max-width: 860px; font-size: 13px; line-height: 1.5; color: #6B645A; text-wrap: pretty">HorseGirly is an independent fan resource and data tracker. All horse names, ranch names, and embedded videos belong to their respective owners and creators. Not affiliated with, endorsed by, or sponsored by any listed breeding operation.</p>
+</sc-if>
+<sc-if value="{{ onNews }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 0 24px; margin: -12px 0 -28px">
+<a href="{{ aboutLink.href }}" onClick="{{ aboutLink.go }}" style="padding: 12px 0">About</a>
+<a href="#share" onClick="{{ shareFix }}" style="padding: 12px 0">Breeders: correct a listing</a>
+<a href="#share" onClick="{{ shareOpenUp }}" style="padding: 12px 0">Contact</a>
+</div>
+</sc-if>
+<sc-if value="{{ onNews }}" hint-placeholder-val="{{ false }}"><p style="flex: 1 1 100%; margin: 0; max-width: 860px; font-size: 13px; line-height: 1.5; color: #6B645A; text-wrap: pretty">Quarterish is the news page of HorseGirly, an independent fan site. We are not affiliated with AQHA, Quarter Horse News, or any ranch, publication or association we link to. Names, photos and videos belong to their owners and creators.</p></sc-if>
 </div>
 </footer>
 
@@ -1872,7 +1880,7 @@ list: CROSSES.list.map((c) => ({ fav: fav('Stud news', c.dam + ' × ' + c.sire, 
 noteShown: !(st.noteClosed || noteSeen()),
 noteClose: () => { try { localStorage.setItem(NOTE_KEY, '1'); } catch (e) {} this.setState({ noteClosed: true }); },
 sires, topSires, topTied, updates, stats, views, rank,
-q: quarterish, newsPage: link('quarterish'), onNews: pageNow === 'quarterish', offNews: pageNow !== 'quarterish', shell: pageNow === 'quarterish' ? 'qpage' : '', onHome: pageNow === 'home', onSires: pageNow === 'sires', onBarns: pageNow === 'stables', barnsPage: link('stables'), ...barns,
+q: quarterish, newsPage: link('quarterish'), onNews: pageNow === 'quarterish', offNews: !(pageNow === 'quarterish'), offNews: pageNow !== 'quarterish', shell: pageNow === 'quarterish' ? 'qpage' : '', onHome: pageNow === 'home', onSires: pageNow === 'sires', onBarns: pageNow === 'stables', barnsPage: link('stables'), ...barns,
 stable, favTurn: st.favOpen ? 'rotate(180deg)' : 'rotate(0deg)', favShut: () => { restMenus(); this.setState({ favOpen: false }); },
 favKey: (e) => { if (e.key === 'Escape' && st.favOpen) { this.setState({ favOpen: false }); const el = document.querySelector('.favs'); if (el) el.focus(); } }, homePage: link('top'), siresPage: link('sires'), aboutLink: link(pageNow === 'quarterish' ? 'q-about' : 'about'),
 tabNow: tab === 'now', tabFuture: tab === 'future',
