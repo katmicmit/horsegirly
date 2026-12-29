@@ -113,7 +113,7 @@ for mark, new in [('<!-- SITE-HEAD -->', '\n'.join([
     f'<meta property="og:image" content="{SITE}preview.png">', '<meta name="twitter:card" content="summary_large_image">',
     '<script src="./links.js" defer></script>', '<script>if (/(^|\\.)horsegirly\\.com$/.test(location.hostname)) document.write(\'<script async data-goatcounter="https://horsegirly.goatcounter.com/count" src="https://gc.zgo.at/count.js"><\\/script>\')</script>', f'<style>{rules}\n.site a{{color:#1E1C1A;flex-shrink:0}}.site .logo{{font:500 clamp(40px,3.4vw,46px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;text-decoration:none}}.site .logo span{{color:#A04E55}}</style>'])),
     ('<!-- SITE-HEADER -->', '<div class="site"><div style="max-width:1440px;margin:0 auto;padding:10px clamp(20px,3.4vw,48px) 4px"><div class="mast"><div style="display:flex;align-items:center;gap:14px"><a href="./" class="logo">horse<span>girly</span></a><span class="tagline">Quarter horse fantasy league</span></div>'
-     f'<div class="mside"><a href="{NEWS}" class="tonews"><span class="on">News on </span><span style="font-weight:600">Quarterish</span> ›</a><a href="./stables" class="tonews favs" style="font-weight:600">My Fantasy Stable</a></div></div></div></div>'
+     f'<div class="mside"><a href="{NEWS}" class="tonews">More Horse News <span class="nl">on <span style="font-weight: 600">Quarterish.com</span> ›</span></a><a href="./stables" class="tonews favs" style="font-weight:600">My Fantasy Stable</a></div></div></div></div>'
      f'<nav class="bar site" aria-label="Sections"><div class="barin"><div class="menurow"><div class="strip">{menu}</div></div></div></nav>')]:
     assert page.count(mark) == 1, mark
     page = page.replace(mark, new)
