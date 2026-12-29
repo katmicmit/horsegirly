@@ -39,7 +39,7 @@
 const MAX = 20;
 const WEAK = new Set('a an the of to is are was be been and or but for in on at by with that this it its will would can your my our his her their from as not very if when than then so into who which what has have had do does am i im shall may must just those one ill ive id'.split(' '));
 const OKSTART = new Set('do just what who not my your those one'.split(' '));
-const BAD = /fuck|shit|bitch|cunt|dick|cock(?!t|er|a)|penis|vagina|slut|whore|nigg|fagg|rape(?!s)|nazi|hitler|pussy|bastard|asshole|porn|\b(ass|tits?|cum|sex|sexy|damn|hell|kill|suicide)\b/i;
+const BAD = { test: n => rude(n) }; // the word list is in names/mix.js
 const NOPE = /^(n\/?a|none?|nope|nothing|idk|dunno|unknown|not sure|no idea|no clue|\?+|-+|(i )?(don'?t|do not|never|can'?t|didn'?t|hate)\b.*|i have no\b.*|no .*)$/i;
 
 function clean(s) {
@@ -239,6 +239,7 @@ function randomName(used, rnd = Math.random) {
   }
   used.clear(); return randomName(used, rnd);
 }
+/* names/mix.js goes here */
 // Pick a varied handful: one from each kind of idea before repeating a kind.
 function pick(list, count, used, rnd = Math.random) {
   let pool = list.filter(x => !used.has(x.n)); let fresh = false;
@@ -255,7 +256,7 @@ const $ = i => host.querySelector('#rng-' + i), sq = s => s.toLowerCase().replac
 const FIELD = { fruit: ['Favorite fruit', 'Peaches'], fortune: ['Last fortune cookie', 'A pleasant surprise is waiting for you'], gran: ['Great-grandmother’s name', 'Opal'], place: ['Where you’d go tomorrow', 'Nashville'], saying: ['What you always say', 'Bless your heart'], verb: ['Verb', 'Dance'], adj: ['Adjective', 'Golden'], noun: ['Noun', 'Whiskey'], sire: ['Sire (the dad)', 'VS Code Red'], dam: ['Dam (the mom)', 'Goody Goody Gumdrops'], letters: ['Ranch letters', 'RS'] };
 const USE = { fun: ['fruit', 'fortune', 'gran', 'place', 'saying'], an: ['adj', 'noun'], vn: ['verb', 'noun'], nv: ['noun', 'verb'], van: ['verb', 'adj', 'noun'], par: ['sire', 'dam', 'letters'] };
 const SHORT = { fortune: 'Fortune cookie', gran: 'Great-grandma' };
-const V = {}, used = new Set();
+const V = {}, used = new Set(); let turns = {};
 const input = k => `<input id="rng-${k}" data-k="${k}" maxlength="${k === 'letters' ? 3 : 200}" aria-label="${FIELD[k][0]}" placeholder="${SHORT[k] || FIELD[k][0]}">`;
 const shown = () => USE[$('mode').value].slice(0, 3);
 function fields() {
@@ -267,17 +268,18 @@ function fields() {
 function go() {
   const m = $('mode').value, keys = shown(), a = Object.fromEntries(keys.map(k => [k, V[k] || '']));
   if (keys.length && !keys.some(k => a[k].trim())) { $('name').textContent = 'Fill in a box, or press Random'; $('first').querySelector('input').focus(); return; }
-  const r = m === 'fun' || m === 'par' ? build(a) : buildWords(m, a);
-  const list = r.list.filter(x => x.g !== 'plain' && !TAKEN.has(sq(x.n)));
-  // With their own words, start with the names that use the most of them.
-  const own = m === 'fun' || m === 'par' ? [] : keys.map(k => sq(clean(a[k])).slice(0, 4).replace(/e$/, '')).filter(Boolean), uses = x => own.filter(w => sq(x.n).includes(w)).length;
-  const left = list.filter(x => !used.has(x.n)), most = Math.max(...left.map(uses)), best = left.filter(x => uses(x) === most);
-  $('name').textContent = list.length ? pick(best.length && (most || !own.length) ? best : list.filter(x => !own.length || uses(x)), 1, used).out[0].n : 'Try another word';
+  const list = mixNames(m, a).list.filter(x => x.g !== 'plain' && !TAKEN.has(sq(x.n)));
+  if (!list.length) { $('name').textContent = 'Try another word'; return; }
+  // Take turns between the kinds of mix, so no one box is the favorite.
+  let left = list.filter(x => !used.has(x.n)); if (!left.length) { used.clear(); left = list; }
+  const least = Math.min(...left.map(x => turns[x.g] || 0)), kinds = [...new Set(left.filter(x => (turns[x.g] || 0) === least).map(x => x.g))];
+  const g = kinds[Math.floor(Math.random() * kinds.length)], of = left.filter(x => x.g === g), n = of[Math.floor(Math.random() * of.length)].n;
+  turns[g] = least + 1; used.add(n); $('name').textContent = n;
 }
 const root = host.querySelector('#rng');
-root.addEventListener('input', e => { if (e.target.dataset.k) { V[e.target.dataset.k] = e.target.value; used.clear(); } });
+root.addEventListener('input', e => { if (e.target.dataset.k) { V[e.target.dataset.k] = e.target.value; used.clear(); turns = {}; } });
 root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); go(); });
-$('mode').addEventListener('change', () => { used.clear(); fields(); });
+$('mode').addEventListener('change', () => { used.clear(); turns = {}; fields(); });
 const rolled = new Set();
 $('random').onclick = () => { let n; do n = randomName(rolled); while (TAKEN.has(sq(n))); $('name').textContent = n; };
 // A small button opens the game.

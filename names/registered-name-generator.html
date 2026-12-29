@@ -111,7 +111,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 const MAX = 20;
 const WEAK = new Set('a an the of to is are was be been and or but for in on at by with that this it its will would can your my our his her their from as not very if when than then so into who which what has have had do does am i im shall may must just those one ill ive id'.split(' '));
 const OKSTART = new Set('do just what who not my your those one'.split(' '));
-const BAD = /fuck|shit|bitch|cunt|dick|cock(?!t|er|a)|penis|vagina|slut|whore|nigg|fagg|rape(?!s)|nazi|hitler|pussy|bastard|asshole|porn|\b(ass|tits?|cum|sex|sexy|damn|hell|kill|suicide)\b/i;
+const BAD = { test: n => rude(n) }; // the word list is in names/mix.js
 const NOPE = /^(n\/?a|none?|nope|nothing|idk|dunno|unknown|not sure|no idea|no clue|\?+|-+|(i )?(don'?t|do not|never|can'?t|didn'?t|hate)\b.*|i have no\b.*|no .*)$/i;
 
 function clean(s) {
@@ -311,6 +311,7 @@ function randomName(used, rnd = Math.random) {
   }
   used.clear(); return randomName(used, rnd);
 }
+/* names/mix.js goes here */
 // Pick a varied handful: one from each kind of idea before repeating a kind.
 function pick(list, count, used, rnd = Math.random) {
   let pool = list.filter(x => !used.has(x.n)); let fresh = false;
@@ -362,9 +363,9 @@ function make(reset) {
   const Q = ['fruit', 'fortune', 'gran', 'place', 'saying'], PA = ['sire', 'dam'], W = ['an', 'vn', 'nv', 'van'];
   let r;
   sample = m === 'fun' ? !has([...Q, 'coat', 'sex']) : m === 'par' && !has(PA);
-  if (m === 'fun') r = build(sample ? SAMPLE : only(...Q, 'coat', 'sex'));
-  else if (m === 'par') r = build(sample ? { sire: 'VS Code Red', dam: 'Goody Goody Gumdrops', letters: v.letters } : only(...PA, 'letters'));
-  else r = buildWords(m, only('verb', 'adj', 'noun', 'coat', 'sex'));
+  if (m === 'fun') r = mixNames('fun', sample ? SAMPLE : only(...Q, 'coat', 'sex'));
+  else if (m === 'par') r = mixNames('par', sample ? { sire: 'VS Code Red', dam: 'Goody Goody Gumdrops', letters: v.letters } : only(...PA, 'letters'));
+  else r = mixNames(m, only('verb', 'adj', 'noun', 'coat', 'sex'));
   list = r.list.filter(x => !TAKEN.has(squash(x.n))); if (reset) used.clear();
   const p = pick(list, 7, used); shown = p.out;
   const miss = r.unused.map(k => LABEL[k]);

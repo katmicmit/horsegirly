@@ -84,7 +84,8 @@ if SPLIT:
 
 # The registered name generator: names.js puts the small one on the homepage, beside the foal tabs, and /registered-name-generator is the full page.
 # Both are made from the two files in names/. Answers stay in the visitor's browser.
-strip = open('names/homepage-strip.html', encoding='utf8').read()
+mix = open('names/mix.js', encoding='utf8').read()
+strip = open('names/homepage-strip.html', encoding='utf8').read().replace('/* names/mix.js goes here */', mix)
 css, body, code = re.fullmatch(r'<style>(.*?)</style>\s*(<section.*?</section>)\s*<script>(.*)</script>\s*', strip, re.S).groups()
 open('names.js', 'w', encoding='utf8').write(f"""// Made by build.py from names/homepage-strip.html.
 (function () {{
@@ -101,7 +102,7 @@ look(); new MutationObserver(look).observe(document.body, {{ childList: true, su
 """)
 rules = '\n'.join(l for l in re.search(r'<helmet>(.*?)</helmet>', source, re.S)[1].splitlines() if re.match(r'\.(mast|tagline|bar|barin|menurow|mname)\{', l))
 menu = ''.join(f'<a href="{u}" class="mname">{n}</a>' for n, u in [('Foal Watch', './#board'), ('Headline News', './#news'), ('Latest Updates', './#updates'), ('Studs and Sires', './sires'), ('Resources', './#learn')])
-page = open('names/registered-name-generator.html', encoding='utf8').read()
+page = open('names/registered-name-generator.html', encoding='utf8').read().replace('/* names/mix.js goes here */', mix)
 get = lambda p: re.search(p, page)[1]
 for mark, new in [('<!-- SITE-HEAD -->', '\n'.join([
     '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
