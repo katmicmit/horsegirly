@@ -30,6 +30,7 @@ def swap(pattern, new):
 for name, file, path, short, about in PAGES:
     s = source
     own = SPLIT and name == 'quarterish'  # Quarterish on its own website
+    v = '?v=2' if own else ''
     home, brand = (NEWS, 'Quarterish') if own else (SITE, 'HorseGirly')
     if own:
         file, path = SPLIT + '/index.html', ''
@@ -39,9 +40,10 @@ for name, file, path, short, about in PAGES:
     swap(r'<meta name="description"[^>]*>', '\n'.join([
         f'<meta name="description" content="{about}">',
         f'<link rel="canonical" href="{home}{path}">',
-        *([] if own else ['<link rel="icon" href="favicon.svg" type="image/svg+xml">']),
-        '<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">',
-        '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
+        # Raise the number when an icon changes: browsers hold on to old ones.
+        f'<link rel="icon" href="favicon.svg{v}" type="image/svg+xml">',
+        f'<link rel="icon" href="favicon.png{v}" type="image/png" sizes="96x96">',
+        f'<link rel="apple-touch-icon" href="apple-touch-icon.png{v}">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="' + ('Quarterish' if name == 'quarterish' else 'HorseGirly') + '">',
         f'<meta property="og:title" content="{short}">',
