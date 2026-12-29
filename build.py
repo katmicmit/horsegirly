@@ -82,7 +82,7 @@ if SPLIT:
 </html>
 """)
 
-# The registered name generator: names.js puts the slim one on the homepage, under Top 3 sires, and /registered-name-generator is the full page.
+# The registered name generator: names.js puts the small one on the homepage, beside the foal tabs, and /registered-name-generator is the full page.
 # Both are made from the two files in names/. Answers stay in the visitor's browser.
 strip = open('names/homepage-strip.html', encoding='utf8').read()
 css, body, code = re.fullmatch(r'<style>(.*?)</style>\s*(<section.*?</section>)\s*<script>(.*)</script>\s*', strip, re.S).groups()

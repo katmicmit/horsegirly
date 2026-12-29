@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="HorseGirly, the quarter horse fantasy league">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://horsegirly.com/#site", "name": "HorseGirly", "alternateName": "HorseGirly Foal Watch", "url": "https://horsegirly.com/", "description": "A fan-made watchlist of quarter horse foals due in 2027: parents, due dates and arrivals from Running Springs (Katie Van Slyke), Hitchcock Quarter Horses and more.", "publisher": {"@id": "https://horsegirly.com/#org"}}, {"@type": "Organization", "@id": "https://horsegirly.com/#org", "name": "HorseGirly", "url": "https://horsegirly.com/", "logo": "https://horsegirly.com/apple-touch-icon.png"}, {"@type": "CollectionPage", "@id": "https://horsegirly.com/stables#page", "name": "Fantasy Stables: Draft Your Quarter Horse Foals | HorseGirly", "url": "https://horsegirly.com/stables", "description": "Quarter horse fantasy league: draft five foals due in 2027, name your stable and share it with friends.", "isPartOf": {"@id": "https://horsegirly.com/#site"}, "dateModified": "2026-12-28"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://horsegirly.com/#site", "name": "HorseGirly", "alternateName": "HorseGirly Foal Watch", "url": "https://horsegirly.com/", "description": "A fan-made watchlist of quarter horse foals due in 2027: parents, due dates and arrivals from Running Springs (Katie Van Slyke), Hitchcock Quarter Horses and more.", "publisher": {"@id": "https://horsegirly.com/#org"}}, {"@type": "Organization", "@id": "https://horsegirly.com/#org", "name": "HorseGirly", "url": "https://horsegirly.com/", "logo": "https://horsegirly.com/apple-touch-icon.png"}, {"@type": "CollectionPage", "@id": "https://horsegirly.com/stables#page", "name": "Fantasy Stables: Draft Your Quarter Horse Foals | HorseGirly", "url": "https://horsegirly.com/stables", "description": "Quarter horse fantasy league: draft five foals due in 2027, name your stable and share it with friends.", "isPartOf": {"@id": "https://horsegirly.com/#site"}, "dateModified": "2026-12-29"}]}</script>
 <script src="./support.js"></script>
 <script src="./links.js" defer></script>
 <script src="./names.js" defer></script>
@@ -329,8 +329,9 @@ html{scroll-padding-top:60px}
 </select></label>
 </div></sc-if>
 </div>
-<div class="tabs" role="group" aria-label="What to show">
+<div class="tabs"><div role="group" aria-label="What to show" style="display: contents">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" class="tab" onClick="{{ t.go }}" aria-pressed="{{ t.on }}">{{ t.name }} <span style="font-weight: 400">({{ t.count }})</span></button></sc-for>
+</div><div id="names"></div>
 </div>
 <div class="cols">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -531,7 +532,6 @@ html{scroll-padding-top:60px}
 </ol>
 <sc-if value="{{ topTied }}" hint-placeholder-val="{{ true }}"><p style="margin: 8px 0 0; font-size: 14px; color: #6B645A">{{ topTied }}</p></sc-if>
 </section>
-<div id="names" style="margin-top: 28px"></div>
 </div>
 </div>
 </section>
