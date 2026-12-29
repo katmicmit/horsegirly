@@ -30,7 +30,7 @@ def swap(pattern, new):
 for name, file, path, short, about in PAGES:
     s = source
     own = SPLIT and name == 'quarterish'  # Quarterish on its own website
-    v = '?v=2' if own else ''
+    v = '?v=3' if own else ''
     home, brand = (NEWS, 'Quarterish') if own else (SITE, 'HorseGirly')
     if own:
         file, path = SPLIT + '/index.html', ''
