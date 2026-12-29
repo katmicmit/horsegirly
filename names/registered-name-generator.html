@@ -41,10 +41,12 @@ form{display:grid;gap:16px;align-content:start}
 .grp{display:grid;gap:16px}[hidden]{display:none!important}
 ul{list-style:none;margin:0;padding:0}
 #list li,#kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
-#list li>button:first-child{border:0;text-align:left;padding:11px 0;background:none;border-radius:0}
-.n{display:block;font-size:25px}#list li>button:first-child:hover .n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#list li>[data-show]{border:0;text-align:left;padding:11px 0;background:none;border-radius:0}
+.n{display:block;font-size:25px}#list li>[data-show]:hover .n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 #list li[data-on] .n{background:linear-gradient(transparent 55%,var(--blue) 55%);width:fit-content}
 .why{font-size:14px;font-weight:400;color:var(--soft)}
+.also{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--soft)}.also button{background:#fff;min-height:44px;padding:6px 14px}
+#list li>.slips{margin:14px 0 0}.n mark{border-radius:2px;padding:0}.w1{background:#ffd9bd!important}.w2{background:#ffd3e3!important}
 .slips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.slip{flex:1 1 200px;padding:9px 12px;background:#fffdf7;border:1px solid #ddd5c3;border-radius:2px;font-size:15px;line-height:1.45;text-align:center;text-wrap:balance}.slip mark{border-radius:2px;padding:0 3px;font-weight:600}.slip .w1{background:#ffd9bd}.slip .w2{background:#ffd3e3}#list li>.slips{grid-column:1/-1}
 .keep{font-size:14px;padding:6px 12px;min-height:44px;border-color:var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-block:18px 6px}
@@ -65,6 +67,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <section class="plate" id="plate"><div class="w">
 <div class="look"><button type="button" class="rnd" id="random"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff"/><g fill="#5b3a8c"><circle cx="5" cy="5" r="1.4"/><circle cx="11" cy="5" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/><circle cx="11" cy="11" r="1.4"/></g></svg>Random name</button><p class="hint">One click, no typing. Or answer the questions below.</p></div>
 <div class="big" id="big" aria-live="polite"></div>
+<div class="also" id="also" hidden></div>
 <div class="boxes" id="boxes" aria-hidden="true"></div>
 <div class="edit"><label for="edit">Change it by hand<input id="edit" autocomplete="off" spellcheck="false" maxlength="40"></label><button type="button" id="keepbig">Keep this one</button></div>
 <div class="hint" id="verdict" role="status"></div>
@@ -78,6 +81,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <label for="noun">Noun <small>A person, place or thing</small><input id="noun" maxlength="20" placeholder="Whiskey"></label></div>
 <div class="grp" data-for="fun">
 <label for="fruit">What’s your favorite fruit?<input id="fruit" maxlength="80" placeholder="Peaches"></label>
+<label for="car">What was your first car?<input id="car" maxlength="60" placeholder="Mustang"></label>
 <label for="fortune">What did your last fortune cookie say?<input id="fortune" maxlength="200" placeholder="A pleasant surprise is waiting for you"></label>
 <label for="gran">What was your great-grandmother’s name?<input id="gran" maxlength="80" placeholder="Opal"></label>
 <label for="place">Where would you go tomorrow if you could?<input id="place" maxlength="80" placeholder="Nashville"></label>
@@ -89,7 +93,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <label for="sire">Sire (the dad)<input id="sire" maxlength="40" placeholder="VS Code Red"></label>
 <label for="dam">Dam (the mom)<input id="dam" maxlength="40" placeholder="Goody Goody Gumdrops"></label>
 <label for="letters">Ranch letters <small>Up to three, for the front of the name</small><input id="letters" maxlength="3" placeholder="RS"></label></div>
-<p class="hint" data-for="cookie">Nothing to type. We crack two cookies and pull a name out of the fortunes. The marked words are the ones we used.</p>
+<p class="hint" data-for="cookie">Nothing to type. We crack two cookies and pull a few names out of the fortunes. The marked words are the ones we used.</p>
 <button class="go" id="go" type="submit">Name my foal</button>
 <p class="hint">Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our <a href="#new">New Registered Names</a> section.</p>
 </form>
@@ -265,6 +269,7 @@ const THING = 'Moon Thunder Storm Wind Night Fire River Stars Rain Lightnin Gold
 const MOVE = 'Rollin Shinin Dancin Callin Risin Burnin Flyin Runnin Fallin Whisperin'.split(' ');
 function ing(v) {
   const w = v.toLowerCase();
+  if (w === 'outrun') return 'Outrunnin';
   if (/ing$/.test(w) && w.length > 5) return cap(w.slice(0, -1));
   if (/in$/.test(w) && w.length > 5) return cap(w);
   if (/ie$/.test(w)) return cap(w.slice(0, -2) + 'yin');
@@ -329,8 +334,8 @@ function pick(list, count, used, rnd = Math.random) {
 <script>
 {
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const IDS = ['fruit', 'fortune', 'gran', 'place', 'saying', 'coat', 'sex', 'sire', 'dam', 'letters', 'mode', 'verb', 'adj', 'noun'];
-const LABEL = { fruit: 'fruit', fortune: 'fortune cookie', gran: 'great-grandmother', place: 'place', saying: 'saying', sire: 'sire', dam: 'dam', verb: 'verb', adj: 'adjective', noun: 'noun' };
+const IDS = ['fruit', 'car', 'fortune', 'gran', 'place', 'saying', 'coat', 'sex', 'sire', 'dam', 'letters', 'mode', 'verb', 'adj', 'noun'];
+const LABEL = { car: 'first car', fruit: 'fruit', fortune: 'fortune cookie', gran: 'great-grandmother', place: 'place', saying: 'saying', sire: 'sire', dam: 'dam', verb: 'verb', adj: 'adjective', noun: 'noun' };
 const SAMPLE = { fruit: 'Peaches', fortune: 'A pleasant surprise is waiting for you', gran: 'Opal', place: 'Nashville', saying: 'Bless your heart' };
 const G = 'https://gohorseshow.com/', K = 'https://katievanslyke.net/blogs/news/';
 const KNOWN = ["Allocate Your Assets", "Bodeous Legacy", "Brandys Silver Sheik", "Brendas Doll", "Cool Lookin Lady", "Enticed", "First Thingz First", "Full Metal Jacket", "Gone Commando", "Goody Goody Gumdrops", "Hot Pistol Annie", "Im A Platinum Dream", "Im Cool Lookin", "Ima Riding Solo", "Its A Southern Thing", "Jersey Hottie", "KM Brandy Girl", "La India Elegant", "Machine Made", "Moro Charlotte", "RL Best Of Sudden", "RS Black Ice", "RS Full of Elegance", "RS Gumdrop Machine", "RS Have You Met Ted", "RS Kopy Kat", "RS MarryAMillionaire", "RS Red E or Not", "RS Ruby Red Slippers", "RS Son of a Gun", "RS Wanted N Dallas", "Red Carpet Debut", "Red Carpet Rita", "Unbridle Your Dreams", "VS Code Red", "VS The First Lady", "Vested Wishes", "Wild Gypsy Soule", "Willie U"];
@@ -354,19 +359,21 @@ function show(n, fromEdit) {
   $('keepbig').disabled = p.length > 0;
   document.querySelectorAll('#list li').forEach(l => l.toggleAttribute('data-on', l.dataset.n === n));
 }
+const mark = (t, k) => `<mark class="w${k + 1}">${esc(t)}</mark>`;
 function draw() {
-  $('list').innerHTML = shown.map(x => `<li data-n="${esc(x.n)}"><button type="button" data-show><span class="n">${esc(x.n)}</span>${x.slips ? '' : `<span class="why">${esc(x.why.charAt(0).toUpperCase() + x.why.slice(1))}</span>`}</button><button type="button" class="keep" data-keep aria-label="${kept.includes(x.n) ? 'Let go of' : 'Keep'} ${esc(x.n)}">${kept.includes(x.n) ? 'Kept' : 'Keep'}</button>${x.slips ? `<div class="slips">${x.slips.map((c, i) => `<span class="slip">${esc(c.parts[0])}<mark class="w${i + 1}">${esc(c.parts[1])}</mark>${esc(c.parts[2])}</span>`).join('')}</div>` : ''}</li>`).join('');
+  $('list').innerHTML = shown.map(x => `<li data-n="${esc(x.n)}">${x.slips ? `<div class="slips">${x.slips.map(s => `<span class="slip">${s.parts.map(p => p.on ? mark(p.t, s.k) : esc(p.t)).join('')}</span>`).join('')}</div>` : ''}<button type="button" data-show><span class="n">${x.bits ? x.bits.map(b => b.w ? mark(b.w, b.k) : esc(b)).join('') : esc(x.n)}</span>${x.bits ? '' : `<span class="why">${esc(x.why.charAt(0).toUpperCase() + x.why.slice(1))}</span>`}</button><button type="button" class="keep" data-keep aria-label="${kept.includes(x.n) ? 'Let go of' : 'Keep'} ${esc(x.n)}">${kept.includes(x.n) ? 'Kept' : 'Keep'}</button></li>`).join('');
   $('keptbox').hidden = !kept.length;
   $('kept').innerHTML = kept.map(n => `<li data-n="${esc(n)}"><span class="n" style="font-size:20px">${esc(n)}</span><button type="button" class="keep" data-keep aria-label="Let go of ${esc(n)}">Remove</button></li>`).join('');
   $('head').textContent = $('mode').value === 'cookie' ? 'Names from your cookies' : sample ? 'Names from sample answers' : 'Names to try';
 }
 function make(reset) {
+  $('also').hidden = true;
   const v = vals(), m = v.mode, only = (...k) => Object.fromEntries(k.map(i => [i, v[i]])), has = k => k.some(i => v[i].trim());
-  const Q = ['fruit', 'fortune', 'gran', 'place', 'saying'], PA = ['sire', 'dam'], W = ['an', 'vn', 'nv', 'van'];
+  const Q = ['fruit', 'car', 'fortune', 'gran', 'place', 'saying'], PA = ['sire', 'dam'], W = ['an', 'vn', 'nv', 'van'];
   let r;
   if (m === 'cookie') {
     sample = false; shown = [];
-    while (shown.length < 3) { const c = crack(cracked); if (!TAKEN.has(squash(c.n))) shown.push(c); }
+    for (let i = 0; i < 2; i++) { const c = crack(cracked); shown.push(...c.opts.filter(o => !TAKEN.has(squash(o.n))).map((o, j) => j ? o : { ...o, slips: c.slips })); }
     $('note').textContent = 'Pick one to see it in the boxes.'; show(shown[0].n); draw(); show(cur); return;
   }
   sample = m === 'fun' ? !has([...Q, 'coat', 'sex']) : m === 'par' && !has(PA);
@@ -374,7 +381,7 @@ function make(reset) {
   else if (m === 'par') r = mixNames('par', sample ? { sire: 'VS Code Red', dam: 'Goody Goody Gumdrops', letters: v.letters } : only(...PA, 'letters'));
   else r = mixNames(m, only('verb', 'adj', 'noun', 'coat', 'sex'));
   list = r.list.filter(x => !TAKEN.has(squash(x.n))); if (reset) used.clear();
-  const p = pick(list, 7, used); shown = p.out;
+  const p = pick(list.filter(x => shape(x.n) !== 'run'), 5, used), q = pick(list.filter(x => shape(x.n) === 'run'), 2, new Set(used)); shown = [...p.out, ...q.out];
   const miss = r.unused.map(k => LABEL[k]);
   $('note').textContent = sample ? (m === 'par' ? 'We used VS Code Red and Goody Goody Gumdrops. Add your own pair and press the button.' : 'We used peaches, Opal and Nashville. Add your own answers and press the button.') : !shown.length ? 'Nothing fits in 20 characters. Try a shorter word.' : (miss.length ? `We skipped your ${miss.join(' and ')} answer${miss.length > 1 ? 's' : ''}. We couldn’t make a name from ${miss.length > 1 ? 'them' : 'it'}. ` : '') + (!sample && !miss.length && shown.length && list.every(x => x.g === 'plain') && has(m === 'par' ? PA : Q) ? 'Those answers didn’t fit the rules, so here are some classics. ' : '') + (p.fresh && !reset ? 'That’s all of them, so we started over. ' : '') + 'Pick one to see it in the boxes.';
   if (shown[0]) show(shown[0].n); draw(); show(cur);
@@ -387,7 +394,8 @@ $('real').innerHTML = REAL.map(([n, barn, s, d, m, t, u], i) => { const hi = x =
 $('f').addEventListener('submit', e => { e.preventDefault(); make(true); if (innerWidth <= 760) $('out').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
 $('mode').addEventListener('change', () => { groups(); make(true); });
 const rolled = new Set();
-$('random').onclick = () => { let n; do n = randomName(rolled); while (TAKEN.has(squash(n))); show(n); };
+$('random').onclick = () => { const l = randomThree(rolled).map(o => o.n).filter(n => !TAKEN.has(squash(n))); show(l[0]); $('also').innerHTML = 'Or try ' + l.map(n => `<button type="button">${esc(n)}</button>`).join(''); $('also').hidden = false; };
+$('also').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') show(e.target.textContent); });
 $('again').onclick = () => make(false);
 $('clear').onclick = () => { const m = $('mode').value; $('f').reset(); $('mode').value = m; make(true); };
 $('edit').addEventListener('input', e => show(e.target.value, true));

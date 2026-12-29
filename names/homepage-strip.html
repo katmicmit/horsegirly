@@ -7,7 +7,7 @@
 .rng button{font:inherit;color:inherit;cursor:pointer;margin:0}
 .rng .chip{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;font-size:14px;border:1px solid #d8d3c8;border-radius:16px;background:#fff;font-weight:500;white-space:nowrap}.rng .chip svg{transition:transform .2s}.rng .chip[aria-expanded=true] svg{transform:rotate(180deg)}.rng .chip:hover{border-color:#1e1c1a}
 .rng .dots{display:flex;border-radius:3px;overflow:hidden}.rng .dots i{width:6px;height:14px;background:#8fcbe6}.rng .dots i:nth-child(2){background:#ffb27d}.rng .dots i:nth-child(3){background:#fbd85d}.rng .dots i:nth-child(4){background:#f7a8c4}
-.rng .top{display:flex;align-items:center;gap:14px}.rng .rnd{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border:0;border-radius:4px;background:#5b3a8c;color:#fff;font-size:14px;font-weight:600}.rng .rnd:hover{background:#472c70}.rng .or{margin:12px 0 5px;color:#625d55}
+.rng output{display:grid;gap:3px}.rng .top{display:flex;align-items:center;gap:14px}.rng .rnd{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border:0;border-radius:4px;background:#5b3a8c;color:#fff;font-size:14px;font-weight:600}.rng .rnd:hover{background:#472c70}.rng .or{margin:12px 0 5px;color:#625d55}
 .rng .blk{display:flex;gap:4px}.rng #rng-first{display:contents}
 .rng .blk>*,.rng .blk input{font:inherit;font-weight:500;height:30px;border:0;border-radius:3px;margin:0;color:#1e1c1a}
 .rng .pick{flex:0 0 auto;position:relative;display:flex;align-items:center;padding:0 24px 0 9px;white-space:nowrap;background:#8fcbe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 14 14' fill='none' stroke='%231e1c1a' stroke-width='1.8'%3E%3Cpath d='M2 4.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center}
@@ -17,7 +17,7 @@
 .rng .blk input::placeholder{color:#6b625a;font-weight:400;opacity:1}
 .rng .blk .go{padding:0 9px;background:#0f6b57;color:#fff;font-weight:600;white-space:nowrap}.rng .blk .go:hover{background:#0a5344}
 .rng output{font:15px/18px 'Courier Prime','Courier New',Courier,monospace;overflow-wrap:anywhere}
-.rng .slips{display:flex;gap:8px;margin-top:10px}.rng .slip{flex:1 1 0;padding:8px 10px;background:#fffdf7;border:1px solid #ddd5c3;border-radius:2px;font-size:13px;line-height:1.45;text-align:center;text-wrap:balance}.rng mark{color:inherit;border-radius:2px;padding:0 3px;font-weight:600}.rng output mark{font-weight:400}.rng .w1{background:#ffd9bd}.rng .w2{background:#ffd3e3}
+.rng .slips{display:flex;gap:8px;margin-top:10px}.rng .slip{flex:1 1 0;padding:8px 10px;background:#fffdf7;border:1px solid #ddd5c3;border-radius:2px;font-size:13px;line-height:1.45;text-align:center;text-wrap:balance}.rng mark{color:inherit;border-radius:2px;padding:0 3px;font-weight:600}.rng output mark{font-weight:400;padding:0;border-radius:0}.rng .w1{background:#ffd9bd}.rng .w2{background:#ffd3e3}
 .rng p{margin:0;color:#625d55}.rng p+p{margin-top:6px}
 .rng :focus-visible{outline:2px solid #1e1c1a;outline-offset:2px}
 #names{margin-left:auto}.rng .play:not(.on){display:none}.rng .more{margin-top:12px}
@@ -192,6 +192,7 @@ const THING = 'Moon Thunder Storm Wind Night Fire River Stars Rain Lightnin Gold
 const MOVE = 'Rollin Shinin Dancin Callin Risin Burnin Flyin Runnin Fallin Whisperin'.split(' ');
 function ing(v) {
   const w = v.toLowerCase();
+  if (w === 'outrun') return 'Outrunnin';
   if (/ing$/.test(w) && w.length > 5) return cap(w.slice(0, -1));
   if (/in$/.test(w) && w.length > 5) return cap(w);
   if (/ie$/.test(w)) return cap(w.slice(0, -2) + 'yin');
@@ -254,45 +255,44 @@ function pick(list, count, used, rnd = Math.random) {
 
 const KNOWN = ["Allocate Your Assets", "Bodeous Legacy", "Brandys Silver Sheik", "Brendas Doll", "Cool Lookin Lady", "Enticed", "First Thingz First", "Full Metal Jacket", "Gone Commando", "Goody Goody Gumdrops", "Hot Pistol Annie", "Im A Platinum Dream", "Im Cool Lookin", "Ima Riding Solo", "Its A Southern Thing", "Jersey Hottie", "KM Brandy Girl", "La India Elegant", "Machine Made", "Moro Charlotte", "RL Best Of Sudden", "RS Black Ice", "RS Full of Elegance", "RS Gumdrop Machine", "RS Have You Met Ted", "RS Kopy Kat", "RS MarryAMillionaire", "RS Red E or Not", "RS Ruby Red Slippers", "RS Son of a Gun", "RS Wanted N Dallas", "Red Carpet Debut", "Red Carpet Rita", "Unbridle Your Dreams", "VS Code Red", "VS The First Lady", "Vested Wishes", "Wild Gypsy Soule", "Willie U"];
 const $ = i => host.querySelector('#rng-' + i), sq = s => s.toLowerCase().replace(/[^a-z0-9]/g, ''), TAKEN = new Set(KNOWN.map(sq));
-const FIELD = { fruit: ['Favorite fruit', 'Peaches'], fortune: ['Last fortune cookie', 'A pleasant surprise is waiting for you'], gran: ['Great-grandmother’s name', 'Opal'], place: ['Where you’d go tomorrow', 'Nashville'], saying: ['What you always say', 'Bless your heart'], verb: ['Verb', 'Dance'], adj: ['Adjective', 'Golden'], noun: ['Noun', 'Whiskey'], sire: ['Sire (the dad)', 'VS Code Red'], dam: ['Dam (the mom)', 'Goody Goody Gumdrops'], letters: ['Ranch letters', 'RS'] };
-const USE = { cookie: [], fun: ['fruit', 'fortune', 'gran', 'place', 'saying'], an: ['adj', 'noun'], vn: ['verb', 'noun'], nv: ['noun', 'verb'], van: ['verb', 'adj', 'noun'], par: ['sire', 'dam', 'letters'] };
-const SHORT = { fortune: 'Your last fortune', gran: 'Great-grandma' };
+const FIELD = { car: ['Your first car', 'Mustang'], fruit: ['Favorite fruit', 'Peaches'], fortune: ['Last fortune cookie', 'A pleasant surprise is waiting for you'], gran: ['Great-grandmother’s name', 'Opal'], place: ['Where you’d go tomorrow', 'Nashville'], saying: ['What you always say', 'Bless your heart'], verb: ['Verb', 'Dance'], adj: ['Adjective', 'Golden'], noun: ['Noun', 'Whiskey'], sire: ['Sire (the dad)', 'VS Code Red'], dam: ['Dam (the mom)', 'Goody Goody Gumdrops'], letters: ['Ranch letters', 'RS'] };
+const USE = { cookie: [], fun: ['fruit', 'car', 'gran'], an: ['adj', 'noun'], vn: ['verb', 'noun'], nv: ['noun', 'verb'], van: ['verb', 'adj', 'noun'], par: ['sire', 'dam', 'letters'] };
+const SHORT = { car: 'First car', gran: 'Great-grandma' };
 const V = {}, used = new Set(); let turns = {};
 const input = k => `<input id="rng-${k}" data-k="${k}" maxlength="${k === 'letters' ? 3 : 200}" aria-label="${FIELD[k][0]}" placeholder="${SHORT[k] || FIELD[k][0]}">`;
 const shown = () => USE[$('mode').value].slice(0, 3);
 function fields() {
   $('first').innerHTML = shown().map(input).join('');
   host.querySelectorAll('[data-k]').forEach(e => { e.value = V[e.dataset.k] || ''; });
-  $('name').textContent = ''; $('slips').hidden = true;
+  say(''); $('slips').hidden = true;
   $('go').textContent = $('mode').value === 'cookie' ? 'Crack two cookies' : 'Name it';
 }
 // Fortune cookies: two fortunes, with the words that made the name marked in both places.
 const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), cracked = new Set();
-const slip = (s, i) => `<span class="slip">${esc(s.parts[0])}<mark class="w${i + 1}">${esc(s.parts[1])}</mark>${esc(s.parts[2])}</span>`;
+const mark = (t, k) => `<mark class="w${k + 1}">${esc(t)}</mark>`, slip = s => `<span class="slip">${s.parts.map(p => p.on ? mark(p.t, s.k) : esc(p.t)).join('')}</span>`;
+const say = t => { $('name').innerHTML = t ? `<span>${esc(t)}</span>` : ''; };
+const names = l => { $('name').innerHTML = l.map(o => `<span>${o.bits ? o.bits.map(b => b.w ? mark(b.w, b.k) : esc(b)).join('') : esc(o.n)}</span>`).join(''); };
 function cookie() {
-  let c; do c = crack(cracked); while (TAKEN.has(sq(c.n)));
-  $('name').innerHTML = c.words.map((w, i) => `<mark class="w${i + 1}">${esc(w)}</mark>`).join(/ N /.test(c.n) ? ' N ' : ' ');
-  $('slips').innerHTML = c.slips.map(slip).join(''); $('slips').hidden = false;
+  let c; do { c = crack(cracked); c.opts = c.opts.filter(o => !TAKEN.has(sq(o.n))); } while (c.opts.length < 2);
+  names(c.opts); $('slips').innerHTML = c.slips.map(slip).join(''); $('slips').hidden = false;
 }
-// One name, made from the visitor's own answers, only when they ask for it.
+// Two or three names, made from the visitor's own answers, only when they ask for it.
 function go() {
   if ($('mode').value === 'cookie') return cookie();
   const m = $('mode').value, keys = shown(), a = Object.fromEntries(keys.map(k => [k, V[k] || '']));
-  if (keys.length && !keys.some(k => a[k].trim())) { $('name').textContent = 'Fill in a box, or press Random'; $('first').querySelector('input').focus(); return; }
+  if (keys.length && !keys.some(k => a[k].trim())) { say('Fill in a box, or press Random'); $('first').querySelector('input').focus(); return; }
   const list = mixNames(m, a).list.filter(x => x.g !== 'plain' && !TAKEN.has(sq(x.n)));
-  if (!list.length) { $('name').textContent = 'Try another word'; return; }
-  // Take turns between the kinds of mix, so no one box is the favorite.
-  let left = list.filter(x => !used.has(x.n)); if (!left.length) { used.clear(); left = list; }
-  const least = Math.min(...left.map(x => turns[x.g] || 0)), kinds = [...new Set(left.filter(x => (turns[x.g] || 0) === least).map(x => x.g))];
-  const g = kinds[Math.floor(Math.random() * kinds.length)], of = left.filter(x => x.g === g), n = of[Math.floor(Math.random() * of.length)].n;
-  turns[g] = least + 1; used.add(n); $('name').textContent = n;
+  if (!list.length) return say('Try another word');
+  const few = list.filter(x => !/^solo/.test(x.g)).length < 6;
+  let left = list.filter(x => !used.has(x.n) || few && !/^solo/.test(x.g)); if (left.length < 8) { used.clear(); left = list; }
+  const got = three(left, turns); got.forEach(x => used.add(x.n)); names(got);
 }
 const root = host.querySelector('#rng');
 root.addEventListener('input', e => { if (e.target.dataset.k) { V[e.target.dataset.k] = e.target.value; used.clear(); turns = {}; } });
 root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); go(); });
 $('mode').addEventListener('change', () => { used.clear(); turns = {}; fields(); });
 const rolled = new Set();
-$('random').onclick = () => { let n; do n = randomName(rolled); while (TAKEN.has(sq(n))); $('name').textContent = n; $('slips').hidden = true; };
+$('random').onclick = () => { names(randomThree(rolled).filter(o => !TAKEN.has(sq(o.n)))); $('slips').hidden = true; };
 // A small button opens the game.
 const open = on => { $('play').classList.toggle('on', on); $('chip').setAttribute('aria-expanded', on); };
 $('chip').onclick = () => open(!$('play').classList.contains('on'));

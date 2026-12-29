@@ -100,14 +100,23 @@ You will make an [unlikely] friend over a {milkshake}.
 A [starry] sky is good for making a {wish}.
 [Peppermint] mornings call for a little {mischief}.
 Your [legendary] patience will finally earn a {parade}.`.split('\n').map(t => ({ t, front: t.match(/\[(.+?)\]/)[1], end: t.match(/\{(.+?)\}/)[1] }));
-// Two fortunes and one name. seen keeps fortunes from coming back too soon.
+// Two fortunes, and two or three names in different shapes: two words, three words, and words run together. seen keeps fortunes from coming back too soon.
+const SOLO = /^(destined|extra|final|favorite|early|unlikely|ordinary|blazing|whispered|midnight|distant|sensible)$/i;
 function crack(seen, rnd = Math.random) {
   if (COOKIES.length - seen.size < 12) seen.clear();
   for (let i = 0; i < 500; i++) {
-    const pool = COOKIES.filter(c => !seen.has(c)), one = pool[Math.floor(rnd() * pool.length)], two = pool[Math.floor(rnd() * pool.length)];
-    const both = rnd() < .22, a = both ? one.end : one.front, b = two.end, n = title(a) + (both ? ' N ' : ' ') + title(b);
-    if (one === two || a === b || n.length > MAX || check(n).length) continue;
-    seen.add(one); seen.add(two);
-    return { n, words: [title(a), title(b)], slips: [[one, a], [two, b]].map(([c, w]) => ({ word: w, parts: c.t.replace(/[[\]]|[{}]/g, '').split(new RegExp('\\b(' + w + ')\\b')).slice(0, 3) })) };
+    const pool = COOKIES.filter(c => !seen.has(c)), two = [0, 1].map(() => pool[Math.floor(rnd() * pool.length)]);
+    if (two[0] === two[1]) continue;
+    const F = two.map((c, k) => ({ w: title(c.front), k })), E = two.map((c, k) => ({ w: title(c.end), k })), c = [];
+    const add = (...b) => { const n = b.map(x => x.w || x).join(''); if (n.length <= MAX && !check(n).length && !/(\w)\1/i.test(n.replace(/[a-z]+|./gi, '')) && b.every((x, j) => !x.w || !(b[j + 1] || {}).w || fuse(x.w, b[j + 1].w))) c.push({ n, bits: b }); };
+    for (const [x, y] of [[0, 1], [1, 0]]) {
+      add(F[x], ' ', E[y]); if (x) add(E[x], ' N ', E[y]); else add(E[0], ' N ', E[1]);
+      add(F[x], E[y]); add(F[x], E[y], ' N ', E[x]); add(E[x], ' N ', F[x], E[y]); add(F[x], ' ', E[y], ' N ', E[x]);
+      if (!F.some(f => SOLO.test(f.w))) for (const e of E) { add(F[x], ' ', F[y], ' ', e); add(F[x], ' ', F[y], e); }
+    }
+    const opts = three(c, {}, rnd); if (opts.length < 2) continue;
+    two.forEach(x => seen.add(x));
+    const used = new Set(opts.flatMap(o => o.bits.filter(b => b.w).map(b => b.k + b.w)));
+    return { opts, slips: two.map((x, k) => ({ k, parts: x.t.split(/([[{].+?[\]}])/).map(p => { const w = p.replace(/[[\]{}]/g, ''); return { t: w, on: w !== p && used.has(k + title(w)) }; }) })) };
   }
 }
