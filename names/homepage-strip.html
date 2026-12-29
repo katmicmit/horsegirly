@@ -17,18 +17,19 @@
 .rng .blk input::placeholder{color:#6b625a;font-weight:400;opacity:1}
 .rng .blk .go{padding:0 9px;background:#0f6b57;color:#fff;font-weight:600;white-space:nowrap}.rng .blk .go:hover{background:#0a5344}
 .rng output{font:15px/18px 'Courier Prime','Courier New',Courier,monospace;overflow-wrap:anywhere}
+.rng .slips{display:flex;gap:8px;margin-top:10px}.rng .slip{flex:1 1 0;padding:8px 10px;background:#fffdf7;border:1px solid #ddd5c3;border-radius:2px;font-size:13px;line-height:1.45;text-align:center;text-wrap:balance}.rng mark{color:inherit;border-radius:2px;padding:0 3px;font-weight:600}.rng output mark{font-weight:400}.rng .w1{background:#ffd9bd}.rng .w2{background:#ffd3e3}
 .rng p{margin:0;color:#625d55}.rng p+p{margin-top:6px}
 .rng :focus-visible{outline:2px solid #1e1c1a;outline-offset:2px}
 #names{margin-left:auto}.rng .play:not(.on){display:none}.rng .more{margin-top:12px}
 .rng .play{position:absolute;z-index:14;right:0;top:calc(100% + 8px);width:min(590px,calc(100vw - 40px));padding:12px;background:#fff;border:1px solid #d8d3c8;border-radius:4px;box-shadow:0 6px 24px rgba(30,28,26,.16)}
 @media (min-width:1000px){#names{margin-left:0}.rng .play{right:auto;left:0}}
 @media (max-width:700px){#names{flex:1 1 100%;order:-1;margin:0 0 2px}.rng .chip{height:38px}.rng .play{position:static;width:auto;margin:8px 0 6px;box-shadow:none}
-.rng .blk{flex-wrap:wrap}.rng .blk>*,.rng .blk input{height:44px;font-size:16px}.rng .pick{flex:1 1 100%;padding-left:12px;background-position:right 12px center}.rng .blk input{flex:1 1 40%;padding:0 11px}.rng .blk .go{flex:1 1 100%}.rng .top{flex-direction:column;align-items:stretch;gap:8px}.rng .rnd{height:46px;font-size:16px}.rng output{min-height:20px;font-size:16px}}
+.rng .blk{flex-wrap:wrap}.rng .blk>*,.rng .blk input{height:44px;font-size:16px}.rng .pick{flex:1 1 100%;padding-left:12px;background-position:right 12px center}.rng .blk input{flex:1 1 40%;padding:0 11px}.rng .blk .go{flex:1 1 100%}.rng .top{flex-direction:column;align-items:stretch;gap:8px}.rng .rnd{height:46px;font-size:16px}.rng .slips{flex-direction:column}.rng .slip{flex:auto;font-size:15px}.rng output{min-height:20px;font-size:16px}}
 </style>
 <section class="rng" id="rng" aria-label="Registered Name Generator, a game"><form autocomplete="off">
 <button type="button" class="chip" id="rng-chip" aria-expanded="false" aria-controls="rng-play"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Registered Name Generator<svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="#1e1c1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.500l5 5 5-5"/></svg></button>
 <div class="play" id="rng-play"><div class="top"><button type="button" class="rnd" id="rng-random"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff"/><g fill="#5b3a8c"><circle cx="5" cy="5" r="1.4"/><circle cx="11" cy="5" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/><circle cx="11" cy="11" r="1.4"/></g></svg>Random</button><output id="rng-name" aria-live="polite"></output></div>
-<div class="or">Or make it yours</div><div class="blk"><span class="pick"><span aria-hidden="true">Other naming options</span><select id="rng-mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="an">Adjective + noun</option><option value="vn">Verb + noun</option><option value="nv">Noun + verb</option><option value="van">Verb + adj. + noun</option><option value="par">The parents’ names</option></select></span><span id="rng-first"></span><button class="go" type="submit">Name it</button></div>
+<div class="or">Or make it yours</div><div class="blk"><span class="pick"><span aria-hidden="true">Other naming options</span><select id="rng-mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="an">Adjective + noun</option><option value="vn">Verb + noun</option><option value="nv">Noun + verb</option><option value="van">Verb + adj. + noun</option><option value="par">The parents’ names</option></select></span><span id="rng-first"></span><button class="go" id="rng-go" type="submit">Name it</button></div><div class="slips" id="rng-slips" aria-live="polite" hidden></div>
 <div class="more"><p><a href="/registered-name-generator">Open the full page</a> for more questions and ideas.</p>
 <p>Names fit AQHA’s 20 characters, but may be taken. Look one up free on <a href="https://quarterhorseresource.com/home">Quarter Horse Resource</a>.</p>
 <p>Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our New Registered Names section.</p></div></div>
@@ -254,18 +255,28 @@ function pick(list, count, used, rnd = Math.random) {
 const KNOWN = ["Allocate Your Assets", "Bodeous Legacy", "Brandys Silver Sheik", "Brendas Doll", "Cool Lookin Lady", "Enticed", "First Thingz First", "Full Metal Jacket", "Gone Commando", "Goody Goody Gumdrops", "Hot Pistol Annie", "Im A Platinum Dream", "Im Cool Lookin", "Ima Riding Solo", "Its A Southern Thing", "Jersey Hottie", "KM Brandy Girl", "La India Elegant", "Machine Made", "Moro Charlotte", "RL Best Of Sudden", "RS Black Ice", "RS Full of Elegance", "RS Gumdrop Machine", "RS Have You Met Ted", "RS Kopy Kat", "RS MarryAMillionaire", "RS Red E or Not", "RS Ruby Red Slippers", "RS Son of a Gun", "RS Wanted N Dallas", "Red Carpet Debut", "Red Carpet Rita", "Unbridle Your Dreams", "VS Code Red", "VS The First Lady", "Vested Wishes", "Wild Gypsy Soule", "Willie U"];
 const $ = i => host.querySelector('#rng-' + i), sq = s => s.toLowerCase().replace(/[^a-z0-9]/g, ''), TAKEN = new Set(KNOWN.map(sq));
 const FIELD = { fruit: ['Favorite fruit', 'Peaches'], fortune: ['Last fortune cookie', 'A pleasant surprise is waiting for you'], gran: ['Great-grandmother’s name', 'Opal'], place: ['Where you’d go tomorrow', 'Nashville'], saying: ['What you always say', 'Bless your heart'], verb: ['Verb', 'Dance'], adj: ['Adjective', 'Golden'], noun: ['Noun', 'Whiskey'], sire: ['Sire (the dad)', 'VS Code Red'], dam: ['Dam (the mom)', 'Goody Goody Gumdrops'], letters: ['Ranch letters', 'RS'] };
-const USE = { fun: ['fruit', 'fortune', 'gran', 'place', 'saying'], an: ['adj', 'noun'], vn: ['verb', 'noun'], nv: ['noun', 'verb'], van: ['verb', 'adj', 'noun'], par: ['sire', 'dam', 'letters'] };
-const SHORT = { fortune: 'Fortune cookie', gran: 'Great-grandma' };
+const USE = { cookie: [], fun: ['fruit', 'fortune', 'gran', 'place', 'saying'], an: ['adj', 'noun'], vn: ['verb', 'noun'], nv: ['noun', 'verb'], van: ['verb', 'adj', 'noun'], par: ['sire', 'dam', 'letters'] };
+const SHORT = { fortune: 'Your last fortune', gran: 'Great-grandma' };
 const V = {}, used = new Set(); let turns = {};
 const input = k => `<input id="rng-${k}" data-k="${k}" maxlength="${k === 'letters' ? 3 : 200}" aria-label="${FIELD[k][0]}" placeholder="${SHORT[k] || FIELD[k][0]}">`;
 const shown = () => USE[$('mode').value].slice(0, 3);
 function fields() {
   $('first').innerHTML = shown().map(input).join('');
   host.querySelectorAll('[data-k]').forEach(e => { e.value = V[e.dataset.k] || ''; });
-  $('name').textContent = '';
+  $('name').textContent = ''; $('slips').hidden = true;
+  $('go').textContent = $('mode').value === 'cookie' ? 'Crack two cookies' : 'Name it';
+}
+// Fortune cookies: two fortunes, with the words that made the name marked in both places.
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), cracked = new Set();
+const slip = (s, i) => `<span class="slip">${esc(s.parts[0])}<mark class="w${i + 1}">${esc(s.parts[1])}</mark>${esc(s.parts[2])}</span>`;
+function cookie() {
+  let c; do c = crack(cracked); while (TAKEN.has(sq(c.n)));
+  $('name').innerHTML = c.words.map((w, i) => `<mark class="w${i + 1}">${esc(w)}</mark>`).join(/ N /.test(c.n) ? ' N ' : ' ');
+  $('slips').innerHTML = c.slips.map(slip).join(''); $('slips').hidden = false;
 }
 // One name, made from the visitor's own answers, only when they ask for it.
 function go() {
+  if ($('mode').value === 'cookie') return cookie();
   const m = $('mode').value, keys = shown(), a = Object.fromEntries(keys.map(k => [k, V[k] || '']));
   if (keys.length && !keys.some(k => a[k].trim())) { $('name').textContent = 'Fill in a box, or press Random'; $('first').querySelector('input').focus(); return; }
   const list = mixNames(m, a).list.filter(x => x.g !== 'plain' && !TAKEN.has(sq(x.n)));
@@ -281,7 +292,7 @@ root.addEventListener('input', e => { if (e.target.dataset.k) { V[e.target.datas
 root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); go(); });
 $('mode').addEventListener('change', () => { used.clear(); turns = {}; fields(); });
 const rolled = new Set();
-$('random').onclick = () => { let n; do n = randomName(rolled); while (TAKEN.has(sq(n))); $('name').textContent = n; };
+$('random').onclick = () => { let n; do n = randomName(rolled); while (TAKEN.has(sq(n))); $('name').textContent = n; $('slips').hidden = true; };
 // A small button opens the game.
 const open = on => { $('play').classList.toggle('on', on); $('chip').setAttribute('aria-expanded', on); };
 $('chip').onclick = () => open(!$('play').classList.contains('on'));

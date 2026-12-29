@@ -45,6 +45,7 @@ ul{list-style:none;margin:0;padding:0}
 .n{display:block;font-size:25px}#list li>button:first-child:hover .n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 #list li[data-on] .n{background:linear-gradient(transparent 55%,var(--blue) 55%);width:fit-content}
 .why{font-size:14px;font-weight:400;color:var(--soft)}
+.slips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.slip{flex:1 1 200px;padding:9px 12px;background:#fffdf7;border:1px solid #ddd5c3;border-radius:2px;font-size:15px;line-height:1.45;text-align:center;text-wrap:balance}.slip mark{border-radius:2px;padding:0 3px;font-weight:600}.slip .w1{background:#ffd9bd}.slip .w2{background:#ffd3e3}#list li>.slips{grid-column:1/-1}
 .keep{font-size:14px;padding:6px 12px;min-height:44px;border-color:var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-block:18px 6px}
 .kept{margin-top:26px}.kept h3{font-size:16px;font-weight:600;margin:0 0 4px}
@@ -70,7 +71,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <div class="look"><a class="btn" id="look" href="https://quarterhorseresource.com/home">Copy it and look it up</a><p class="hint" id="lookhint">Opens Quarter Horse Resource, AQHA’s free lookup. Paste the name there. If a horse comes up, the name is in use.</p></div></div></section>
 <main class="w play">
 <form id="f" autocomplete="off">
-<div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div>
+<div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div>
 <div class="grp" data-for="an vn nv van"><p class="hint">Add your own words, or leave them blank and we’ll choose.</p>
 <label for="verb" data-for="vn nv van">Verb <small>Something you do</small><input id="verb" maxlength="20" placeholder="Dance"></label>
 <label for="adj" data-for="an van">Adjective <small>A word that describes</small><input id="adj" maxlength="20" placeholder="Golden"></label>
@@ -88,7 +89,8 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <label for="sire">Sire (the dad)<input id="sire" maxlength="40" placeholder="VS Code Red"></label>
 <label for="dam">Dam (the mom)<input id="dam" maxlength="40" placeholder="Goody Goody Gumdrops"></label>
 <label for="letters">Ranch letters <small>Up to three, for the front of the name</small><input id="letters" maxlength="3" placeholder="RS"></label></div>
-<button class="go" type="submit">Name my foal</button>
+<p class="hint" data-for="cookie">Nothing to type. We crack two cookies and pull a name out of the fortunes. The marked words are the ones we used.</p>
+<button class="go" id="go" type="submit">Name my foal</button>
 <p class="hint">Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our <a href="#new">New Registered Names</a> section.</p>
 </form>
 <section id="out" aria-label="Name ideas"><h2 id="head">Names to try</h2><p class="hint" id="note" role="status"></p>
@@ -353,15 +355,20 @@ function show(n, fromEdit) {
   document.querySelectorAll('#list li').forEach(l => l.toggleAttribute('data-on', l.dataset.n === n));
 }
 function draw() {
-  $('list').innerHTML = shown.map(x => `<li data-n="${esc(x.n)}"><button type="button" data-show><span class="n">${esc(x.n)}</span><span class="why">${esc(x.why.charAt(0).toUpperCase() + x.why.slice(1))}</span></button><button type="button" class="keep" data-keep aria-label="${kept.includes(x.n) ? 'Let go of' : 'Keep'} ${esc(x.n)}">${kept.includes(x.n) ? 'Kept' : 'Keep'}</button></li>`).join('');
+  $('list').innerHTML = shown.map(x => `<li data-n="${esc(x.n)}"><button type="button" data-show><span class="n">${esc(x.n)}</span>${x.slips ? '' : `<span class="why">${esc(x.why.charAt(0).toUpperCase() + x.why.slice(1))}</span>`}</button><button type="button" class="keep" data-keep aria-label="${kept.includes(x.n) ? 'Let go of' : 'Keep'} ${esc(x.n)}">${kept.includes(x.n) ? 'Kept' : 'Keep'}</button>${x.slips ? `<div class="slips">${x.slips.map((c, i) => `<span class="slip">${esc(c.parts[0])}<mark class="w${i + 1}">${esc(c.parts[1])}</mark>${esc(c.parts[2])}</span>`).join('')}</div>` : ''}</li>`).join('');
   $('keptbox').hidden = !kept.length;
   $('kept').innerHTML = kept.map(n => `<li data-n="${esc(n)}"><span class="n" style="font-size:20px">${esc(n)}</span><button type="button" class="keep" data-keep aria-label="Let go of ${esc(n)}">Remove</button></li>`).join('');
-  $('head').textContent = sample ? 'Names from sample answers' : 'Names to try';
+  $('head').textContent = $('mode').value === 'cookie' ? 'Names from your cookies' : sample ? 'Names from sample answers' : 'Names to try';
 }
 function make(reset) {
   const v = vals(), m = v.mode, only = (...k) => Object.fromEntries(k.map(i => [i, v[i]])), has = k => k.some(i => v[i].trim());
   const Q = ['fruit', 'fortune', 'gran', 'place', 'saying'], PA = ['sire', 'dam'], W = ['an', 'vn', 'nv', 'van'];
   let r;
+  if (m === 'cookie') {
+    sample = false; shown = [];
+    while (shown.length < 3) { const c = crack(cracked); if (!TAKEN.has(squash(c.n))) shown.push(c); }
+    $('note').textContent = 'Pick one to see it in the boxes.'; show(shown[0].n); draw(); show(cur); return;
+  }
   sample = m === 'fun' ? !has([...Q, 'coat', 'sex']) : m === 'par' && !has(PA);
   if (m === 'fun') r = mixNames('fun', sample ? SAMPLE : only(...Q, 'coat', 'sex'));
   else if (m === 'par') r = mixNames('par', sample ? { sire: 'VS Code Red', dam: 'Goody Goody Gumdrops', letters: v.letters } : only(...PA, 'letters'));
@@ -372,7 +379,8 @@ function make(reset) {
   $('note').textContent = sample ? (m === 'par' ? 'We used VS Code Red and Goody Goody Gumdrops. Add your own pair and press the button.' : 'We used peaches, Opal and Nashville. Add your own answers and press the button.') : !shown.length ? 'Nothing fits in 20 characters. Try a shorter word.' : (miss.length ? `We skipped your ${miss.join(' and ')} answer${miss.length > 1 ? 's' : ''}. We couldn’t make a name from ${miss.length > 1 ? 'them' : 'it'}. ` : '') + (!sample && !miss.length && shown.length && list.every(x => x.g === 'plain') && has(m === 'par' ? PA : Q) ? 'Those answers didn’t fit the rules, so here are some classics. ' : '') + (p.fresh && !reset ? 'That’s all of them, so we started over. ' : '') + 'Pick one to see it in the boxes.';
   if (shown[0]) show(shown[0].n); draw(); show(cur);
 }
-const groups = () => document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); });
+const cracked = new Set();
+const groups = () => { $('go').textContent = $('mode').value === 'cookie' ? 'Crack more cookies' : 'Name my foal'; $('clear').hidden = $('mode').value === 'cookie'; document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); }); };
 const keep = n => { kept = kept.includes(n) ? kept.filter(x => x !== n) : [...kept, n]; draw(); show(cur, true); };
 $('real').innerHTML = REAL.map(([n, barn, s, d, m, t, u], i) => { const hi = x => m.reduce((h, w) => h.replace(new RegExp('\\b' + w, 'g'), y => `<mark>${y}</mark>`), x);
   return `<div class="horse"><div><span class="n">${hi(n)}</span><small>${barn ? `${barn} in the barn. ` : ''}<a href="${u}">Source</a></small></div><div>By ${hi(s)}, out of ${hi(d)}.<br><small>${t}</small></div><button type="button" class="keep" data-i="${i}">Use these parents</button></div>`; }).join('');

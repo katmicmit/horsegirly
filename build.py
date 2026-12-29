@@ -84,7 +84,7 @@ if SPLIT:
 
 # The registered name generator: names.js puts the small one on the homepage, beside the foal tabs, and /registered-name-generator is the full page.
 # Both are made from the two files in names/. Answers stay in the visitor's browser.
-mix = open('names/mix.js', encoding='utf8').read()
+mix = open('names/mix.js', encoding='utf8').read() + open('names/cookies.js', encoding='utf8').read()
 strip = open('names/homepage-strip.html', encoding='utf8').read().replace('/* names/mix.js goes here */', mix)
 css, body, code = re.fullmatch(r'<style>(.*?)</style>\s*(<section.*?</section>)\s*<script>(.*)</script>\s*', strip, re.S).groups()
 open('names.js', 'w', encoding='utf8').write(f"""// Made by build.py from names/homepage-strip.html.
