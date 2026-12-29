@@ -166,18 +166,24 @@ function runs(list) {
 }
 const shape = n => /[a-z][A-Z]/.test(n) ? 'run' : n.split(' ').filter(w => w !== 'N').length > 2 ? 'three' : 'two';
 const core = n => n.replace(/([a-z])(?=[A-Z])/g, '$1 ').toLowerCase().split(' ').filter(w => !LINK.has(w)).map(w => w.replace(/(ies|es|s|y|e)$/, ''));
-// Two or three choices, each a different shape and as different in words as we can get. turns keeps any one kind of mix from being the favorite.
+// Two or three choices per press. The rules: first a name of three words or more, then another long one built differently (often with words run together),
+// then something short. Longer names win ties, because AQHA leaves room for 20 characters. turns keeps any one kind of mix from being the favorite.
+const size = n => n.replace(/([a-z])(?=[A-Z])/g, '$1 ').split(' ').filter(w => w !== 'N').length;
+const SLOT = { three: n => shape(n) === 'three', big: n => size(n) > 2, small: n => size(n) < 3, any: () => true };
 function three(list, turns = {}, rnd = Math.random) {
-  const out = [];
-  const mixed = list.filter(x => !/^solo/.test(x.g)); if (mixed.length < list.length && mixed.length) { const m = mixed[Math.floor(rnd() * mixed.length)]; out.push(m); }
-  for (const s of ['two', 'three', 'run', 'any']) {
+  const out = [], solo = x => /^solo/.test(x.g);
+  const mixed = list.filter(x => !solo(x)); if (mixed.length < list.length && mixed.length) out.push(mixed[Math.floor(rnd() * mixed.length)]);
+  for (const s of ['three', 'big', 'small', 'any', 'any']) {
     if (out.length > 2) break;
     const words = out.map(o => new Set(core(o.n)));
-    const best = list.filter(x => (s === 'any' ? shape(x.n) !== 'run' : shape(x.n) === s) && !out.includes(x)).map(x => { const c = core(x.n), over = words.map(w => c.filter(y => w.has(y)).length);
-      return over.some((o, i) => o === c.length && o === words[i].size) ? null : { x, v: (x.g === 'all' ? -3 : /^solo/.test(x.g) ? 9 : 0) + over.filter((o, i) => o === c.length || o === words[i].size).length * 2 + over.reduce((p, o) => p + o, 0) * 2 + (turns[x.g] || 0) + (out.some(o => o.g && o.g === x.g) ? 2 : 0) + rnd() }; }).filter(Boolean).sort((p, q) => p.v - q.v)[0];
+    const best = list.filter(x => SLOT[s](x.n) && !out.includes(x)).map(x => {
+      const c = core(x.n), over = words.map(w => c.filter(y => w.has(y)).length), run = shape(x.n) === 'run';
+      if (over.some((o, i) => o === c.length && o === words[i].size)) return null; // the same words shuffled
+      return { x, v: (x.g === 'all' ? -3 : solo(x) ? 9 : 0) + over.filter((o, i) => o === c.length || o === words[i].size).length * 2 + over.reduce((p, o) => p + o, 0) * 2 + (turns[x.g] || 0) * .7
+        + (!run && out.some(o => o.g && o.g === x.g) ? 2 : 0) + (run ? out.some(o => shape(o.n) === 'run') ? 3 : s === 'big' ? -1 : .5 : 0) - Math.min(x.n.length, 17) * .12 + rnd() * 2 }; }).filter(Boolean).sort((p, q) => p.v - q.v)[0];
     if (best) { out.push(best.x); if (best.x.g) turns[best.x.g] = (turns[best.x.g] || 0) + 1; }
   }
-  return out.sort((a, b) => /^solo/.test(a.g) - /^solo/.test(b.g));
+  return out.sort((p, q) => solo(p) - solo(q));
 }
 // Random names, two or three at a time.
 function randomThree(used, rnd = Math.random) {

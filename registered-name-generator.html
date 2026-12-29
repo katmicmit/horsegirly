@@ -92,7 +92,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <div class="look"><a class="btn" id="look" href="https://quarterhorseresource.com/home">Copy it and look it up</a><p class="hint" id="lookhint">Opens Quarter Horse Resource, AQHA’s free lookup. Paste the name there. If a horse comes up, the name is in use.</p></div></div></section>
 <main class="w play">
 <form id="f" autocomplete="off">
-<div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div>
+<div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="old">Shakespearean English</option><option value="latin">Latin</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div>
 <div class="grp" data-for="an vn nv van"><p class="hint">Add your own words, or leave them blank and we’ll choose.</p>
 <label for="verb" data-for="vn nv van">Verb <small>Something you do</small><input id="verb" maxlength="20" placeholder="Dance"></label>
 <label for="adj" data-for="an van">Adjective <small>A word that describes</small><input id="adj" maxlength="20" placeholder="Golden"></label>
@@ -111,6 +111,8 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <label for="sire">Sire (the dad)<input id="sire" maxlength="40" placeholder="VS Code Red"></label>
 <label for="dam">Dam (the mom)<input id="dam" maxlength="40" placeholder="Goody Goody Gumdrops"></label>
 <label for="letters">Ranch letters <small>Up to three, for the front of the name</small><input id="letters" maxlength="3" placeholder="RS"></label></div>
+<p class="hint" data-for="old">Nothing to type. These use words from Shakespeare’s day that we still understand but rarely say. The meanings are under each name.</p>
+<p class="hint" data-for="latin">Nothing to type. The meaning is under each name.</p>
 <p class="hint" data-for="cookie">Nothing to type. We crack two cookies and pull a few names out of the fortunes. The marked words are the ones we used.</p>
 <button class="go" id="go" type="submit">Name my foal</button>
 <p class="hint">Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our <a href="#new">New Registered Names</a> section.</p>
@@ -504,18 +506,24 @@ function runs(list) {
 }
 const shape = n => /[a-z][A-Z]/.test(n) ? 'run' : n.split(' ').filter(w => w !== 'N').length > 2 ? 'three' : 'two';
 const core = n => n.replace(/([a-z])(?=[A-Z])/g, '$1 ').toLowerCase().split(' ').filter(w => !LINK.has(w)).map(w => w.replace(/(ies|es|s|y|e)$/, ''));
-// Two or three choices, each a different shape and as different in words as we can get. turns keeps any one kind of mix from being the favorite.
+// Two or three choices per press. The rules: first a name of three words or more, then another long one built differently (often with words run together),
+// then something short. Longer names win ties, because AQHA leaves room for 20 characters. turns keeps any one kind of mix from being the favorite.
+const size = n => n.replace(/([a-z])(?=[A-Z])/g, '$1 ').split(' ').filter(w => w !== 'N').length;
+const SLOT = { three: n => shape(n) === 'three', big: n => size(n) > 2, small: n => size(n) < 3, any: () => true };
 function three(list, turns = {}, rnd = Math.random) {
-  const out = [];
-  const mixed = list.filter(x => !/^solo/.test(x.g)); if (mixed.length < list.length && mixed.length) { const m = mixed[Math.floor(rnd() * mixed.length)]; out.push(m); }
-  for (const s of ['two', 'three', 'run', 'any']) {
+  const out = [], solo = x => /^solo/.test(x.g);
+  const mixed = list.filter(x => !solo(x)); if (mixed.length < list.length && mixed.length) out.push(mixed[Math.floor(rnd() * mixed.length)]);
+  for (const s of ['three', 'big', 'small', 'any', 'any']) {
     if (out.length > 2) break;
     const words = out.map(o => new Set(core(o.n)));
-    const best = list.filter(x => (s === 'any' ? shape(x.n) !== 'run' : shape(x.n) === s) && !out.includes(x)).map(x => { const c = core(x.n), over = words.map(w => c.filter(y => w.has(y)).length);
-      return over.some((o, i) => o === c.length && o === words[i].size) ? null : { x, v: (x.g === 'all' ? -3 : /^solo/.test(x.g) ? 9 : 0) + over.filter((o, i) => o === c.length || o === words[i].size).length * 2 + over.reduce((p, o) => p + o, 0) * 2 + (turns[x.g] || 0) + (out.some(o => o.g && o.g === x.g) ? 2 : 0) + rnd() }; }).filter(Boolean).sort((p, q) => p.v - q.v)[0];
+    const best = list.filter(x => SLOT[s](x.n) && !out.includes(x)).map(x => {
+      const c = core(x.n), over = words.map(w => c.filter(y => w.has(y)).length), run = shape(x.n) === 'run';
+      if (over.some((o, i) => o === c.length && o === words[i].size)) return null; // the same words shuffled
+      return { x, v: (x.g === 'all' ? -3 : solo(x) ? 9 : 0) + over.filter((o, i) => o === c.length || o === words[i].size).length * 2 + over.reduce((p, o) => p + o, 0) * 2 + (turns[x.g] || 0) * .7
+        + (!run && out.some(o => o.g && o.g === x.g) ? 2 : 0) + (run ? out.some(o => shape(o.n) === 'run') ? 3 : s === 'big' ? -1 : .5 : 0) - Math.min(x.n.length, 17) * .12 + rnd() * 2 }; }).filter(Boolean).sort((p, q) => p.v - q.v)[0];
     if (best) { out.push(best.x); if (best.x.g) turns[best.x.g] = (turns[best.x.g] || 0) + 1; }
   }
-  return out.sort((a, b) => /^solo/.test(a.g) - /^solo/.test(b.g));
+  return out.sort((p, q) => solo(p) - solo(q));
 }
 // Random names, two or three at a time.
 function randomThree(used, rnd = Math.random) {
@@ -635,25 +643,85 @@ You will make an [unlikely] friend over a {milkshake}.
 A [starry] sky is good for making a {wish}.
 [Peppermint] mornings call for a little {mischief}.
 Your [legendary] patience will finally earn a {parade}.`.split('\n').map(t => ({ t, front: t.match(/\[(.+?)\]/)[1], end: t.match(/\{(.+?)\}/)[1] }));
-// Two fortunes, and two or three names in different shapes: two words, three words, and words run together. seen keeps fortunes from coming back too soon.
-const SOLO = /^(destined|extra|final|favorite|early|unlikely|ordinary|blazing|whispered|midnight|distant|sensible)$/i;
+const FULL = /s$|^(treasure|adventure|sunshine|thunder|gold|magic|luck|paradise|trouble|luxury|moonlight|stardust|destiny|fame|whiskey|honey|wisdom|romance|happiness|glory|fortune|mischief|hope|courage|love|power|success|joy|champagne|supper|dessert|lemonade|applause)$/i; // reads well after To or Of
+// Two fortunes, and two or three names. Besides the [start] and {end} words, a fortune can lend a short middle word, so there's more to build with:
+// a way in (road, door) leads "to" something, a heart is "of" something, and other things pair up with N. seen keeps fortunes from coming back too soon.
+const SOLO = /^(destined|extra|final|favorite|early|unlikely|ordinary|blazing|whispered|midnight|distant|sensible|sugar|stolen|borrowed|invisible)$/i;
+const WAY = /^(door|road|gate|map|route|trail)$/i, MID = /\b(door|road|gate|map|route|trail|heart|day|hat|friend|idea|cookies|shoes|clouds|saddle|sunset|coat|skies|smile|town|oak|bird|ribbon|charm|fox|winds|socks|sky|pennies|song|breeze)\b/i;
 function crack(seen, rnd = Math.random) {
-  if (COOKIES.length - seen.size < 12) seen.clear();
-  for (let i = 0; i < 500; i++) {
+  if (COOKIES.length - seen.size < 36) seen.clear();
+  for (let i = 0, wait = 0; i < 900; i++) {
     const pool = COOKIES.filter(c => !seen.has(c)), two = [0, 1].map(() => pool[Math.floor(rnd() * pool.length)]);
     if (two[0] === two[1]) continue;
-    const F = two.map((c, k) => ({ w: title(c.front), k })), E = two.map((c, k) => ({ w: title(c.end), k })), c = [];
-    const add = (...b) => { const n = b.map(x => x.w || x).join(''); if (n.length <= MAX && !check(n).length && !/(\w)\1/i.test(n.replace(/[a-z]+|./gi, '')) && b.every((x, j) => !x.w || !(b[j + 1] || {}).w || fuse(x.w, b[j + 1].w))) c.push({ n, bits: b }); };
+    const F = two.map((c, k) => ({ w: title(c.front), k })), E = two.map((c, k) => ({ w: title(c.end), k })), M = two.map((c, k) => { const m = c.t.replace(/\[.+?\]|\{.+?\}/g, '|').match(MID); return m ? { w: title(m[1]), k } : null; }), c = [];
+    const add = (g, ...b) => { const n = b.map(x => x.w || x).join(''), w = b.filter(x => x.w).map(x => x.w); if (n.length <= MAX && new Set(core(n)).size === core(n).length && !check(n).length && b.every((x, j) => !x.w || !(b[j + 1] || {}).w || fuse(x.w, b[j + 1].w))) c.push({ g, n, bits: b }); };
     for (const [x, y] of [[0, 1], [1, 0]]) {
-      add(F[x], ' ', E[y]); if (x) add(E[x], ' N ', E[y]); else add(E[0], ' N ', E[1]);
-      add(F[x], E[y]); add(F[x], E[y], ' N ', E[x]); add(E[x], ' N ', F[x], E[y]); add(F[x], ' ', E[y], ' N ', E[x]);
-      if (!F.some(f => SOLO.test(f.w))) for (const e of E) { add(F[x], ' ', F[y], ' ', e); add(F[x], ' ', F[y], e); }
+      const f = F[x], e = E[y], own = E[x], m = M[x];
+      add('fe', f, ' ', e); if (x) add('ee', E[0], ' N ', E[1]);
+      add('fe', f, e); add('fen', f, e, ' N ', own); add('fen', f, ' ', e, ' N ', own); add('fen', f, ' ', own, ' N ', e); add('nfe', own, ' N ', f, e);
+      if (!F.some(z => SOLO.test(z.w))) for (const z of E) { add('ffe', f, ' ', F[y], ' ', z); add('ffe', f, ' ', F[y], z); }
+      if (m) { const to = WAY.test(m.w) ? ' To ' : /heart/i.test(m.w) ? ' Of ' : ' N ', link = FULL.test(e.w) ? to : ' N ';
+        add('mid', f, ' ', m, link, e); add('mid', f, m, link, e); add('mid', F[y], ' ', m, link, e); add('mid', F[y], ' ', m, FULL.test(own.w) ? to : ' N ', own); if (link !== ' N ') add('way', m, link, e); else add('mid', e, ' N ', f, m); }
     }
-    const opts = three(c, {}, rnd); if (opts.length < 2) continue;
+    const opts = three(c, {}, rnd), long = opts.filter(o => size(o.n) > 2).length;
+    if (opts.length < 3 || long < 2 && wait++ < 500) continue; // hold out for a pair with room for three words
     two.forEach(x => seen.add(x));
     const used = new Set(opts.flatMap(o => o.bits.filter(b => b.w).map(b => b.k + b.w)));
-    return { opts, slips: two.map((x, k) => ({ k, parts: x.t.split(/([[{].+?[\]}])/).map(p => { const w = p.replace(/[[\]{}]/g, ''); return { t: w, on: w !== p && used.has(k + title(w)) }; }) })) };
+    return { opts, slips: two.map((x, k) => ({ k, parts: x.t.replace(/[[\]{}]/g, '').split(/([A-Za-z]+(?:'[a-z]+)?)/).map(t => ({ t, on: used.delete(k + title(t)) })) })) };
   }
+}
+// Shakespearean names: old words people still understand, each with a plain meaning. Left out on purpose: old insults and anything rude in its day.
+const MEANS = Object.fromEntries('gallant=brave and noble|merry=cheerful|fair=beautiful|winsome=charming|valiant=brave|comely=good looking|bonny=pretty|wondrous=amazing|olden=from long ago|fleet=fast|dauntless=fearless|steadfast=loyal|bewitched=under a spell|starcrossed=unlucky in love|gilded=covered in gold|lovelorn=missing a love|sprightly=full of energy|trusty=reliable|mirthful=full of laughter|enchanted=magical|knave=rascal|rogue=charming rascal|scoundrel=troublemaker|maiden=young lady|damsel=young lady|squire=knight’s helper|minstrel=traveling singer|jester=court comedian|bard=poet|steed=fine horse|sprite=fairy|tempest=wild storm|moonbeam=ray of moonlight|chalice=fancy cup|goblet=fancy cup|realm=kingdom|tavern=old inn|revelry=big party|mirth=laughter|valor=courage|folly=silliness|slumber=sleep|eventide=evening|sonnet=love poem|ballad=story song|betrothed=engaged|nightingale=songbird|fortnight=two weeks|yonder=over there|yon=that one there|morrow=tomorrow|hark=listen|forsooth=truly|verily=truly|alas=sadly|prithee=please|huzzah=hooray|anon=soon|behold=look|methinks=I think|mayhap=maybe|perchance=maybe|thou=you|thee=you|thy=your|thine=yours|art=are|hath=has|doth=does|wherefore=why|betwixt=between|hither=over here|whilst=while|olde=old|farewell=goodbye|aye=yes|nay=no|ere=before|dawneth=dawns|cometh=comes|danceth=dances|shineth=shines|rideth=rides|knight=armored hero|noble=grand'.split('|').map(x => x.split('=')));
+const OLD_ADJ = 'Gallant Merry Fair Winsome Valiant Comely Bonny Wondrous Olden Fleet Dauntless Steadfast Bewitched Starcrossed Gilded Lovelorn Sprightly Trusty Mirthful Enchanted Noble'.split(' ');
+const OLD_WHO = 'Knave Rogue Scoundrel Maiden Damsel Squire Minstrel Jester Bard Steed Sprite Nightingale Knight'.split(' ');
+const OLD_THING = 'Tempest Moonbeam Chalice Goblet Realm Tavern Revelry Mirth Valor Folly Slumber Eventide Sonnet Ballad Morrow'.split(' ');
+const OLD_NOW = 'Cowboy Rodeo Whiskey Roses Boots Outlaw Darlin Thunder Diamonds Trouble Honey Velvet Stardust Sugar'.split(' ');
+const OLD_TURNS = {};
+function oldeNames(seen, rnd = Math.random) {
+  if (seen.size > 1500) seen.clear();
+  const any = l => l[Math.floor(rnd() * l.length)], c = [], add = (g, ...l) => l.forEach(n => c.push({ g, n }));
+  for (let i = 0; i < 5; i++) {
+    const A = any(OLD_ADJ), W = any(OLD_WHO), T = any(OLD_THING), M = any(OLD_NOW), N = any([...OLD_WHO, ...OLD_THING]), hi = any(['Forsooth', 'Verily', 'Huzzah', 'Prithee', 'Alas', 'Methinks', 'Mayhap', 'Hark', 'Behold']);
+    add('an', `${A} ${W}`, `${A} ${any(OLD_THING.filter(x => !/Morrow|Mirth|Slumber/.test(x)))}`, `${A} ${any(['Cowboy', 'Outlaw', 'Darlin', 'Trouble', 'Thunder', 'Rodeo'])}`);
+    add('nn', `${T} N ${M}`, `${W} N ${any(['Roses', 'Boots', 'Diamonds', 'Whiskey', 'Velvet'])}`, `${any(['Mirth', 'Valor', 'Folly', 'Revelry'])} N ${any(['Whiskey', 'Roses', 'Mischief', 'Moonbeams', 'Honey'])}`);
+    add('two', `Tavern ${any(['Darlin', 'Trouble', 'Rodeo', 'Honey'])}`, `Yonder ${any(['Star', 'Thunder', 'Moonbeam', 'Cowboy', 'Rodeo'])}`, `Midnight ${any(['Minstrel', 'Sonnet', 'Revelry', 'Tempest', 'Knave', 'Rogue', 'Bard'])}`, `Whiskey ${any(['Sonnet', 'Tavern', 'Chalice', 'Tempest', 'Minstrel'])}`, `${any(['Forsooth', 'Huzzah', 'Prithee', 'Verily'])} Darlin`, `Cowboy ${any(['Sonnet', 'Ballad', 'Bard', 'Knight'])}`, `Farewell ${any(['Cowboy', 'Whiskey', 'Darlin', 'Trouble'])}`);
+    add('art', `Thou Art ${A}`, `Thou Art Trouble`, `Thou Art My ${any(['Star', 'Honey', 'Sonnet', 'Darlin', 'Moonbeam', 'Steed'])}`);
+    add('hark', `Hark The ${any(['Minstrel', 'Thunder', 'Nightingale', 'Bard', 'Tempest', 'Cowboy'])}`, `Hark Yon ${any(['Steed', 'Thunder', 'Cowboy', 'Rodeo', 'Nightingale'])}`, `Behold My ${any(['Steed', 'Moonbeam', 'Boots', 'Squire', 'Diamonds'])}`, `Behold The ${any(['Rogue', 'Knight', 'Steed', 'Tempest', 'Jester'])}`);
+    if (i < 1) add('thy', `Thy ${A} ${W}`, `My ${A} ${W}`, `Thy ${any(['Fair', 'Gilded', 'Noble', 'Trusty', 'Merry'])} ${any(['Steed', 'Chalice', 'Realm', 'Tavern', 'Moonbeam'])}`, `Ye Olde ${any(['Tavern', 'Rodeo', 'Whiskey', 'Cowboy', 'Tempest', 'Outlaw', 'Knave'])}`);
+    add('verb', `Yonder ${any(['Rideth', 'Cometh', 'Shineth'])} ${any(['Trouble', 'Thunder', 'Roses', 'Mirth', 'Sugar'])}`, `Trouble Cometh Anon`, `She Danceth ${any(['Anon', 'Yonder', 'Merrily'])}`, `Hither Cometh ${any(['Mirth', 'Sugar', 'Honey', 'Boots'])}`, `She Doth ${any(['Sparkle', 'Dazzle', 'Dance', 'Gallop', 'Shine'])}`, `He Doth ${any(['Gallop', 'Swagger', 'Dazzle'])}`, `She Hath ${any(['Moxie', 'Diamonds', 'Valor', 'Boots'])}`, `He Hath ${any(['Swagger', 'Valor', 'Charm'])}`);
+    add('hi', `${any(['Forsooth', 'Verily', 'Methinks', 'Alas'])} Shes ${any(['Fair', 'Merry', 'Gilded', 'Fleet', 'Bonny'])}`, `Verily A ${any(['Rogue', 'Knight', 'Jester', 'Bard'])}`, `Mayhap A ${any(['Jester', 'Moonbeam', 'Rogue', 'Rodeo'])}`, `Perchance ${any(['To Dream', 'To Dance', 'To Dazzle', 'A Rose'])}`, `Betwixt The ${any(['Roses', 'Stars', 'Moonbeams', 'Tempest'])}`, `Betwixt N Bewitched`, `Prithee ${any(['Dance', 'Kiss', 'Waltz'])} ${any(['With Me', 'Me Darlin'])}`, `Wherefore Art Whiskey`, `Alas My ${any(['Darlin', 'Cowboy', 'Whiskey'])}`, `Anon My ${any(['Darlin', 'Love', 'Cowboy'])}`, `Ere The ${any(['Rodeo', 'Tempest', 'Morrow'])}`, `Fare Thee Well`, `Huzzah For ${any(['Honey', 'Whiskey', 'Mirth', 'Rodeo', 'Sugar'])}`);
+    const B = any([...OLD_WHO, ...OLD_THING.slice(0, 7), 'Cowboy', 'Outlaw', 'Thunder']); if (fuse(A, B)) add('run', A + B, `Thy ${A + B}`, `${A + B} N ${any(['Whiskey', 'Roses', 'Mirth'])}`, `My ${A + B}`);
+    const Q = any(['Moonbeam', 'Tavern', 'Tempest', 'Whiskey', 'Velvet']), Z = any(['Minstrel', 'Sonnet', 'Rogue', 'Bard', 'Ballad', 'Knave']); if (fuse(Q, Z)) add('run', Q + Z, `${any(OLD_ADJ)} ${Q + Z}`);
+  }
+  const opts = three(c.filter(x => x.n.length <= MAX && !check(x.n).length && !seen.has(x.n)), OLD_TURNS, rnd);
+  opts.forEach(o => seen.add(o.n));
+  const means = n => [...new Set(n.replace(/([a-z])(?=[A-Z])/g, '$1 ').split(' '))].map(w => [w, MEANS[w.toLowerCase()] || (/s$/.test(w) && MEANS[w.toLowerCase().slice(0, -1)])]).filter(x => x[1]);
+  return { opts: opts.map(o => ({ ...o, why: means(o.n).map(([w, m]) => `${w}: ${m}`).join('. ') })), words: means(opts.map(o => o.n).join(' ')) };
+}
+// Latin names, each with its meaning. Describing words agree with their noun: Stella Aurea, Leo Aureus, Cor Aureum.
+// Nouns: name, gender, meaning, and the kinds of describing words that suit it (l looks, b brave, s sweet).
+const NOUNS = 'Stella f star l|Luna f moon l|Regina f queen lb|Aurora f dawn l|Fortuna f fortune ls|Gemma f jewel l|Rosa f rose ls|Flamma f flame l|Gloria f glory l|Victoria f victory ls|Fabula f story s|Corona f crown l|Umbra f shadow w|Unda f wave w|Tempestas f storm w|Nox f night l|Lux f light l|Vox f voice s|Rex m king lb|Ventus m wind w|Sol m sun l|Equus m horse lbw|Lupus m wolf bw|Leo m lion lbw|Amor m love s|Flos m flower ls|Aurum n gold p|Cor n heart lbs|Caelum n sky l|Mel n honey p|Donum n gift ls|Somnium n dream ls'.split('|').map(x => { const [n, g, m, k] = x.split(' '); return { n, g, m, k }; });
+const ADJS = 'Aureus Aurea Aureum golden l|Clarus Clara Clarum bright l|Formosus Formosa Formosum beautiful l|Splendidus Splendida Splendidum shining l|Caelestis Caelestis Caeleste heavenly ls|Immortalis Immortalis Immortale immortal lb|Regalis Regalis Regale royal l|Serenus Serena Serenum calm l|Audax Audax Audax bold b|Felix Felix Felix lucky b|Fortis Fortis Forte brave b|Laetus Laeta Laetum happy bs|Invictus Invicta Invictum unconquered b|Nobilis Nobilis Nobile noble b|Dulcis Dulcis Dulce sweet s|Verus Vera Verum true s|Novus Nova Novum new s|Ferus Fera Ferum wild w|Velox Velox Velox swift w|Rapidus Rapida Rapidum rushing w|Purus Pura Purum pure p'.split('|').map(x => { const [m, f, n, e, k] = x.split(' '); return { m, f, n, e, k }; });
+// "Of the" endings, and the nouns that go in front of them.
+const OF = 'Noctis the night|Solis the sun|Lunae the moon|Maris the sea|Silvae the forest|Aurorae the dawn|Ventorum the winds|Stellarum the stars|Caeli the sky|Equorum the horses|Rosarum the roses|Fortunae fortune'.split('|').map(x => [x.slice(0, x.indexOf(' ')), x.slice(x.indexOf(' ') + 1)]);
+const HEADS = 'Regina queen f|Rex king m|Filia daughter f|Filius son m|Lux light f|Vox voice f|Stella star f|Donum gift n|Flos flower m|Gloria glory f|Gemma jewel f'.split('|').map(x => x.split(' '));
+const ODD = /^(Lux (Noctis|Rosarum|Fortunae|Equorum|Ventorum|Silvae)|Vox (Solis|Lunae|Aurorae|Stellarum|Rosarum|Caeli)|Flos (Ventorum|Equorum|Stellarum|Rosarum|Fortunae|Solis|Caeli)|Stella (Equorum|Rosarum|Silvae|Solis|Stellarum|Lunae|Fortunae)|Gemma (Solis|Lunae|Equorum|Ventorum|Rosarum|Fortunae|Stellarum)|Donum (Rosarum|Equorum)|Gloria (Rosarum|Fortunae))$/;
+const SAYINGS = 'Carpe Diem=seize the day|Semper Fortis=always brave|Semper Felix=always lucky|Ad Astra=to the stars|Per Aspera Ad Astra=through hardships to the stars|Amor Vincit Omnia=love conquers all|Veni Vidi Vici=I came, I saw, I conquered|Alis Volat Propriis=she flies with her own wings|Fortes Fortuna Iuvat=fortune favors the brave|Dum Spiro Spero=while I breathe, I hope|Festina Lente=make haste slowly|Lux In Tenebris=light in the darkness|Vivat Regina=long live the queen|Nunc Aut Numquam=now or never|Sine Metu=without fear|Ex Animo=from the heart|Cor Leonis=heart of a lion|Sol Et Luna=sun and moon|Rosa Et Ventus=rose and wind|Terra Et Caelum=earth and sky|Aurum Et Rosae=gold and roses'.split('|').map(x => x.split('='));
+const LATIN_TURNS = {};
+function latinNames(seen, rnd = Math.random) {
+  const any = l => l[Math.floor(rnd() * l.length)], c = [], add = (g, n, why) => c.push({ g, n, why });
+  if (seen.size > 250) seen.clear();
+  for (let i = 0; i < 14; i++) {
+    const N = any(NOUNS), A = any(ADJS.filter(a => [...a.k].some(k => N.k.includes(k)))), H = any(HEADS), O = any(OF), adj = any(ADJS.filter(a => /l/.test(a.k)));
+    add('adj', `${N.n} ${A[N.g]}`, `${A.e} ${N.m}`); if (fuse(N.n, A[N.g])) add('adjrun', N.n + A[N.g], `${A.e} ${N.m}`);
+    if (!ODD.test(H[0] + ' ' + O[0])) {
+      add('of', `${H[0]} ${O[0]}`, `${H[1]} of ${O[1]}`); if (fuse(H[0], O[0])) add('ofrun', H[0] + O[0], `${H[1]} of ${O[1]}`);
+      if (!/Vox|Donum/.test(H[0])) add('adjof', `${H[0]} ${adj[H[2]]} ${O[0]}`, `${adj.e} ${H[1]} of ${O[1]}`);
+    }
+    if (i < 3) add('say', ...any(SAYINGS));
+  }
+  const opts = three(c.filter(x => x.n.length <= MAX && !check(x.n).length && !seen.has(x.n)), LATIN_TURNS, rnd);
+  opts.forEach(o => seen.add(o.n)); return { opts };
 }
 
 // Pick a varied handful: one from each kind of idea before repeating a kind.
@@ -708,6 +776,10 @@ function make(reset) {
   const v = vals(), m = v.mode, only = (...k) => Object.fromEntries(k.map(i => [i, v[i]])), has = k => k.some(i => v[i].trim());
   const Q = ['fruit', 'car', 'fortune', 'gran', 'place', 'saying'], PA = ['sire', 'dam'], W = ['an', 'vn', 'nv', 'van'];
   let r;
+  if (m === 'old' || m === 'latin') {
+    sample = false; shown = [1, 2].flatMap(() => (m === 'old' ? oldeNames : latinNames)(cracked).opts).filter(o => !TAKEN.has(squash(o.n)));
+    $('note').textContent = 'Pick one to see it in the boxes.'; show(shown[0].n); draw(); show(cur); return;
+  }
   if (m === 'cookie') {
     sample = false; shown = [];
     for (let i = 0; i < 2; i++) { const c = crack(cracked); shown.push(...c.opts.filter(o => !TAKEN.has(squash(o.n))).map((o, j) => j ? o : { ...o, slips: c.slips })); }
@@ -718,13 +790,14 @@ function make(reset) {
   else if (m === 'par') r = mixNames('par', sample ? { sire: 'VS Code Red', dam: 'Goody Goody Gumdrops', letters: v.letters } : only(...PA, 'letters'));
   else r = mixNames(m, only('verb', 'adj', 'noun', 'coat', 'sex'));
   list = r.list.filter(x => !TAKEN.has(squash(x.n))); if (reset) used.clear();
-  const p = pick(list.filter(x => shape(x.n) !== 'run'), 5, used), q = pick(list.filter(x => shape(x.n) === 'run'), 2, new Set(used)); shown = [...p.out, ...q.out];
+  let left = list.filter(x => !used.has(x.n)); const p = { fresh: left.length < 6 && used.size > 0 }, turns = {}; if (left.length < 6) { used.clear(); left = list; }
+  shown = []; for (let i = 0; i < 2; i++) { const o = three(left.filter(x => !shown.includes(x)), turns); shown.push(...o); } shown.forEach(x => used.add(x.n));
   const miss = r.unused.map(k => LABEL[k]);
   $('note').textContent = sample ? (m === 'par' ? 'We used VS Code Red and Goody Goody Gumdrops. Add your own pair and press the button.' : 'We used peaches, Opal and Nashville. Add your own answers and press the button.') : !shown.length ? 'Nothing fits in 20 characters. Try a shorter word.' : (miss.length ? `We skipped your ${miss.join(' and ')} answer${miss.length > 1 ? 's' : ''}. We couldn’t make a name from ${miss.length > 1 ? 'them' : 'it'}. ` : '') + (!sample && !miss.length && shown.length && list.every(x => x.g === 'plain') && has(m === 'par' ? PA : Q) ? 'Those answers didn’t fit the rules, so here are some classics. ' : '') + (p.fresh && !reset ? 'That’s all of them, so we started over. ' : '') + 'Pick one to see it in the boxes.';
   if (shown[0]) show(shown[0].n); draw(); show(cur);
 }
 const cracked = new Set();
-const groups = () => { $('go').textContent = $('mode').value === 'cookie' ? 'Crack more cookies' : 'Name my foal'; $('clear').hidden = $('mode').value === 'cookie'; document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); }); };
+const groups = () => { $('go').textContent = ({ cookie: 'Crack more cookies', old: 'Hark, more names', latin: 'More Latin names' })[$('mode').value] || 'Name my foal'; $('clear').hidden = /cookie|old|latin/.test($('mode').value); document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); }); };
 const keep = n => { kept = kept.includes(n) ? kept.filter(x => x !== n) : [...kept, n]; draw(); show(cur, true); };
 $('real').innerHTML = REAL.map(([n, barn, s, d, m, t, u], i) => { const hi = x => m.reduce((h, w) => h.replace(new RegExp('\\b' + w, 'g'), y => `<mark>${y}</mark>`), x);
   return `<div class="horse"><div><span class="n">${hi(n)}</span><small>${barn ? `${barn} in the barn. ` : ''}<a href="${u}">Source</a></small></div><div>By ${hi(s)}, out of ${hi(d)}.<br><small>${t}</small></div><button type="button" class="keep" data-i="${i}">Use these parents</button></div>`; }).join('');

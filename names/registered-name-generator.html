@@ -74,7 +74,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <div class="look"><a class="btn" id="look" href="https://quarterhorseresource.com/home">Copy it and look it up</a><p class="hint" id="lookhint">Opens Quarter Horse Resource, AQHA’s free lookup. Paste the name there. If a horse comes up, the name is in use.</p></div></div></section>
 <main class="w play">
 <form id="f" autocomplete="off">
-<div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div>
+<div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="old">Shakespearean English</option><option value="latin">Latin</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div>
 <div class="grp" data-for="an vn nv van"><p class="hint">Add your own words, or leave them blank and we’ll choose.</p>
 <label for="verb" data-for="vn nv van">Verb <small>Something you do</small><input id="verb" maxlength="20" placeholder="Dance"></label>
 <label for="adj" data-for="an van">Adjective <small>A word that describes</small><input id="adj" maxlength="20" placeholder="Golden"></label>
@@ -93,6 +93,8 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <label for="sire">Sire (the dad)<input id="sire" maxlength="40" placeholder="VS Code Red"></label>
 <label for="dam">Dam (the mom)<input id="dam" maxlength="40" placeholder="Goody Goody Gumdrops"></label>
 <label for="letters">Ranch letters <small>Up to three, for the front of the name</small><input id="letters" maxlength="3" placeholder="RS"></label></div>
+<p class="hint" data-for="old">Nothing to type. These use words from Shakespeare’s day that we still understand but rarely say. The meanings are under each name.</p>
+<p class="hint" data-for="latin">Nothing to type. The meaning is under each name.</p>
 <p class="hint" data-for="cookie">Nothing to type. We crack two cookies and pull a few names out of the fortunes. The marked words are the ones we used.</p>
 <button class="go" id="go" type="submit">Name my foal</button>
 <p class="hint">Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our <a href="#new">New Registered Names</a> section.</p>
@@ -371,6 +373,10 @@ function make(reset) {
   const v = vals(), m = v.mode, only = (...k) => Object.fromEntries(k.map(i => [i, v[i]])), has = k => k.some(i => v[i].trim());
   const Q = ['fruit', 'car', 'fortune', 'gran', 'place', 'saying'], PA = ['sire', 'dam'], W = ['an', 'vn', 'nv', 'van'];
   let r;
+  if (m === 'old' || m === 'latin') {
+    sample = false; shown = [1, 2].flatMap(() => (m === 'old' ? oldeNames : latinNames)(cracked).opts).filter(o => !TAKEN.has(squash(o.n)));
+    $('note').textContent = 'Pick one to see it in the boxes.'; show(shown[0].n); draw(); show(cur); return;
+  }
   if (m === 'cookie') {
     sample = false; shown = [];
     for (let i = 0; i < 2; i++) { const c = crack(cracked); shown.push(...c.opts.filter(o => !TAKEN.has(squash(o.n))).map((o, j) => j ? o : { ...o, slips: c.slips })); }
@@ -381,13 +387,14 @@ function make(reset) {
   else if (m === 'par') r = mixNames('par', sample ? { sire: 'VS Code Red', dam: 'Goody Goody Gumdrops', letters: v.letters } : only(...PA, 'letters'));
   else r = mixNames(m, only('verb', 'adj', 'noun', 'coat', 'sex'));
   list = r.list.filter(x => !TAKEN.has(squash(x.n))); if (reset) used.clear();
-  const p = pick(list.filter(x => shape(x.n) !== 'run'), 5, used), q = pick(list.filter(x => shape(x.n) === 'run'), 2, new Set(used)); shown = [...p.out, ...q.out];
+  let left = list.filter(x => !used.has(x.n)); const p = { fresh: left.length < 6 && used.size > 0 }, turns = {}; if (left.length < 6) { used.clear(); left = list; }
+  shown = []; for (let i = 0; i < 2; i++) { const o = three(left.filter(x => !shown.includes(x)), turns); shown.push(...o); } shown.forEach(x => used.add(x.n));
   const miss = r.unused.map(k => LABEL[k]);
   $('note').textContent = sample ? (m === 'par' ? 'We used VS Code Red and Goody Goody Gumdrops. Add your own pair and press the button.' : 'We used peaches, Opal and Nashville. Add your own answers and press the button.') : !shown.length ? 'Nothing fits in 20 characters. Try a shorter word.' : (miss.length ? `We skipped your ${miss.join(' and ')} answer${miss.length > 1 ? 's' : ''}. We couldn’t make a name from ${miss.length > 1 ? 'them' : 'it'}. ` : '') + (!sample && !miss.length && shown.length && list.every(x => x.g === 'plain') && has(m === 'par' ? PA : Q) ? 'Those answers didn’t fit the rules, so here are some classics. ' : '') + (p.fresh && !reset ? 'That’s all of them, so we started over. ' : '') + 'Pick one to see it in the boxes.';
   if (shown[0]) show(shown[0].n); draw(); show(cur);
 }
 const cracked = new Set();
-const groups = () => { $('go').textContent = $('mode').value === 'cookie' ? 'Crack more cookies' : 'Name my foal'; $('clear').hidden = $('mode').value === 'cookie'; document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); }); };
+const groups = () => { $('go').textContent = ({ cookie: 'Crack more cookies', old: 'Hark, more names', latin: 'More Latin names' })[$('mode').value] || 'Name my foal'; $('clear').hidden = /cookie|old|latin/.test($('mode').value); document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); }); };
 const keep = n => { kept = kept.includes(n) ? kept.filter(x => x !== n) : [...kept, n]; draw(); show(cur, true); };
 $('real').innerHTML = REAL.map(([n, barn, s, d, m, t, u], i) => { const hi = x => m.reduce((h, w) => h.replace(new RegExp('\\b' + w, 'g'), y => `<mark>${y}</mark>`), x);
   return `<div class="horse"><div><span class="n">${hi(n)}</span><small>${barn ? `${barn} in the barn. ` : ''}<a href="${u}">Source</a></small></div><div>By ${hi(s)}, out of ${hi(d)}.<br><small>${t}</small></div><button type="button" class="keep" data-i="${i}">Use these parents</button></div>`; }).join('');
