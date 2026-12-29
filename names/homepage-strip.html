@@ -5,8 +5,8 @@
 .rng *{box-sizing:border-box;min-width:0}.rng [hidden]{display:none!important}
 .rng a{color:inherit;text-underline-offset:3px}
 .rng button{font:inherit;color:inherit;cursor:pointer;margin:0}
-.rng .chip{display:flex;align-items:center;gap:6px;height:26px;padding:0 9px;border:1px solid #d8d3c8;border-radius:16px;background:#fff;font-weight:500;white-space:nowrap}.rng .chip:hover{border-color:#1e1c1a}
-.rng .dots{display:flex;border-radius:3px;overflow:hidden}.rng .dots i{width:5px;height:11px;background:#8fcbe6}.rng .dots i:nth-child(2){background:#ffb27d}.rng .dots i:nth-child(3){background:#fbd85d}.rng .dots i:nth-child(4){background:#f7a8c4}
+.rng .chip{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;font-size:14px;border:1px solid #d8d3c8;border-radius:16px;background:#fff;font-weight:500;white-space:nowrap}.rng .chip svg{transition:transform .2s}.rng .chip[aria-expanded=true] svg{transform:rotate(180deg)}.rng .chip:hover{border-color:#1e1c1a}
+.rng .dots{display:flex;border-radius:3px;overflow:hidden}.rng .dots i{width:6px;height:14px;background:#8fcbe6}.rng .dots i:nth-child(2){background:#ffb27d}.rng .dots i:nth-child(3){background:#fbd85d}.rng .dots i:nth-child(4){background:#f7a8c4}
 .rng .ttl{font-weight:500;white-space:nowrap;line-height:14px}.rng .ttl b{display:block;color:#a04e55;font-weight:600}
 .rng .blk{display:flex;flex:0 0 auto;border-radius:3px;overflow:hidden}.rng #rng-first{display:contents}
 .rng .blk>*,.rng .blk input{font:inherit;font-weight:500;height:28px;border:0;border-radius:0;margin:0;color:#1e1c1a}
@@ -23,12 +23,12 @@
 .rng .blk select{flex:1 1 122px}.rng .blk input{flex:1 1 96px;width:0}
 .rng output{display:block;min-height:16px;margin:10px 0}
 @media (min-width:1000px){#names{margin-left:0}.rng .play{right:auto;left:0}}
-@media (max-width:640px){#names{flex:1 1 100%;order:-1;margin:0 0 2px}.rng .chip{height:36px}.rng .play{position:static;width:auto;margin:8px 0 6px;box-shadow:none}
+@media (max-width:700px){#names{flex:1 1 100%;order:-1;margin:0 0 2px}.rng .chip{height:38px}.rng .play{position:static;width:auto;margin:8px 0 6px;box-shadow:none}
 .rng .blk{flex-wrap:wrap}.rng .blk>*,.rng .blk input{height:44px;font-size:16px}.rng .blk select,.rng .blk input{flex:1 1 50%}.rng .blk .go{flex:1 1 100%}.rng output{font-size:15px}}
 </style>
 <section class="rng" id="rng" aria-label="Registered Name Generator, a game"><form autocomplete="off">
-<button type="button" class="chip" id="rng-chip" aria-expanded="false" aria-controls="rng-play"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Name generator <span aria-hidden="true">▾</span></button>
-<div class="play" id="rng-play"><div class="ttl"><b>Game</b>Registered Name Generator</div><div class="blk"><select id="rng-mode" aria-label="How should we build the name?"><option value="fun">Fun questions</option><option value="an">Adjective + noun</option><option value="vn">Verb + noun</option><option value="nv">Noun + verb</option><option value="van">Verb + adj. + noun</option><option value="par">The parents’ names</option><option value="mix">Surprise me</option></select><span id="rng-first"></span><button class="go" type="submit">Name it</button></div><output id="rng-name" aria-live="polite"></output>
+<button type="button" class="chip" id="rng-chip" aria-expanded="false" aria-controls="rng-play"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Registered Name Generator<svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="#1e1c1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.500l5 5 5-5"/></svg></button>
+<div class="play" id="rng-play"><div class="ttl"><b>Game</b></div><div class="blk"><select id="rng-mode" aria-label="How should we build the name?"><option value="fun">Fun questions</option><option value="an">Adjective + noun</option><option value="vn">Verb + noun</option><option value="nv">Noun + verb</option><option value="van">Verb + adj. + noun</option><option value="par">The parents’ names</option><option value="mix">Surprise me</option></select><span id="rng-first"></span><button class="go" type="submit">Name it</button></div><output id="rng-name" aria-live="polite"></output>
 <div class="more"><p><a href="/registered-name-generator">Open the full page</a> for more questions and ideas.</p>
 <p>Names fit AQHA’s 20 characters, but may be taken. Look one up free on <a href="https://quarterhorseresource.com/home">Quarter Horse Resource</a>.</p>
 <p>Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our New Registered Names section.</p></div></div>
@@ -267,7 +267,7 @@ const open = on => { $('play').classList.toggle('on', on); $('chip').setAttribut
 $('chip').onclick = () => open(!$('play').classList.contains('on'));
 const close = () => open(false);
 root.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); $('chip').focus(); } });
-document.addEventListener('click', e => { if (host.isConnected && innerWidth > 640 && !root.contains(e.target)) close(); });
+document.addEventListener('click', e => { if (host.isConnected && innerWidth > 700 && !root.contains(e.target)) close(); });
 fields();
 }
 
