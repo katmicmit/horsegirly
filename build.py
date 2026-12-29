@@ -18,8 +18,8 @@ PAGES = [
     ('stables', 'stables.html', 'stables', 'Fantasy Stables | HorseGirly',
      "Quarter horse fantasy league: draft five foals due in 2027, name your stable and share it with friends."),
     ('quarterish', 'quarterish.html', 'quarterish', 'Quarterish: The Essential Quarter Horse News Aggregator',
-     "The essential quarter horse news aggregator: show wins, big sales, top sires and ranch news, with a link to "
-     "every source."),
+     "The essential quarter horse news aggregator: show wins, big sales, top sires, foal updates, fantasy foaling "
+     "league and ranch news, with a link to every source"),
 ]
 
 def swap(pattern, new):
