@@ -50,6 +50,7 @@ button{font:inherit;font-weight:500;min-height:46px;padding:8px 18px;border:1px 
 button.go{background:var(--ink);color:#fff}button:hover{background:#fff}button.go:hover{background:#3b3733}
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 .look{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.look p{flex:1 1 280px}.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:4px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none}.btn:hover{background:#3b3733}
+.rnd{display:inline-flex;align-items:center;gap:9px;border-color:#5b3a8c;background:#5b3a8c;color:#fff;font-weight:600}button.rnd:hover{background:#472c70}
 .play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);padding-block:36px 48px}
 form{display:grid;gap:16px;align-content:start}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -77,6 +78,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <header class="intro"><div class="w"><h1>Registered Name Generator</h1>
 <p>Every foal has a barn name, like Opal, and a longer registered name for its papers. Answer what you like, skip the rest, and we’ll come up with the fancy one.</p></div></header>
 <section class="plate" id="plate"><div class="w">
+<div class="look"><button type="button" class="rnd" id="random"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff"/><g fill="#5b3a8c"><circle cx="5" cy="5" r="1.4"/><circle cx="11" cy="5" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/><circle cx="11" cy="11" r="1.4"/></g></svg>Random name</button><p class="hint">One click, no typing. Or answer the questions below.</p></div>
 <div class="big" id="big" aria-live="polite"></div>
 <div class="boxes" id="boxes" aria-hidden="true"></div>
 <div class="edit"><label for="edit">Change it by hand<input id="edit" autocomplete="off" spellcheck="false" maxlength="40"></label><button type="button" id="keepbig">Keep this one</button></div>
@@ -84,7 +86,7 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <div class="look"><a class="btn" id="look" href="https://quarterhorseresource.com/home">Copy it and look it up</a><p class="hint" id="lookhint">Opens Quarter Horse Resource, AQHA’s free lookup. Paste the name there. If a horse comes up, the name is in use.</p></div></div></section>
 <main class="w play">
 <form id="f" autocomplete="off">
-<label for="mode">How should we build it?<select id="mode"><option value="fun">Fun questions</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option><option value="mix">Surprise me (some of each)</option></select></label>
+<label for="mode">How should we build it?<select id="mode"><option value="fun">Fun questions</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></label>
 <div class="grp" data-for="an vn nv van"><p class="hint">Add your own words, or leave them blank and we’ll choose.</p>
 <label for="verb" data-for="vn nv van">Verb <small>Something you do</small><input id="verb" maxlength="20" placeholder="Dance"></label>
 <label for="adj" data-for="an van">Adjective <small>A word that describes</small><input id="adj" maxlength="20" placeholder="Golden"></label>
@@ -96,8 +98,8 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <label for="place">Where would you go tomorrow if you could?<input id="place" maxlength="80" placeholder="Nashville"></label>
 <label for="saying">What do you say way too often?<input id="saying" maxlength="120" placeholder="Bless your heart"></label>
 </div>
-<div class="two" data-for="fun an van mix"><label for="coat">Foal’s color<select id="coat"><option value="">Not sure yet</option><option value="sorrel">Sorrel (red)</option><option value="bay">Bay (brown, black mane)</option><option value="black">Black</option><option value="palomino">Palomino (gold)</option><option value="buckskin">Buckskin (tan)</option><option value="gray">Gray</option><option value="roan">Roan (white mixed in)</option><option value="dun">Dun (tan, back stripe)</option><option value="cremello">Cremello (cream)</option></select></label>
-<label for="sex" data-for="fun an mix">Girl or boy?<select id="sex"><option value="">Not sure yet</option><option value="filly">Filly (girl)</option><option value="colt">Colt (boy)</option></select></label></div>
+<div class="two" data-for="fun an van"><label for="coat">Foal’s color<select id="coat"><option value="">Not sure yet</option><option value="sorrel">Sorrel (red)</option><option value="bay">Bay (brown, black mane)</option><option value="black">Black</option><option value="palomino">Palomino (gold)</option><option value="buckskin">Buckskin (tan)</option><option value="gray">Gray</option><option value="roan">Roan (white mixed in)</option><option value="dun">Dun (tan, back stripe)</option><option value="cremello">Cremello (cream)</option></select></label>
+<label for="sex" data-for="fun an">Girl or boy?<select id="sex"><option value="">Not sure yet</option><option value="filly">Filly (girl)</option><option value="colt">Colt (boy)</option></select></label></div>
 <div class="grp" data-for="par">
 <label for="sire">Sire (the dad)<input id="sire" maxlength="40" placeholder="VS Code Red"></label>
 <label for="dam">Dam (the mom)<input id="dam" maxlength="40" placeholder="Goody Goody Gumdrops"></label>
@@ -309,6 +311,22 @@ function buildWords(mode, a, rnd = Math.random) {
   }
   return r;
 }
+// Random: a US state, a short car name and a sweet word, two or three at a time.
+const STATES = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming'.split('|');
+const CARS = 'Mustang|Bronco|Camaro|Nova|Chevelle|Corvette|Impala|Charger|Cobra|Firebird|Bel Air|Malibu|El Camino|Ranchero|Pinto|Cutlass|Mini|Jeep|Skylark|Comet|Falcon|Fury|Dart|Maverick|Stingray|Riviera|Eldorado|Roadster'.split('|');
+const SWEET = 'Darlin|Honey|Sweetheart|Sugar|Baby|Sweetie|Kisses|Crush|Valentine|Love|Hugs|Romance|Sweet Pea'.split('|');
+const FOND = 'Sweet|Smitten|Darlin|Adored|Precious|Lovin|Beloved|Cherished|Dear|Honey|Sugar'.split('|');
+function randomName(used, rnd = Math.random) {
+  const any = l => l[Math.floor(rnd() * l.length)];
+  for (let i = 0; i < 400; i++) {
+    const s = any(STATES), c = any(CARS), w = any(SWEET), f = any(FOND), kind = rnd();
+    const all = kind < .4 ? [`${s} ${w}`, `${s} ${w}`, `${f} ${s}`, `Love From ${s}`, `Kisses From ${s}`, `Smitten In ${s}`, `${s} Loves Me`, `My ${s} ${w}`]
+      : kind < .6 ? [`${s} ${c}`] : kind < .8 ? [`${f} ${c}`, `${c} ${w}`, `My ${f} ${c}`] : [`${f} ${s} ${c}`];
+    const ok = all.filter(n => n.length <= MAX && !check(n).length && !/\b(\w+) (\w+ )?\1\b/i.test(n) && !used.has(n));
+    if (ok.length) { const n = any(ok); used.add(n); return n; }
+  }
+  used.clear(); return randomName(used, rnd);
+}
 // Pick a varied handful: one from each kind of idea before repeating a kind.
 function pick(list, count, used, rnd = Math.random) {
   let pool = list.filter(x => !used.has(x.n)); let fresh = false;
@@ -362,10 +380,7 @@ function make(reset) {
   sample = m === 'fun' ? !has([...Q, 'coat', 'sex']) : m === 'par' && !has(PA);
   if (m === 'fun') r = build(sample ? SAMPLE : only(...Q, 'coat', 'sex'));
   else if (m === 'par') r = build(sample ? { sire: 'VS Code Red', dam: 'Goody Goody Gumdrops', letters: v.letters } : only(...PA, 'letters'));
-  else if (m === 'mix') {
-    r = has([...Q, ...PA]) ? build(only(...Q, ...PA, 'coat', 'sex')) : { list: [], unused: [] };
-    r.list = [...r.list, ...W.flatMap(k => buildWords(k, only('coat', 'sex')).list.slice(0, 12).map(x => ({ ...x, g: k })))];
-  } else r = buildWords(m, only('verb', 'adj', 'noun', 'coat', 'sex'));
+  else r = buildWords(m, only('verb', 'adj', 'noun', 'coat', 'sex'));
   list = r.list.filter(x => !TAKEN.has(squash(x.n))); if (reset) used.clear();
   const p = pick(list, 7, used); shown = p.out;
   const miss = r.unused.map(k => LABEL[k]);
@@ -378,6 +393,8 @@ $('real').innerHTML = REAL.map(([n, barn, s, d, m, t, u], i) => { const hi = x =
   return `<div class="horse"><div><span class="n">${hi(n)}</span><small>${barn ? `${barn} in the barn. ` : ''}<a href="${u}">Source</a></small></div><div>By ${hi(s)}, out of ${hi(d)}.<br><small>${t}</small></div><button type="button" class="keep" data-i="${i}">Use these parents</button></div>`; }).join('');
 $('f').addEventListener('submit', e => { e.preventDefault(); make(true); if (innerWidth <= 760) $('out').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
 $('mode').addEventListener('change', () => { groups(); make(true); });
+const rolled = new Set();
+$('random').onclick = () => { let n; do n = randomName(rolled); while (TAKEN.has(squash(n))); show(n); };
 $('again').onclick = () => make(false);
 $('clear').onclick = () => { const m = $('mode').value; $('f').reset(); $('mode').value = m; make(true); };
 $('edit').addEventListener('input', e => show(e.target.value, true));
