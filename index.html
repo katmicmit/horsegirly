@@ -140,9 +140,26 @@ html{scroll-padding-top:60px}
 .qpage .tlinks li{font-size:13px;line-height:1.5;margin:0;padding:0}
 .qpage .qtalk{font-size:13px;margin-top:3px}
 .qpage .qlead .tours,.qpage .qstory .tours{font-size:13px;margin-top:4px;padding-top:2px;padding-bottom:2px;min-height:0}
-.qpage .qnum b{font-size:26px}
-.qpage .qnum{padding:9px 13px 11px;font-size:13px}
-.qpage .qh2{font-size:21px}}
+.qpage .bar .mname,.qpage .bar .mseek{font-size:14px}
+.qpage .kick,.qpage .ncols h3{font-size:13px !important}
+.qpage .qh2{font-size:19px}
+.qpage .qsec{margin-top:22px;padding-top:12px}
+.qpage .qnums{gap:8px}
+.qpage .qnum{position:relative;align-content:center;padding:8px 8px 8px 98px;font-size:12.5px;line-height:1.4}
+.qpage .qnum b{position:absolute;left:11px;top:calc(50% + 1.5px);transform:translateY(-50%);font-size:18px;line-height:1.2;white-space:nowrap}
+.qpage .qmail h2{font-size:18px;margin-bottom:2px}
+.qpage .qmsay p,.qpage .qmok{font-size:13px}
+.qpage .qmdo{margin-top:7px}
+.qpage .qmdo label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.qpage .qmrow input{height:32px;font-size:13px;padding:0 9px}.qpage .qmrow input::placeholder{color:#5E574E;opacity:1}
+.qpage .qmrow button{height:32px;font-size:13px;padding:0 12px}
+.qpage .qmdo .qmfine{margin-top:4px}
+.qpage .ncols h3{padding:6px 11px}
+.qpage .qtwo .qstory{padding:14px 18px 13px !important}
+.qpage .qday{font-size:14px;padding:10px 0}.qpage .qday a{font-size:13px !important;padding-top:2px !important}
+.qpage .qleague{padding:16px 20px 14px}.qpage .qleague h2{font-size:21px !important;margin:2px 0 5px !important}.qpage .qleague p{font-size:14px !important;margin-bottom:9px !important}.qpage .qleague>div{font-size:13px !important;margin-top:0 !important}.qpage .qleague .qgo{font-size:13px;padding:8px 14px}
+.qpage .qabout,.qpage .qabout p,.qpage #q-about details,.qpage #q-about summary{font-size:14px !important}
+.qpage #share-open{font-size:13px !important;min-height:36px !important;padding:7px 15px !important}}
 /* Quarterish on wide screens: the page stretches, and the front goes from two columns to three. */
 .qwide{display:none}
 .widen{display:none}
@@ -290,9 +307,26 @@ html{scroll-padding-top:60px}
 .qpage .tlinks li{font-size:13px;line-height:1.5;margin:0;padding:0}
 .qpage .qtalk{font-size:13px;margin-top:3px}
 .qpage .qlead .tours,.qpage .qstory .tours{font-size:13px;margin-top:4px;padding-top:2px;padding-bottom:2px;min-height:0}
-.qpage .qnum b{font-size:26px}
-.qpage .qnum{padding:9px 13px 11px;font-size:13px}
-.qpage .qh2{font-size:21px}}
+.qpage .bar .mname,.qpage .bar .mseek{font-size:14px}
+.qpage .kick,.qpage .ncols h3{font-size:13px !important}
+.qpage .qh2{font-size:19px}
+.qpage .qsec{margin-top:22px;padding-top:12px}
+.qpage .qnums{gap:8px}
+.qpage .qnum{position:relative;align-content:center;padding:8px 8px 8px 98px;font-size:12.5px;line-height:1.4}
+.qpage .qnum b{position:absolute;left:11px;top:calc(50% + 1.5px);transform:translateY(-50%);font-size:18px;line-height:1.2;white-space:nowrap}
+.qpage .qmail h2{font-size:18px;margin-bottom:2px}
+.qpage .qmsay p,.qpage .qmok{font-size:13px}
+.qpage .qmdo{margin-top:7px}
+.qpage .qmdo label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.qpage .qmrow input{height:32px;font-size:13px;padding:0 9px}.qpage .qmrow input::placeholder{color:#5E574E;opacity:1}
+.qpage .qmrow button{height:32px;font-size:13px;padding:0 12px}
+.qpage .qmdo .qmfine{margin-top:4px}
+.qpage .ncols h3{padding:6px 11px}
+.qpage .qtwo .qstory{padding:14px 18px 13px !important}
+.qpage .qday{font-size:14px;padding:10px 0}.qpage .qday a{font-size:13px !important;padding-top:2px !important}
+.qpage .qleague{padding:16px 20px 14px}.qpage .qleague h2{font-size:21px !important;margin:2px 0 5px !important}.qpage .qleague p{font-size:14px !important;margin-bottom:9px !important}.qpage .qleague>div{font-size:13px !important;margin-top:0 !important}.qpage .qleague .qgo{font-size:13px;padding:8px 14px}
+.qpage .qabout,.qpage .qabout p,.qpage #q-about details,.qpage #q-about summary{font-size:14px !important}
+.qpage #share-open{font-size:13px !important;min-height:36px !important;padding:7px 15px !important}}
 /* Quarterish on wide screens: the page stretches, and the front goes from two columns to three. */
 .qwide{display:none}
 .widen{display:none}
@@ -941,7 +975,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <div class="qmdo">
 <sc-if value="{{ mail.asking }}" hint-placeholder-val="{{ true }}"><form noValidate onSubmit="{{ mail.send }}">
 <label for="q-mail">Your email</label>
-<div class="qmrow"><input id="q-mail" type="email" autocomplete="email" maxlength="120" value="{{ mail.value }}" onChange="{{ mail.set }}" aria-invalid="{{ mail.bad }}"><button type="submit" aria-disabled="{{ mail.busy }}">{{ mail.word }}</button></div>
+<div class="qmrow"><input id="q-mail" type="email" placeholder="Your email" autocomplete="email" maxlength="120" value="{{ mail.value }}" onChange="{{ mail.set }}" aria-invalid="{{ mail.bad }}"><button type="submit" aria-disabled="{{ mail.busy }}">{{ mail.word }}</button></div>
 <sc-if value="{{ mail.bad }}" hint-placeholder-val="{{ false }}"><p role="alert" class="qmerr">That doesn’t look like an email address. Please check it.</p></sc-if>
 <sc-if value="{{ mail.failed }}" hint-placeholder-val="{{ false }}"><p role="alert" class="qmerr">That didn’t go through. Please try again in a minute.</p></sc-if>
 </form>
