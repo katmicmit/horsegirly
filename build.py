@@ -127,6 +127,10 @@ look(); new MutationObserver(look).observe(document.body, {{ childList: true, su
 """)
 rules = '\n'.join(l for l in re.search(r'<helmet>(.*?)</helmet>', source, re.S)[1].splitlines() if re.match(r'\.(mast|tagline|bar|barin|menurow|mname)\{', l))
 menu = ''.join(f'<a href="{u}" class="mname">{n}</a>' for n, u in [('Foal Watch', './#board'), ('Headline News', './#news'), ('Latest Updates', './#updates'), ('Studs and Sires', './sires'), ('Resources', './#learn')])
+# The footer's hill and page links, taken from the design, for the plain pages below.
+foot_css = re.search(r'/\* footer \*/\n(.*?)/\* end footer \*/', source, re.S)[1]
+foot_hill = re.search(r'<svg class="hill".*?</svg>', source, re.S)[0]
+foot_nav = re.sub(r' onClick="[^"]*"', '', re.search(r'<nav class="smap" aria-label="All pages">.*?</nav>', source, re.S)[0]).replace('"#share"', '"./#share"')
 # Plain pages that borrow the site's masthead: the name generator, and Katie's horses by registered name (text in names/katies-horses.html).
 for made, path, card in [('registered-name-generator', 'registered-name-generator', 'Registered Name Generator | HorseGirly'), ('katies-horses', 'katie-van-slyke-horses', "Katie Van Slyke's Horses by Registered Name | HorseGirly")]:
     page = open(f'names/{made}.html', encoding='utf8').read().replace('/* names/mix.js goes here */', mix)
@@ -139,7 +143,8 @@ for made, path, card in [('registered-name-generator', 'registered-name-generato
         GOOGLE_APP, '<script src="./links.js" defer></script>', '<script>if (/(^|\\.)horsegirly\\.com$/.test(location.hostname)) document.write(\'<script async data-goatcounter="https://horsegirly.goatcounter.com/count" src="https://gc.zgo.at/count.js"><\\/script>\')</script>', f'<style>{rules}\n.site a{{color:#1E1C1A;flex-shrink:0}}.site .logo{{font:500 clamp(40px,3.4vw,46px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;text-decoration:none}}.site .logo span{{color:#A04E55}}</style>'])),
         ('<!-- SITE-HEADER -->', '<div class="site"><div style="max-width:1440px;margin:0 auto;padding:10px clamp(20px,3.4vw,48px) 4px"><div class="mast"><div style="display:flex;align-items:center;gap:14px"><a href="./" class="logo">horse<span>girly</span></a><span class="tagline">Quarter horse fantasy league</span></div>'
          f'<div class="mside"><a href="{NEWS}" class="tonews">More Horse News <span class="nl">on <span style="font-weight: 600">Quarterish.com</span> ›</span></a><a href="./stables" class="tonews favs" style="font-weight:600">My Fantasy Stable</a></div></div></div></div>'
-         f'<nav class="bar site" aria-label="Sections"><div class="barin"><div class="menurow"><div class="strip">{menu}</div></div></div></nav>')]:
+         f'<nav class="bar site" aria-label="Sections"><div class="barin"><div class="menurow"><div class="strip">{menu}</div></div></div></nav>'),
+        ('<!-- SITE-FOOTER -->', f'<div class="hpage"><style>{foot_css}</style>{foot_hill}<footer><div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px);display:flex;flex-wrap:wrap">{foot_nav}<p class="fend">{get(r"<!-- FOOTER-SAYS (.*?) -->")}</p></div></footer></div>')]:
         assert page.count(mark) == 1, mark
         page = page.replace(mark, new)
     open(f'{path}.html', 'w', encoding='utf8').write(page)
