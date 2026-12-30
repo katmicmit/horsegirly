@@ -28,71 +28,76 @@
 <style>
 :root{color-scheme:light;--ink:#1E1C1A;--soft:#5F5A53;--line:#D9D5CC;--blue:#E4E8DC;--deep:#46523A;--page:#FAF8F5}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
-h1,h2,.big,.n{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,34px)}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1440px;margin:0 auto;padding-inline:clamp(20px,3.4vw,48px)}
+h1,h2,.n{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:28px;line-height:1.2}h2{font-size:24px;line-height:1.2}
 p{margin:0;max-width:62ch}a{color:var(--deep);text-underline-offset:3px}
 .top{padding-block:12px;font-size:14px;color:var(--soft)}
-.intro .w{padding-block:26px 28px;display:grid;gap:10px}
-.plate{background:var(--blue);padding-block:26px 24px}
-.plate .w{display:grid;gap:14px}
-.big{font-size:clamp(34px,6.4vw,64px);overflow-wrap:anywhere;min-height:1.1em}
-.boxes{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(1px,.4vw,5px)}
-.boxes i{font-style:normal;font-weight:600;font-size:clamp(12px,2vw,19px);background:#fff;border-bottom:2px solid var(--deep);aspect-ratio:4/5;max-height:52px;width:100%;display:grid;place-items:center}
-.boxes i.e{background:#ffffff80;border-color:#b3bca4}
-.boxes.bad i{border-color:#A3322A}
-.edit{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
-.edit label{flex:1 1 260px}
+.intro .w{padding-block:20px 16px;display:grid;gap:4px}.intro p{color:#4A453E}
+.plate{background:var(--blue);padding-block:16px}
+.plate .w{display:grid;gap:10px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.edit input{font:500 24px/1.2 Newsreader,Georgia,serif}
+.boxes{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;width:min(100%,260px)}
+.boxes i{height:6px;border-radius:1px;background:var(--deep)}
+.boxes i.e{background:#c5ccb8}.count{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.boxes.bad i:not(.e){background:#A3322A}
+.edit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:end}
+.edit label{gap:3px;font-size:14px}
 label{display:grid;gap:5px;font-weight:500}
 label small,.hint{font-weight:400;font-size:14px;color:var(--soft)}
-input,select{font:inherit;width:100%;height:46px;padding:0 12px;border:1px solid #A9A398;border-radius:4px;background:#fff;color:var(--ink)}
+input,select{font:inherit;width:100%;height:44px;padding:0 12px;border:1px solid #A9A398;border-radius:4px;background:#fff;color:var(--ink)}
 input::placeholder{color:#77716a}
-button{font:inherit;font-weight:500;min-height:46px;padding:8px 18px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
-button.go{background:var(--ink);color:#fff}button:hover{background:#fff}button.go:hover{background:#3b3733}
+button{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:#fff}
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
-.look{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.look p{flex:1 1 280px}.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:4px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none}.btn:hover{background:#3b3733}
-.rnd{display:inline-flex;align-items:center;gap:9px;border-color:#5b3a8c;background:#5b3a8c;color:#fff;font-weight:600}button.rnd:hover{background:#472c70}
-.pick{position:relative;display:flex;align-items:center;height:46px;padding:0 40px 0 14px;border-radius:4px;font-weight:500;background:#8fcbe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 14 14' fill='none' stroke='%231e1c1a' stroke-width='1.8'%3E%3Cpath d='M2 4.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}.pick:hover{background-color:#7cbfde}.pick select{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--deep);outline-offset:2px}
-#f .grp input{background:#fff3ea;border-color:#d98a50}#f .grp label:nth-of-type(3n+2) input{background:#fffae6;border-color:#c9a52f}#f .grp label:nth-of-type(3n) input{background:#fef1f6;border-color:#d97fa1}#f .go{background:#0f6b57;border-color:#0f6b57}#f .go:hover{background:#0a5344}
-.play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);padding-block:36px 48px}
-form{display:grid;gap:16px;align-content:start}
+.look{margin-left:auto}.look a{font-size:14px;font-weight:500;color:var(--ink);display:inline-block;padding-block:10px}
+.rnd,.go{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-color:#5b3a8c;background:#5b3a8c;color:#fff;font-weight:600}button.rnd:hover,button.go:hover{background:#472c70}
+.pick{position:relative;display:flex;align-items:center;height:44px;padding:0 40px 0 14px;border-radius:4px;font-weight:500;background:#8fcbe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 14 14' fill='none' stroke='%231e1c1a' stroke-width='1.8'%3E%3Cpath d='M2 4.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}.pick:hover{background-color:#7cbfde}.pick select{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.pick:has(:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+#f .grp input{background:#fff3ea;border-color:#d98a50}#f .grp label:nth-of-type(3n+2) input{background:#fffae6;border-color:#c9a52f}#f .grp label:nth-of-type(3n) input{background:#fef1f6;border-color:#d97fa1}
+.play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px clamp(28px,4vw,56px);padding-block:22px 28px}
+/* Options with nothing to type: one row of controls, then the names across the full width. */
+.play[data-quick]{grid-template-columns:minmax(0,1fr);gap:16px}.play[data-quick] form{grid-template-columns:minmax(0,300px) auto minmax(0,1fr);align-items:center;gap:10px 16px}.play[data-quick] form .hint{order:1}
+.privacy{grid-column:1/-1;order:3;max-width:none;border-top:1px solid var(--line);padding-top:12px}.play[data-quick] #again{display:none}#list li>.keep{margin-block:5px}
+.site .barin{max-width:1440px;margin-inline:auto;padding-inline:clamp(20px,3.4vw,48px)}
+form{display:grid;gap:12px;align-content:start}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grp{display:grid;gap:16px}[hidden]{display:none!important}
+.grp{display:grid;gap:12px}[hidden]{display:none!important}
 ul{list-style:none;margin:0;padding:0}
 #list li,#kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
-#list li>[data-show]{border:0;text-align:left;padding:11px 0;background:none;border-radius:0}
-.n{display:block;font-size:25px}#list li>[data-show]:hover .n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#list li>[data-show]{border:0;text-align:left;padding:8px 0;background:none;border-radius:0}
+.n{display:block;font-size:20px;line-height:1.25}#list li>[data-show]:hover .n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 #list li[data-on] .n{background:linear-gradient(transparent 55%,var(--blue) 55%);width:fit-content}
 .why{font-size:14px;font-weight:400;color:var(--soft)}
 .also{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--soft)}.also button{background:#fff;min-height:44px;padding:6px 14px}
 #list li>.slips{margin:14px 0 0}.n mark{border-radius:2px;padding:0}.w1{background:#ffd9bd!important}.w2{background:#ffd3e3!important}
 .slips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.slip{flex:1 1 200px;padding:9px 12px;background:#fffdf7;border:1px solid #ddd5c3;border-radius:2px;font-size:15px;line-height:1.45;text-align:center;text-wrap:balance}.slip mark{border-radius:2px;padding:0 3px;font-weight:600}.slip .w1{background:#ffd9bd}.slip .w2{background:#ffd3e3}#list li>.slips{grid-column:1/-1}
 .keep{font-size:14px;padding:6px 12px;min-height:44px;border-color:var(--line)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-block:18px 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-block:14px 0}
 .kept{margin-top:26px}.kept h3{font-size:16px;font-weight:600;margin:0 0 4px}
-.real{border-top:3px double var(--ink);padding-block:32px 44px}
-.real .w>p{margin-block:10px 20px}
-.horse{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:6px 28px;padding-block:18px;border-top:1px solid var(--line);align-items:center}
-.horse .n{font-size:27px}mark{background:var(--blue);color:inherit;padding:0 .12em}
+.real{padding-block:24px 28px}.real>.w::before{content:"";display:block;border-top:1px solid var(--ink);margin-bottom:16px}.real+.real{padding-top:0}
+.real .w>p{margin-block:4px 14px}
+.horse{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:6px 28px;padding-block:12px;border-top:1px solid var(--line);align-items:center}
+.horse .n{font-size:20px}mark{background:var(--blue);color:inherit;padding:0 .12em}
 .horse small{font-size:14px;color:var(--soft)}
-.rules{background:var(--blue);padding-block:30px 36px}.rules .w{display:grid;gap:14px}
+.rules{background:var(--blue);padding-block:22px 26px}.rules .w{display:grid;gap:10px}
 .rules ul{columns:2;column-gap:48px}.rules li{break-inside:avoid;padding-block:5px}
 footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
-@media(min-width:1500px){body{font-size:14px}h1{font-size:30px}h2{font-size:22px}.top,label small,.hint,.why,.keep,.slip,.horse small,footer{font-size:13px}.big{font-size:38px}.boxes{max-width:760px}.boxes i{font-size:14px;max-height:38px}.intro .w{padding-block:18px 18px;gap:6px}.plate{padding-block:18px 16px}.plate .w{gap:10px}.play{padding-block:24px 32px}form,.grp{gap:11px}input,select,.pick{height:34px}button,.btn{min-height:34px;padding:5px 14px}.also button,.keep{min-height:32px;padding:4px 12px}.n{font-size:19px}.horse .n{font-size:20px}#list li>[data-show]{padding:7px 0}.horse{padding-block:12px}.kept h3{font-size:14px}.real{padding-block:22px 28px}.rules{padding-block:22px 26px}.rules li{padding-block:3px}}
-@media(max-width:760px){.play,.horse{grid-template-columns:minmax(0,1fr)}.horse button{justify-self:start}.rules ul{columns:1}}
+@media(min-width:760px){.play[data-quick] #list{columns:2;column-gap:clamp(28px,4vw,56px)}.play[data-quick] #list li{break-inside:avoid}}
+/* Wide windows step down the same way the main pages do. */
+@media(min-width:1500px){body{font-size:14px}h1{font-size:21px}h2,.edit input{font-size:20px}.n,.horse .n{font-size:17px}.site .logo.logo{font-size:40px}.site .tagline{font-size:16px}.site .tonews{font-size:13.5px}.site .mname{font-size:14px}label small,.hint,.why,.keep,.slip,.horse small,footer,.look a,.edit label{font-size:13px}input,select,.pick{height:38px}button{min-height:38px;padding:6px 14px}.also button,.keep{min-height:32px;padding:4px 12px}}
+@media(max-width:760px){.play,.horse{grid-template-columns:minmax(0,1fr)}.play[data-quick] form{grid-template-columns:minmax(0,1fr)}.horse button{justify-self:start}.rules ul{columns:1}.edit{grid-template-columns:minmax(0,1fr) auto}.edit .rnd{grid-column:1/-1}.look{margin-left:0}.count{gap:0 14px}.boxes{margin-bottom:6px}.plate{padding-block:14px 8px}.edit input{font-size:21px}}
+@media(max-width:900px){.boxes{width:180px}}
 </style></head><body>
 <div class="site"><div style="max-width:1440px;margin:0 auto;padding:10px clamp(20px,3.4vw,48px) 4px"><div class="mast"><div style="display:flex;align-items:center;gap:14px"><a href="./" class="logo">horse<span>girly</span></a><span class="tagline">Quarter horse fantasy league</span></div><div class="mside"><a href="https://quarterish.com/" class="tonews">More Horse News <span class="nl">on <span style="font-weight: 600">Quarterish.com</span> ›</span></a><a href="./stables" class="tonews favs" style="font-weight:600">My Fantasy Stable</a></div></div></div></div><nav class="bar site" aria-label="Sections"><div class="barin"><div class="menurow"><div class="strip"><a href="./#board" class="mname">Foal Watch</a><a href="./#news" class="mname">Headline News</a><a href="./#updates" class="mname">Latest Updates</a><a href="./sires" class="mname">Studs and Sires</a><a href="./#learn" class="mname">Resources</a></div></div></div></nav>
 <header class="intro"><div class="w"><h1>Registered Name Generator</h1>
 <p>Every foal has a barn name, like Opal, and a longer registered name for its papers. Answer what you like, skip the rest, and we’ll come up with the fancy one.</p></div></header>
 <section class="plate" id="plate"><div class="w">
-<div class="look"><button type="button" class="rnd" id="random"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff"/><g fill="#5b3a8c"><circle cx="5" cy="5" r="1.4"/><circle cx="11" cy="5" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/><circle cx="11" cy="11" r="1.4"/></g></svg>Random name</button><p class="hint">One click, no typing. Or answer the questions below.</p></div>
-<div class="big" id="big" aria-live="polite"></div>
+<div class="edit"><button type="button" class="rnd" id="random"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff"/><g fill="#5b3a8c"><circle cx="5" cy="5" r="1.4"/><circle cx="11" cy="5" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/><circle cx="11" cy="11" r="1.4"/></g></svg>Random name</button><label for="edit">Change it by hand<input id="edit" autocomplete="off" spellcheck="false" maxlength="40"></label><button type="button" id="keepbig" aria-label="Keep this one">Keep</button></div>
+<div class="sr" id="big" aria-live="polite"></div>
 <div class="also" id="also" hidden></div>
-<div class="boxes" id="boxes" aria-hidden="true"></div>
-<div class="edit"><label for="edit">Change it by hand<input id="edit" autocomplete="off" spellcheck="false" maxlength="40"></label><button type="button" id="keepbig">Keep this one</button></div>
-<div class="hint" id="verdict" role="status"></div>
-<div class="look"><a class="btn" id="look" href="https://quarterhorseresource.com/home">Copy it and look it up</a><p class="hint" id="lookhint">Opens Quarter Horse Resource, AQHA’s free lookup. Paste the name there. If a horse comes up, the name is in use.</p></div></div></section>
+<div class="count"><div class="boxes" id="boxes" aria-hidden="true"></div><div class="hint" id="verdict" role="status"></div><p class="look"><a id="look" href="https://quarterhorseresource.com/home">Copy it and look it up ↗</a></p></div>
+<p class="hint" id="lookhint" hidden></p></div></section>
 <main class="w play">
 <form id="f" autocomplete="off">
 <div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="old">Shakespearean English</option><option value="latin">Latin</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div>
@@ -118,13 +123,13 @@ footer{padding-block:18px 30px;font-size:14px;color:var(--soft)}
 <p class="hint" data-for="latin">Nothing to type. The meaning is under each name.</p>
 <p class="hint" data-for="cookie">Nothing to type. We crack two cookies and pull a few names out of the fortunes. The marked words are the ones we used.</p>
 <button class="go" id="go" type="submit">Name my foal</button>
-<p class="hint">Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our <a href="#new">New Registered Names</a> section.</p>
 </form>
 <section id="out" aria-label="Name ideas"><h2 id="head">Names to try</h2><p class="hint" id="note" role="status"></p>
 <ul id="list"></ul>
 <div class="row"><button type="button" id="again">Show me more</button><button type="button" id="clear">Clear my answers</button></div>
 <div class="kept" id="keptbox" hidden><h3>Your keepers</h3><ul id="kept"></ul><div class="row"><button type="button" id="copy">Copy the list</button></div></div>
-</section></main>
+</section>
+<p class="hint privacy">Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our <a href="#new">New Registered Names</a> section.</p></main>
 <section class="real" id="new"><div class="w"><h2>New Registered Names</h2>
 <p style="margin-bottom:0">Did you find your horse’s name here? @ mention us on social media with the name and we’ll feature your horse. The first ones will go right here.</p></div></section>
 <section class="real"><div class="w"><h2>How real names are built</h2>
@@ -761,7 +766,7 @@ const vals = () => Object.fromEntries(IDS.map(i => [i, $(i).value]));
 function show(n, fromEdit) {
   cur = n; if (!fromEdit) $('edit').value = n;
   $('big').textContent = n || ' ';
-  $('boxes').innerHTML = Array.from({ length: 20 }, (_, i) => `<i class="${n[i] && n[i] !== ' ' ? '' : 'e'}">${esc((n[i] || '').toUpperCase())}</i>`).join('');
+  $('boxes').innerHTML = Array.from({ length: 20 }, (_, i) => `<i class="${i < n.trim().length ? '' : 'e'}"></i>`).join('');
   const p = check(n), t = TAKEN.get(squash(n)); if (t) p.push(`Already taken. ${t} is a real horse.`); $('boxes').classList.toggle('bad', !!n.trim() && p.length > 0);
   $('verdict').textContent = p.length ? p.join(' ') : `${n.trim().length} of 20 characters. Fits AQHA’s length and spelling rules.`;
   $('keepbig').disabled = p.length > 0;
@@ -769,7 +774,7 @@ function show(n, fromEdit) {
 }
 const mark = (t, k) => `<mark class="w${k + 1}">${esc(t)}</mark>`;
 function draw() {
-  $('list').innerHTML = shown.map(x => `<li data-n="${esc(x.n)}">${x.slips ? `<div class="slips">${x.slips.map(s => `<span class="slip">${s.parts.map(p => p.on ? mark(p.t, s.k) : esc(p.t)).join('')}</span>`).join('')}</div>` : ''}<button type="button" data-show><span class="n">${x.bits ? x.bits.map(b => b.w ? mark(b.w, b.k) : esc(b)).join('') : esc(x.n)}</span>${x.bits ? '' : `<span class="why">${esc(x.why.charAt(0).toUpperCase() + x.why.slice(1))}</span>`}</button><button type="button" class="keep" data-keep aria-label="${kept.includes(x.n) ? 'Let go of' : 'Keep'} ${esc(x.n)}">${kept.includes(x.n) ? 'Kept' : 'Keep'}</button></li>`).join('');
+  $('list').innerHTML = shown.map(x => `<li data-n="${esc(x.n)}">${x.slips ? `<div class="slips">${x.slips.map(s => `<span class="slip">${s.parts.map(p => p.on ? mark(p.t, s.k) : esc(p.t)).join('')}</span>`).join('')}</div>` : ''}<button type="button" data-show><span class="n">${x.bits ? x.bits.map(b => b.w ? mark(b.w, b.k) : esc(b)).join('') : esc(x.n)}</span>${x.bits ? '' : `<span class="why">${esc(x.why.charAt(0).toUpperCase() + x.why.slice(1) + (/[a-z]{2}[A-Z]/.test(x.n) ? (/[.]$/.test(x.why) ? '' : '.') + ' Two words run together, a show name habit.' : ''))}</span>`}</button><button type="button" class="keep" data-keep aria-label="${kept.includes(x.n) ? 'Let go of' : 'Keep'} ${esc(x.n)}">${kept.includes(x.n) ? 'Kept' : 'Keep'}</button></li>`).join('');
   $('keptbox').hidden = !kept.length;
   $('kept').innerHTML = kept.map(n => `<li data-n="${esc(n)}"><span class="n" style="font-size:20px">${esc(n)}</span><button type="button" class="keep" data-keep aria-label="Let go of ${esc(n)}">Remove</button></li>`).join('');
   $('head').textContent = $('mode').value === 'cookie' ? 'Names from your cookies' : sample ? 'Names from sample answers' : 'Names to try';
@@ -781,12 +786,12 @@ function make(reset) {
   let r;
   if (m === 'old' || m === 'latin') {
     sample = false; shown = [1, 2].flatMap(() => (m === 'old' ? oldeNames : latinNames)(cracked).opts).filter(o => !TAKEN.has(squash(o.n)));
-    $('note').textContent = 'Pick one to see it in the boxes.'; show(shown[0].n); draw(); show(cur); return;
+    $('note').textContent = 'Pick one to see it above.'; show(shown[0].n); draw(); show(cur); return;
   }
   if (m === 'cookie') {
     sample = false; shown = [];
     for (let i = 0; i < 2; i++) { const c = crack(cracked); shown.push(...c.opts.filter(o => !TAKEN.has(squash(o.n))).map((o, j) => j ? o : { ...o, slips: c.slips })); }
-    $('note').textContent = 'Pick one to see it in the boxes.'; show(shown[0].n); draw(); show(cur); return;
+    $('note').textContent = 'Pick one to see it above.'; show(shown[0].n); draw(); show(cur); return;
   }
   sample = m === 'fun' ? !has([...Q, 'coat', 'sex']) : m === 'par' && !has(PA);
   if (m === 'fun') r = mixNames('fun', sample ? SAMPLE : only(...Q, 'coat', 'sex'));
@@ -796,18 +801,18 @@ function make(reset) {
   let left = list.filter(x => !used.has(x.n)); const p = { fresh: left.length < 6 && used.size > 0 }, turns = {}; if (left.length < 6) { used.clear(); left = list; }
   shown = []; for (let i = 0; i < 2; i++) { const o = three(left.filter(x => !shown.includes(x)), turns); shown.push(...o); } shown.forEach(x => used.add(x.n));
   const miss = r.unused.map(k => LABEL[k]);
-  $('note').textContent = sample ? (m === 'par' ? 'We used VS Code Red and Goody Goody Gumdrops. Add your own pair and press the button.' : 'We used peaches, Opal and Nashville. Add your own answers and press the button.') : !shown.length ? 'Nothing fits in 20 characters. Try a shorter word.' : (miss.length ? `We skipped your ${miss.join(' and ')} answer${miss.length > 1 ? 's' : ''}. We couldn’t make a name from ${miss.length > 1 ? 'them' : 'it'}. ` : '') + (!sample && !miss.length && shown.length && list.every(x => x.g === 'plain') && has(m === 'par' ? PA : Q) ? 'Those answers didn’t fit the rules, so here are some classics. ' : '') + (p.fresh && !reset ? 'That’s all of them, so we started over. ' : '') + 'Pick one to see it in the boxes.';
+  $('note').textContent = sample ? (m === 'par' ? 'We used VS Code Red and Goody Goody Gumdrops. Add your own pair and press the button.' : 'We used peaches, Opal and Nashville. Add your own answers and press the button.') : !shown.length ? 'Nothing fits in 20 characters. Try a shorter word.' : (miss.length ? `We skipped your ${miss.join(' and ')} answer${miss.length > 1 ? 's' : ''}. We couldn’t make a name from ${miss.length > 1 ? 'them' : 'it'}. ` : '') + (!sample && !miss.length && shown.length && list.every(x => x.g === 'plain') && has(m === 'par' ? PA : Q) ? 'Those answers didn’t fit the rules, so here are some classics. ' : '') + (p.fresh && !reset ? 'That’s all of them, so we started over. ' : '') + 'Pick one to see it above.';
   if (shown[0]) show(shown[0].n); draw(); show(cur);
 }
 const cracked = new Set();
-const groups = () => { $('go').textContent = ({ cookie: 'Crack more cookies', old: 'Hark, more names', latin: 'More Latin names' })[$('mode').value] || 'Name my foal'; $('clear').hidden = /cookie|old|latin/.test($('mode').value); document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); }); };
+const groups = () => { $('go').textContent = ({ cookie: 'Crack more cookies', old: 'Hark, more names', latin: 'More Latin names' })[$('mode').value] || 'Name my foal'; $('clear').hidden = /cookie|old|latin/.test($('mode').value); document.querySelector('.play').toggleAttribute('data-quick', $('clear').hidden); document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); }); };
 const keep = n => { kept = kept.includes(n) ? kept.filter(x => x !== n) : [...kept, n]; draw(); show(cur, true); };
 $('real').innerHTML = REAL.map(([n, barn, s, d, m, t, u], i) => { const hi = x => m.reduce((h, w) => h.replace(new RegExp('\\b' + w, 'g'), y => `<mark>${y}</mark>`), x);
   return `<div class="horse"><div><span class="n">${hi(n)}</span><small>${barn ? `${barn} in the barn. ` : ''}<a href="${u}">Source</a></small></div><div>By ${hi(s)}, out of ${hi(d)}.<br><small>${t}</small></div><button type="button" class="keep" data-i="${i}">Use these parents</button></div>`; }).join('');
 $('f').addEventListener('submit', e => { e.preventDefault(); make(true); if (innerWidth <= 760) $('out').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
 $('mode').addEventListener('change', () => { groups(); make(true); });
 const rolled = new Set();
-$('random').onclick = () => { const l = randomThree(rolled).map(o => o.n).filter(n => !TAKEN.has(squash(n))); show(l[0]); $('also').innerHTML = 'Or try ' + l.map(n => `<button type="button">${esc(n)}</button>`).join(''); $('also').hidden = false; };
+$('random').onclick = () => { const l = randomThree(rolled).map(o => o.n).filter(n => !TAKEN.has(squash(n))); show(l[0]); $('also').innerHTML = 'Or try ' + l.slice(1).map(n => `<button type="button">${esc(n)}</button>`).join(''); $('also').hidden = false; };
 $('also').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') show(e.target.textContent); });
 $('again').onclick = () => make(false);
 $('clear').onclick = () => { const m = $('mode').value; $('f').reset(); $('mode').value = m; make(true); };
@@ -815,7 +820,7 @@ $('edit').addEventListener('input', e => show(e.target.value, true));
 $('keepbig').onclick = () => { const n = cur.trim(); if (!check(n).length && !TAKEN.has(squash(n)) && !kept.includes(n)) keep(n); };
 for (const id of ['list', 'kept']) $(id).addEventListener('click', e => { const l = e.target.closest('li'); if (!l) return; if (e.target.closest('[data-keep]')) keep(l.dataset.n); else if (e.target.closest('[data-show]')) { show(l.dataset.n); if (innerWidth <= 760) $('plate').scrollIntoView(); } });
 $('real').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const r = REAL[b.dataset.i]; $('sire').value = r[2]; $('dam').value = r[3]; $('mode').value = 'par'; groups(); make(true); $('plate').scrollIntoView(); });
-$('look').addEventListener('click', () => { const d = ok => { $('lookhint').textContent = ok ? `Copied “${cur.trim()}”. Paste it into the search there. If a horse comes up, the name is in use.` : `Type “${cur.trim()}” into the search there. If a horse comes up, the name is in use.`; }; try { navigator.clipboard.writeText(cur.trim()).then(() => d(true), () => d(false)); } catch { d(false); } });
+$('look').addEventListener('click', () => { const d = ok => { $('lookhint').hidden = false; $('lookhint').textContent = ok ? `Copied “${cur.trim()}”. Paste it into the search there. If a horse comes up, the name is in use.` : `Type “${cur.trim()}” into the search there. If a horse comes up, the name is in use.`; }; try { navigator.clipboard.writeText(cur.trim()).then(() => d(true), () => d(false)); } catch { d(false); } });
 $('copy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(kept.join('\n')); } catch { ok = false; } $('copy').textContent = ok ? 'Copied' : 'Copy didn’t work here'; setTimeout(() => $('copy').textContent = 'Copy the list', 2000); };
 const start = d => { if (d && d.v) { IDS.forEach(i => { $(i).value = d.v[i] || (i === 'mode' ? 'fun' : ''); }); kept = d.kept || []; } groups(); make(true); if (d && d.cur) show(d.cur); };
 const hot = window.claude && window.claude.hot;
