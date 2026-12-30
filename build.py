@@ -8,7 +8,7 @@ SPLIT = sys.argv[2] if len(sys.argv) > 2 else ''
 source = open(sys.argv[1], encoding='utf8').read()
 # The page titles live in the design file, which also uses them when someone moves between pages.
 titles = dict(re.findall(r"(home|sires|stables|quarterish): '([^']*)'", re.search(r'const TITLES = \{(.*?)\};', source)[1]))
-# Newsletter sign-up on Quarterish: beehiiv's own form, by its form number (not a secret). If it can't load, for example because of an ad blocker,
+# Newsletter sign-up on Quarterish and the HorseGirly homepage (one shared newsletter): beehiiv's own form, by its form number (not a secret). If it can't load, for example because of an ad blocker,
 # the page shows our own box instead, which saves the address to the Google Sheet.
 BEEHIIV = """
 <script>
@@ -87,7 +87,7 @@ for name, file, path, short, about in PAGES:
     ]))
     tag = '<script src="./support.js"></script>'
     # Without this line the page fetches itself a second time. Right after an update that second copy can be newer than the first, and their styles mix.
-    swap(re.escape(tag), '<script>window.__resources={}</script>\n' + tag + '\n<script src="./links.js" defer></script>' + (BEEHIIV if own else '\n<script src="./names.js" defer></script>'))
+    swap(re.escape(tag), '<script>window.__resources={}</script>\n' + tag + '\n<script src="./links.js" defer></script>' + (BEEHIIV if own else '\n<script src="./names.js" defer></script>' + (BEEHIIV if name == 'home' else '')))
     # The page's own styles, so the plain copy looks right before the page starts.
     helmet = re.search(r'<helmet>(.*?)</helmet>', s, re.S)[1].strip()
     swap(r'</head>', helmet + '\n<style>x-dc{display:none}</style>\n' + GOOGLE_APP + '\n</head>')

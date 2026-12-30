@@ -89,6 +89,7 @@ html{scroll-padding-top:60px}
 @media (min-width:1500px){.play h2{font-size:14px}.play p{font-size:14px}.playsteps li,.playline>b{font-size:13px}.playline p{font-size:12px}}
 .pickbar{position:fixed;left:50%;bottom:16px;z-index:14;transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;gap:8px 18px;padding:8px 10px 8px 18px;border:1px solid #1E1C1A;border-radius:6px;box-shadow:0 4px 18px rgba(30,28,26,.2);font-size:15px;line-height:1.3;white-space:nowrap}.pickbar b{font-weight:600}.pickbar a{padding:10px 8px;font-weight:600;color:#1E1C1A}.pickbar a.go{padding:11px 16px;border-radius:3px;background:#1E1C1A;color:#FAF8F5;text-decoration:none}
 @media (max-width:799px){.pickbar{left:0;right:0;bottom:0;transform:none;justify-content:space-between;min-height:62px;padding:8px 14px calc(8px + env(safe-area-inset-bottom)) 20px;border-width:1px 0 0;border-radius:0;white-space:normal}.pickbar a{flex-shrink:0}body:has(.pickbar) .corner{bottom:78px}body:has(.pickbar){padding-bottom:70px}}
+.lead>section.hmail{grid-column:1/-1;margin:8px 0 16px;padding:18px 20px}section.hmail{border:0;background:#F4F0E8;border-radius:4px;display:grid;gap:4px 32px;align-items:center}@media (min-width:760px){section.hmail{grid-template-columns:minmax(0,1fr) 360px}section.hmail .qmdo{margin:0}}section.hmail #bee{width:auto;height:auto;min-height:46px;transform:none}@media (min-width:960px){section.hmail{grid-template-columns:minmax(0,1fr) 400px}}@media (max-width:759px){.lead>section.hmail{padding:16px 14px}section.hmail #bee{width:118%;height:40px;min-height:0;transform:scale(.8475);transform-origin:0 0}}
 @media print{.bar{position:static}.pickbar{display:none}}
 .bsub{display:none}
 .banner{display:block;width:100%;height:clamp(56px,7.2vw,100px);object-fit:cover;object-position:50% 48%}
@@ -305,6 +306,7 @@ html{scroll-padding-top:60px}
 @media (min-width:1500px){.play h2{font-size:14px}.play p{font-size:14px}.playsteps li,.playline>b{font-size:13px}.playline p{font-size:12px}}
 .pickbar{position:fixed;left:50%;bottom:16px;z-index:14;transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;gap:8px 18px;padding:8px 10px 8px 18px;border:1px solid #1E1C1A;border-radius:6px;box-shadow:0 4px 18px rgba(30,28,26,.2);font-size:15px;line-height:1.3;white-space:nowrap}.pickbar b{font-weight:600}.pickbar a{padding:10px 8px;font-weight:600;color:#1E1C1A}.pickbar a.go{padding:11px 16px;border-radius:3px;background:#1E1C1A;color:#FAF8F5;text-decoration:none}
 @media (max-width:799px){.pickbar{left:0;right:0;bottom:0;transform:none;justify-content:space-between;min-height:62px;padding:8px 14px calc(8px + env(safe-area-inset-bottom)) 20px;border-width:1px 0 0;border-radius:0;white-space:normal}.pickbar a{flex-shrink:0}body:has(.pickbar) .corner{bottom:78px}body:has(.pickbar){padding-bottom:70px}}
+.lead>section.hmail{grid-column:1/-1;margin:8px 0 16px;padding:18px 20px}section.hmail{border:0;background:#F4F0E8;border-radius:4px;display:grid;gap:4px 32px;align-items:center}@media (min-width:760px){section.hmail{grid-template-columns:minmax(0,1fr) 360px}section.hmail .qmdo{margin:0}}section.hmail #bee{width:auto;height:auto;min-height:46px;transform:none}@media (min-width:960px){section.hmail{grid-template-columns:minmax(0,1fr) 400px}}@media (max-width:759px){.lead>section.hmail{padding:16px 14px}section.hmail #bee{width:118%;height:40px;min-height:0;transform:scale(.8475);transform-origin:0 0}}
 @media print{.bar{position:static}.pickbar{display:none}}
 .bsub{display:none}
 .banner{display:block;width:100%;height:clamp(56px,7.2vw,100px);object-fit:cover;object-position:50% 48%}
@@ -809,6 +811,21 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </sc-for>
 </div>
 </section>
+<section id="newsletter" class="qmail hmail" aria-labelledby="newsletter-title">
+<div class="qmsay"><div class="kick">From Quarterish, our news page</div><h2 id="newsletter-title" style="margin: 0 0 4px; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2">Get our newsletter</h2>
+<p style="font-size: 15px">The big quarter horse news, plus important foal updates from HorseGirly. We only write when there’s something worth knowing. Sign up early and it stays free for life.</p></div>
+<div class="qmdo">
+<div id="bee"></div>
+<sc-if value="{{ mail.asking }}" hint-placeholder-val="{{ true }}"><form noValidate onSubmit="{{ mail.send }}">
+<label for="q-mail">Your email</label>
+<div class="qmrow"><input id="q-mail" type="email" placeholder="Your email" autocomplete="email" maxlength="120" value="{{ mail.value }}" onChange="{{ mail.set }}" aria-invalid="{{ mail.bad }}"><button type="submit" aria-disabled="{{ mail.busy }}">{{ mail.word }}</button></div>
+<sc-if value="{{ mail.bad }}" hint-placeholder-val="{{ false }}"><p role="alert" class="qmerr">That doesn’t look like an email address. Please check it.</p></sc-if>
+<sc-if value="{{ mail.failed }}" hint-placeholder-val="{{ false }}"><p role="alert" class="qmerr">That didn’t go through. Please try again in a minute.</p></sc-if>
+</form>
+<p class="qmfine">We never sell your email, and you can unsubscribe anytime.</p></sc-if>
+<sc-if value="{{ mail.done }}" hint-placeholder-val="{{ false }}"><p role="status" class="qmok"><b>You’re on the list.</b> Watch your inbox for the next issue.</p></sc-if>
+</div>
+</section>
 </div>
 
 </main>
@@ -1077,7 +1094,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </section>
 <section id="q-newsletter" class="qmail" aria-labelledby="q-newsletter-title">
 <div class="qmsay"><h2 id="q-newsletter-title">Get our newsletter</h2>
-<p>The week’s biggest stories in one short email. Sign up early and it stays free for life.</p></div>
+<p>The biggest quarter horse news, only when it matters. Sign up early and it stays free for life.</p></div>
 <div class="qmdo">
 <div id="bee"></div>
 <sc-if value="{{ mail.asking }}" hint-placeholder-val="{{ true }}"><form noValidate onSubmit="{{ mail.send }}">
@@ -1845,7 +1862,7 @@ if (e && e.preventDefault) e.preventDefault();
 if (st.letterBusy) return;
 if (!/^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]{2,}$/.test(letter)) return this.setState({ letterBad: true, letterFailed: false });
 this.setState({ letterBusy: true, letterFailed: false });
-askList({ act: 'note', site: 'Quarterish', kind: 'Newsletter sign-up', about: 'Newsletter sign-up', link: '', text: 'Please add me to the newsletter.', from: letter })
+askList({ act: 'note', site: pageNow === 'quarterish' ? 'Quarterish' : 'HorseGirly', kind: 'Newsletter sign-up', about: 'Newsletter sign-up', link: '', text: 'Please add me to the newsletter.', from: letter })
 .then((a) => { if (!a.ok) throw new Error(a.error); this.setState({ letterBusy: false, letterDone: true, letter: '' }); })
 .catch(() => this.setState({ letterBusy: false, letterFailed: true }));
 }
@@ -2182,7 +2199,7 @@ const entries = [
 ['Videos', REEL.map((c) => ({ title: c.head, sub: 'Video · ' + c.ranch, also: c.text + ' watch youtube', go: () => goTo('video-' + slug(c.head)) }))],
 ['On this site', [
 { title: 'My fantasy foal selections', sub: 'Your fantasy stable', also: 'picks draft', go: () => stable.mine() }, ...(listOn ? [{ title: 'Shared selections', sub: "Other fans' fantasy stables", also: 'picks draft', go: () => stable.shared() }] : []),
-{ title: 'Quarterish', sub: 'Just the quarter horse news', also: 'headlines newspaper', go: () => goTo('quarterish') }, { title: 'About HorseGirly', sub: 'Why it exists and where the name came from', also: 'contact founder origin story who', go: () => goTo('about') }, { title: 'Send us a note', sub: 'News, corrections and feedback', also: 'contact email share', go: () => { setMenu(''); openShare()(); } }]]
+{ title: 'Quarterish', sub: 'Just the quarter horse news', also: 'headlines newspaper', go: () => goTo('quarterish') }, { title: 'About HorseGirly', sub: 'Why it exists and where the name came from', also: 'contact founder origin story who', go: () => goTo('about') }, { title: 'Get our newsletter', sub: 'Big quarter horse news and foal updates by email', also: 'sign up subscribe inbox', go: () => goTo('newsletter') }, { title: 'Send us a note', sub: 'News, corrections and feedback', also: 'contact email share', go: () => { setMenu(''); openShare()(); } }]]
 ];
 // One slip in a word still counts, such as Pheobe for Phoebe: a letter missing, added, changed or swapped with its neighbor.
 const slip = (a, b) => {
