@@ -28,6 +28,8 @@ BEEHIIV = """
   document.addEventListener('DOMContentLoaded', function () { new MutationObserver(look).observe(document.body, { childList: true, subtree: true }); look(); });
 })();
 </script>"""
+# The Google app on iPhone and iPad draws its address bar over the top of the page and doesn't tell the page. Only there, leave room for it.
+GOOGLE_APP = "<script>if(navigator.userAgent.indexOf('GSA/')>-1&&navigator.userAgent.indexOf('Android')<0)document.documentElement.setAttribute('data-gsa','')</script>\n<style>html[data-gsa] body{padding-top:64px}html[data-gsa]{scroll-padding-top:124px}</style>"
 PAGES = [
     ('home', 'index.html', '', 'Foal Watch 2027 | HorseGirly',
      "A fan-made watchlist of quarter horse foals due in 2027: parents, due dates and arrivals from Running Springs "
@@ -88,7 +90,7 @@ for name, file, path, short, about in PAGES:
     swap(re.escape(tag), '<script>window.__resources={}</script>\n' + tag + '\n<script src="./links.js" defer></script>' + (BEEHIIV if own else '\n<script src="./names.js" defer></script>'))
     # The page's own styles, so the plain copy looks right before the page starts.
     helmet = re.search(r'<helmet>(.*?)</helmet>', s, re.S)[1].strip()
-    swap(r'</head>', helmet + '\n<style>x-dc{display:none}</style>\n</head>')
+    swap(r'</head>', helmet + '\n<style>x-dc{display:none}</style>\n' + GOOGLE_APP + '\n</head>')
     open(file, 'w', encoding='utf8').write(s)
 
 if SPLIT:
@@ -132,7 +134,7 @@ for mark, new in [('<!-- SITE-HEAD -->', '\n'.join([
     '<meta property="og:type" content="website">', '<meta property="og:site_name" content="HorseGirly">', '<meta property="og:title" content="Registered Name Generator | HorseGirly">',
     f'<meta property="og:description" content="{get(r'<meta name="description" content="([^"]*)"')}">', f'<meta property="og:url" content="{SITE}registered-name-generator">',
     f'<meta property="og:image" content="{SITE}preview.png">', '<meta name="twitter:card" content="summary_large_image">',
-    '<script src="./links.js" defer></script>', '<script>if (/(^|\\.)horsegirly\\.com$/.test(location.hostname)) document.write(\'<script async data-goatcounter="https://horsegirly.goatcounter.com/count" src="https://gc.zgo.at/count.js"><\\/script>\')</script>', f'<style>{rules}\n.site a{{color:#1E1C1A;flex-shrink:0}}.site .logo{{font:500 clamp(40px,3.4vw,46px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;text-decoration:none}}.site .logo span{{color:#A04E55}}</style>'])),
+    GOOGLE_APP, '<script src="./links.js" defer></script>', '<script>if (/(^|\\.)horsegirly\\.com$/.test(location.hostname)) document.write(\'<script async data-goatcounter="https://horsegirly.goatcounter.com/count" src="https://gc.zgo.at/count.js"><\\/script>\')</script>', f'<style>{rules}\n.site a{{color:#1E1C1A;flex-shrink:0}}.site .logo{{font:500 clamp(40px,3.4vw,46px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;text-decoration:none}}.site .logo span{{color:#A04E55}}</style>'])),
     ('<!-- SITE-HEADER -->', '<div class="site"><div style="max-width:1440px;margin:0 auto;padding:10px clamp(20px,3.4vw,48px) 4px"><div class="mast"><div style="display:flex;align-items:center;gap:14px"><a href="./" class="logo">horse<span>girly</span></a><span class="tagline">Quarter horse fantasy league</span></div>'
      f'<div class="mside"><a href="{NEWS}" class="tonews">More Horse News <span class="nl">on <span style="font-weight: 600">Quarterish.com</span> ›</span></a><a href="./stables" class="tonews favs" style="font-weight:600">My Fantasy Stable</a></div></div></div></div>'
      f'<nav class="bar site" aria-label="Sections"><div class="barin"><div class="menurow"><div class="strip">{menu}</div></div></div></nav>')]:
