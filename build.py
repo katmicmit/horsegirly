@@ -64,7 +64,8 @@ for name, file, path, short, about in PAGES:
              'isPartOf': {'@id': home + '#site'}, 'dateModified': datetime.date.today().isoformat()}]}) + '</script>',
     ]))
     tag = '<script src="./support.js"></script>'
-    swap(re.escape(tag), tag + '\n<script src="./links.js" defer></script>' + ('' if own else '\n<script src="./names.js" defer></script>'))
+    # Without this line the page fetches itself a second time. Right after an update that second copy can be newer than the first, and their styles mix.
+    swap(re.escape(tag), '<script>window.__resources={}</script>\n' + tag + '\n<script src="./links.js" defer></script>' + ('' if own else '\n<script src="./names.js" defer></script>'))
     # The page's own styles, so the plain copy looks right before the page starts.
     helmet = re.search(r'<helmet>(.*?)</helmet>', s, re.S)[1].strip()
     swap(r'</head>', helmet + '\n<style>x-dc{display:none}</style>\n</head>')
