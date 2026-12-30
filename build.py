@@ -127,25 +127,27 @@ look(); new MutationObserver(look).observe(document.body, {{ childList: true, su
 """)
 rules = '\n'.join(l for l in re.search(r'<helmet>(.*?)</helmet>', source, re.S)[1].splitlines() if re.match(r'\.(mast|tagline|bar|barin|menurow|mname)\{', l))
 menu = ''.join(f'<a href="{u}" class="mname">{n}</a>' for n, u in [('Foal Watch', './#board'), ('Headline News', './#news'), ('Latest Updates', './#updates'), ('Studs and Sires', './sires'), ('Resources', './#learn')])
-page = open('names/registered-name-generator.html', encoding='utf8').read().replace('/* names/mix.js goes here */', mix)
-get = lambda p: re.search(p, page)[1]
-for mark, new in [('<!-- SITE-HEAD -->', '\n'.join([
-    '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
-    '<meta property="og:type" content="website">', '<meta property="og:site_name" content="HorseGirly">', '<meta property="og:title" content="Registered Name Generator | HorseGirly">',
-    f'<meta property="og:description" content="{get(r'<meta name="description" content="([^"]*)"')}">', f'<meta property="og:url" content="{SITE}registered-name-generator">',
-    f'<meta property="og:image" content="{SITE}preview.png">', '<meta name="twitter:card" content="summary_large_image">',
-    GOOGLE_APP, '<script src="./links.js" defer></script>', '<script>if (/(^|\\.)horsegirly\\.com$/.test(location.hostname)) document.write(\'<script async data-goatcounter="https://horsegirly.goatcounter.com/count" src="https://gc.zgo.at/count.js"><\\/script>\')</script>', f'<style>{rules}\n.site a{{color:#1E1C1A;flex-shrink:0}}.site .logo{{font:500 clamp(40px,3.4vw,46px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;text-decoration:none}}.site .logo span{{color:#A04E55}}</style>'])),
-    ('<!-- SITE-HEADER -->', '<div class="site"><div style="max-width:1440px;margin:0 auto;padding:10px clamp(20px,3.4vw,48px) 4px"><div class="mast"><div style="display:flex;align-items:center;gap:14px"><a href="./" class="logo">horse<span>girly</span></a><span class="tagline">Quarter horse fantasy league</span></div>'
-     f'<div class="mside"><a href="{NEWS}" class="tonews">More Horse News <span class="nl">on <span style="font-weight: 600">Quarterish.com</span> ›</span></a><a href="./stables" class="tonews favs" style="font-weight:600">My Fantasy Stable</a></div></div></div></div>'
-     f'<nav class="bar site" aria-label="Sections"><div class="barin"><div class="menurow"><div class="strip">{menu}</div></div></div></nav>')]:
-    assert page.count(mark) == 1, mark
-    page = page.replace(mark, new)
-open('registered-name-generator.html', 'w', encoding='utf8').write(page)
+# Plain pages that borrow the site's masthead: the name generator, and Katie's horses by registered name (text in names/katies-horses.html).
+for made, path, card in [('registered-name-generator', 'registered-name-generator', 'Registered Name Generator | HorseGirly'), ('katies-horses', 'katie-van-slyke-horses', "Katie Van Slyke's Horses by Registered Name | HorseGirly")]:
+    page = open(f'names/{made}.html', encoding='utf8').read().replace('/* names/mix.js goes here */', mix)
+    get = lambda p: re.search(p, page)[1]
+    for mark, new in [('<!-- SITE-HEAD -->', '\n'.join([
+        '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
+        '<meta property="og:type" content="website">', '<meta property="og:site_name" content="HorseGirly">', f'<meta property="og:title" content="{card}">',
+        f'<meta property="og:description" content="{get(r'<meta name="description" content="([^"]*)"')}">', f'<meta property="og:url" content="{SITE}{path}">',
+        f'<meta property="og:image" content="{SITE}preview.png">', '<meta name="twitter:card" content="summary_large_image">',
+        GOOGLE_APP, '<script src="./links.js" defer></script>', '<script>if (/(^|\\.)horsegirly\\.com$/.test(location.hostname)) document.write(\'<script async data-goatcounter="https://horsegirly.goatcounter.com/count" src="https://gc.zgo.at/count.js"><\\/script>\')</script>', f'<style>{rules}\n.site a{{color:#1E1C1A;flex-shrink:0}}.site .logo{{font:500 clamp(40px,3.4vw,46px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;text-decoration:none}}.site .logo span{{color:#A04E55}}</style>'])),
+        ('<!-- SITE-HEADER -->', '<div class="site"><div style="max-width:1440px;margin:0 auto;padding:10px clamp(20px,3.4vw,48px) 4px"><div class="mast"><div style="display:flex;align-items:center;gap:14px"><a href="./" class="logo">horse<span>girly</span></a><span class="tagline">Quarter horse fantasy league</span></div>'
+         f'<div class="mside"><a href="{NEWS}" class="tonews">More Horse News <span class="nl">on <span style="font-weight: 600">Quarterish.com</span> ›</span></a><a href="./stables" class="tonews favs" style="font-weight:600">My Fantasy Stable</a></div></div></div></div>'
+         f'<nav class="bar site" aria-label="Sections"><div class="barin"><div class="menurow"><div class="strip">{menu}</div></div></div></nav>')]:
+        assert page.count(mark) == 1, mark
+        page = page.replace(mark, new)
+    open(f'{path}.html', 'w', encoding='utf8').write(page)
 
 today = datetime.date.today().isoformat()
 def sitemap(folder, urls):
     open(folder + 'sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
-sitemap('', [SITE + p[2] for p in PAGES if not (SPLIT and p[0] == 'quarterish')] + [SITE + 'registered-name-generator'])
+sitemap('', [SITE + p[2] for p in PAGES if not (SPLIT and p[0] == 'quarterish')] + [SITE + 'registered-name-generator', SITE + 'katie-van-slyke-horses'])
 if SPLIT:
     sitemap(SPLIT + '/', [NEWS])
