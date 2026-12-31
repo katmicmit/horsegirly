@@ -57,6 +57,11 @@ html{scroll-padding-top:60px}
 .logo{white-space:nowrap}.coat{color:#8A4F28}@supports ((-webkit-background-clip:text) or (background-clip:text)){.coat{display:inline-block;padding:0 .04em .06em 0;margin:0 -.04em -.06em 0;background-image:linear-gradient(90deg,#B81F12 9%,#7E4523 38%,#8A4F24 45%,#E8A51E 82%);-webkit-background-clip:text;background-clip:text;color:transparent}}@media (forced-colors:active){.coat{background:none;color:inherit}}
 .mast{display:flex;flex-wrap:wrap;gap:0 40px;align-items:center;justify-content:space-between}.mside{display:flex;align-items:center;gap:0 28px}.tonews{padding:12px 0;font-size:15px;white-space:nowrap}@media (max-width: 860px){.mside{width:100%;flex-direction:row-reverse;justify-content:space-between;gap:0 12px}}@media (max-width: 480px){.mast .tonews,.mast .favs{font-size:14px!important;white-space:nowrap}}@media (max-width: 479px){.tonews .nl{display:block}.tonews:has(.nl){padding:4px 0;line-height:1.35;text-align:right}}@media (max-width: 379px){.mast .tonews,.mast .favs{font-size:12.5px!important}.mast .mside{gap:0 6px}}
 .tagline{border-left:1px solid #B9AF9D;padding:2px 0 2px 14px;margin-top:6px;font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.2;color:#4A453E;text-wrap:balance}@media (max-width: 480px){.tagline{font-size:16px}}@media (max-width: 360px){.tagline{font-size:13px;padding-left:10px}}
+.wstory{columns:2 340px;column-gap:40px;font-size:16px;line-height:1.55}.wstory p{margin:0 0 12px;break-inside:avoid;text-wrap:pretty}
+@media (min-width:1500px){.wstory{font-size:14px}}
+/* What's an aggregator? under the tagline. links.js closes it on a tap elsewhere. */
+.tagcol{min-width:0;border-left:1px solid #B9AF9D;padding-left:14px;margin-top:6px}.tagcol .tagline{border:0;padding:0;margin:0}.qwhat{position:relative;font-size:12px;line-height:18px}.qwhat summary{display:inline-block;list-style:none;cursor:pointer;color:#6B4A32;text-decoration:underline;text-decoration-color:rgba(107,74,50,.45);text-underline-offset:3px}.qwhat summary::-webkit-details-marker{display:none}.qwhat summary:hover,.qwhat[open] summary{color:#1E1C1A;text-decoration-color:currentColor}.qwhatis{position:absolute;z-index:22;top:calc(100% + 6px);left:-14px;box-sizing:border-box;width:340px;padding:12px 16px 13px;background:#FFFFFF;border:1px solid #D8D3C8;border-radius:4px;box-shadow:0 6px 20px rgba(30,28,26,.14);font-size:14px;line-height:1.5;color:#1E1C1A}.qwhatis p{margin:0 0 6px;text-wrap:pretty}.qwhatis a{font-size:13px;color:#1E1C1A;text-underline-offset:3px}
+@media (max-width:640px){.mast{position:relative}.qwhat{position:static}.qwhat summary{padding:4px 0}.qwhatis{top:auto;left:0;right:0;width:auto;margin-top:4px}}
 .today{flex:1 1 100%;min-height:20px;margin-bottom:-4px;font-size:14px;line-height:20px;color:#6B645A}
 .under{max-width:var(--page,1440px);box-sizing:border-box;margin:0 auto;padding:16px clamp(20px,3.4vw,48px) 0}
 .credit{margin-top:4px;text-align:right;font-size:12px;color:#6B645A}
@@ -289,6 +294,11 @@ html{scroll-padding-top:60px}
 .logo{white-space:nowrap}.coat{color:#8A4F28}@supports ((-webkit-background-clip:text) or (background-clip:text)){.coat{display:inline-block;padding:0 .04em .06em 0;margin:0 -.04em -.06em 0;background-image:linear-gradient(90deg,#B81F12 9%,#7E4523 38%,#8A4F24 45%,#E8A51E 82%);-webkit-background-clip:text;background-clip:text;color:transparent}}@media (forced-colors:active){.coat{background:none;color:inherit}}
 .mast{display:flex;flex-wrap:wrap;gap:0 40px;align-items:center;justify-content:space-between}.mside{display:flex;align-items:center;gap:0 28px}.tonews{padding:12px 0;font-size:15px;white-space:nowrap}@media (max-width: 860px){.mside{width:100%;flex-direction:row-reverse;justify-content:space-between;gap:0 12px}}@media (max-width: 480px){.mast .tonews,.mast .favs{font-size:14px!important;white-space:nowrap}}@media (max-width: 479px){.tonews .nl{display:block}.tonews:has(.nl){padding:4px 0;line-height:1.35;text-align:right}}@media (max-width: 379px){.mast .tonews,.mast .favs{font-size:12.5px!important}.mast .mside{gap:0 6px}}
 .tagline{border-left:1px solid #B9AF9D;padding:2px 0 2px 14px;margin-top:6px;font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.2;color:#4A453E;text-wrap:balance}@media (max-width: 480px){.tagline{font-size:16px}}@media (max-width: 360px){.tagline{font-size:13px;padding-left:10px}}
+.wstory{columns:2 340px;column-gap:40px;font-size:16px;line-height:1.55}.wstory p{margin:0 0 12px;break-inside:avoid;text-wrap:pretty}
+@media (min-width:1500px){.wstory{font-size:14px}}
+/* What's an aggregator? under the tagline. links.js closes it on a tap elsewhere. */
+.tagcol{min-width:0;border-left:1px solid #B9AF9D;padding-left:14px;margin-top:6px}.tagcol .tagline{border:0;padding:0;margin:0}.qwhat{position:relative;font-size:12px;line-height:18px}.qwhat summary{display:inline-block;list-style:none;cursor:pointer;color:#6B4A32;text-decoration:underline;text-decoration-color:rgba(107,74,50,.45);text-underline-offset:3px}.qwhat summary::-webkit-details-marker{display:none}.qwhat summary:hover,.qwhat[open] summary{color:#1E1C1A;text-decoration-color:currentColor}.qwhatis{position:absolute;z-index:22;top:calc(100% + 6px);left:-14px;box-sizing:border-box;width:340px;padding:12px 16px 13px;background:#FFFFFF;border:1px solid #D8D3C8;border-radius:4px;box-shadow:0 6px 20px rgba(30,28,26,.14);font-size:14px;line-height:1.5;color:#1E1C1A}.qwhatis p{margin:0 0 6px;text-wrap:pretty}.qwhatis a{font-size:13px;color:#1E1C1A;text-underline-offset:3px}
+@media (max-width:640px){.mast{position:relative}.qwhat{position:static}.qwhat summary{padding:4px 0}.qwhatis{top:auto;left:0;right:0;width:auto;margin-top:4px}}
 .today{flex:1 1 100%;min-height:20px;margin-bottom:-4px;font-size:14px;line-height:20px;color:#6B645A}
 .under{max-width:var(--page,1440px);box-sizing:border-box;margin:0 auto;padding:16px clamp(20px,3.4vw,48px) 0}
 .credit{margin-top:4px;text-align:right;font-size:12px;color:#6B645A}
@@ -485,7 +495,8 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 
 <header>
 <div style="max-width: var(--page,1440px); box-sizing: border-box; margin: 0 auto; padding: 10px clamp(20px, 3.4vw, 48px) 4px">
-<sc-if value="{{ onNews }}" hint-placeholder-val="{{ false }}"><div class="mast"><div style="display: flex; align-items: center; gap: 14px; min-width: 0"><a href="{{ newsPage.href }}" onClick="{{ newsPage.go }}" class="logo" style="font-family: Newsreader, Georgia, serif; font-weight: 500; line-height: 1.1; font-size: clamp(40px, 3.4vw, 46px); letter-spacing: -0.02em; text-decoration: none; color: #1E1C1A"><span style="color: #17100C">Quarter</span><span class="coat">ish</span></a><h1 class="tagline" style="margin-bottom: 0; font-weight: 400">The essential quarter horse news aggregator</h1></div><div style="display: flex; align-items: center; gap: 0 28px"><a href="{{ homePage.href }}" onClick="{{ homePage.go }}" class="qplay">2027 Fantasy Foal League on HorseGirly ›</a></div></div></sc-if>
+<sc-if value="{{ onNews }}" hint-placeholder-val="{{ false }}"><div class="mast"><div style="display: flex; align-items: center; gap: 14px; min-width: 0"><a href="{{ newsPage.href }}" onClick="{{ newsPage.go }}" class="logo" style="font-family: Newsreader, Georgia, serif; font-weight: 500; line-height: 1.1; font-size: clamp(40px, 3.4vw, 46px); letter-spacing: -0.02em; text-decoration: none; color: #1E1C1A"><span style="color: #17100C">Quarter</span><span class="coat">ish</span></a><div class="tagcol"><h1 class="tagline" style="margin-bottom: 0; font-weight: 400">The essential quarter horse news aggregator</h1>
+<details class="qwhat"><summary>What’s an aggregator?</summary><div class="qwhatis"><p>A news aggregator gathers the best stories on one subject in one place and links you straight to the sources. Most industries of any significant size have one. This one is for quarter horses.</p><a href="#q-about">More about Quarterish ↓</a></div></details></div></div><div style="display: flex; align-items: center; gap: 0 28px"><a href="{{ homePage.href }}" onClick="{{ homePage.go }}" class="qplay">2027 Fantasy Foal League on HorseGirly ›</a></div></div></sc-if>
 <sc-if value="{{ offNews }}" hint-placeholder-val="{{ true }}"><div class="mast"><div style="display: flex; align-items: center; gap: 14px; min-width: 0"><a href="{{ homePage.href }}" onClick="{{ homePage.go }}" class="logo" style="font-family: Newsreader, Georgia, serif; font-weight: 500; line-height: 1.1; font-size: clamp(40px, 3.4vw, 46px); letter-spacing: -0.02em; text-decoration: none; color: #1E1C1A">horse<span style="color: {{accent}}">girly</span></a><span class="tagline">Quarter horse fantasy league</span></div>
 <div class="mside"><a href="{{ newsPage.href }}" onClick="{{ newsPage.go }}" class="tonews">More Horse News <span class="nl">on <span style="font-weight: 600">Quarterish.com</span> ›</span></a>
 <div style="position: relative; z-index: 18" onKeyDown="{{ favKey }}"><button type="button" class="favs" onClick="{{ favToggle }}" aria-expanded="{{ favOpen }}" aria-controls="stable-menu" style="font: inherit; font-size: 15px; color: #1E1C1A; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: transparent"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke-width="1.4" stroke-linejoin="round" style="flex-shrink: 0; fill: {{ favHead.fill }}; stroke: {{ favHead.line }}"><path d="M10 2.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L2.2 7.9l5.4-.8z"></path></svg><span><span style="font-weight: 600">My Fantasy Stable</span> ({{ favCount }})</span><svg class="chev" aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#6B645A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transform: {{ favTurn }}"><path d="M2 4.500l5 5 5-5"></path></svg></button>
@@ -1222,28 +1233,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <div style="margin-top: 10px; font-size: 15px"><a href="{{ siresPage.href }}" onClick="{{ siresPage.go }}" style="display: inline-block; padding: 10px 0">See the sires →</a></div>
 </section>
 </div>
-<section id="q-about" class="qsec" aria-labelledby="q-about-title">
-<div class="kick">About Quarterish</div><h2 id="q-about-title" class="qh2" style="margin-bottom: 10px">What is a news aggregator?</h2>
-<div class="qabout">
-<p>It gathers stories from many places so you don't have to visit each one. We sum up each story in a line or two and link you to the full version. A few of those sites may ask you to subscribe.</p>
-<p>Every story is chosen on merit: how big it is, how new it is, and how many sources are reporting it. No one can pay to get on the page or buy a higher spot. We take accuracy seriously. If we get something wrong, <span style="white-space: nowrap"><button type="button" class="tours" onClick="{{ shareOpenUp }}">let us know</button>.</span></p>
-</div>
-<details id="q-allowed" class="qask"><summary>Wait, can you do that?</summary>
-<div class="qabout">
-<div><p>Yes, it's a real thing. News aggregators have been pointing readers to good reporting for more than 20 years. You have probably used one today.</p>
-<p>We write our own short summaries and don't copy articles or use their photos. The reporters did the hard work, so we want you to go read it.</p>
-<p>Did you publish one of these stories? Thank you. If you'd like a link changed or removed, <button type="button" class="tours" onClick="{{ shareOpenUp }}">send us a note</button>.</p></div>
-<div><p>A few other great news aggregators to explore:</p>
-<ul>
-<li><a href="https://news.google.com/" target="_blank" rel="noopener">Google News ↗</a> <span style="color: #6B645A">top stories from everywhere</span></li>
-<li><a href="https://www.techmeme.com/" target="_blank" rel="noopener">Techmeme ↗</a> <span style="color: #6B645A">technology, since 2005</span></li>
-<li><a href="https://www.memeorandum.com/" target="_blank" rel="noopener">Memeorandum ↗</a> <span style="color: #6B645A">politics</span></li>
-<li><a href="https://ground.news/" target="_blank" rel="noopener">Ground News ↗</a> <span style="color: #6B645A">how different outlets cover one story</span></li>
-<li><a href="https://flipboard.com/" target="_blank" rel="noopener">Flipboard ↗</a> <span style="color: #6B645A">stories sorted by what you love</span></li>
-</ul></div>
-</div>
-</details>
-</section>
+
 </main>
 </sc-if>
 

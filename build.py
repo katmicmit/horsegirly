@@ -52,6 +52,9 @@ def swap(pattern, new):
 for name, file, path, short, about in PAGES:
     s = source
     own = SPLIT and name == 'quarterish'  # Quarterish on its own website
+    if SPLIT and not own:  # Quarterish's signed About section stays out of HorseGirly's code
+        s, n = re.subn(r'<section id="q-about".*?</section>', '', s, flags=re.S)
+        assert n == 1
     v = '?v=5' if own else ''
     home, brand = (NEWS, 'Quarterish') if own else (SITE, 'HorseGirly')
     if own:
