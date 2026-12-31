@@ -91,6 +91,12 @@ for name, file, path, short, about in PAGES:
     # The page's own styles, so the plain copy looks right before the page starts.
     helmet = re.search(r'<helmet>(.*?)</helmet>', s, re.S)[1].strip()
     swap(r'</head>', helmet + '\n<style>x-dc{display:none}</style>\n' + GOOGLE_APP + '\n</head>')
+    # The template (with its {{ placeholders }}) travels inside a script tag, which search engines and AI readers skip. The next line hands it to support.js
+    # without putting it in the page, so the browser never tries to load an address that is still a placeholder.
+    i, j = s.index('<x-dc>'), s.rindex('</x-dc>')
+    hidden = s[i + 6:j].replace('</script', '<\\/script')
+    assert '<!--' not in hidden
+    s = s[:i] + '<script type="text/plain" id="page-template">' + hidden + "</script>\n<script>(function(){var t=document.getElementById('page-template'),x=document.createElement('x-dc'),h=document.implementation.createHTMLDocument('').createElement('x-dc');h.innerHTML=t.textContent.split('<\\\\/script').join('</script');Object.defineProperty(x,'innerHTML',{value:h.innerHTML});t.parentNode.replaceChild(x,t)})()</script>" + s[j + 7:]
     open(file, 'w', encoding='utf8').write(s)
 
 if SPLIT:
