@@ -1,7 +1,7 @@
 """Builds index.html (the homepage), sires.html, stables.html, quarterish.html (served at /sires, /stables and /quarterish) and sitemap.xml from the design file: python3 build.py path/to/ArrivalsBoard.dc.html
 With a second folder, python3 build.py design.dc.html ../quarterish, Quarterish becomes its own website there, at quarterish.com, and quarterish.html here only forwards to it.
 Then run: node prerender.cjs in each folder, which adds a plain copy of each page for search engines."""
-import datetime, json, re, sys
+import os, datetime, json, re, sys
 
 SITE, NEWS = 'https://horsegirly.com/', 'https://quarterish.com/'
 SPLIT = sys.argv[2] if len(sys.argv) > 2 else ''
@@ -161,4 +161,4 @@ def sitemap(folder, urls):
         + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 sitemap('', [SITE + p[2] for p in PAGES if not (SPLIT and p[0] == 'quarterish')] + [SITE + 'registered-name-generator', SITE + 'katie-van-slyke-horses'])
 if SPLIT:
-    sitemap(SPLIT + '/', [NEWS])
+    sitemap(SPLIT + '/', [NEWS] + sorted(NEWS + f[:-10] for f in os.listdir('quarterish-pages') if f.endswith('.body.html')))  # extra pages: run quarterish-pages/build_page.py after prerender.cjs

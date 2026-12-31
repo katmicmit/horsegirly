@@ -1193,7 +1193,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <div class="ncols">
 <sc-for list="{{ q.groups }}" as="g" hint-placeholder-count="3"><div id="{{ g.anchor }}">
 <h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">{{ g.title }}</h3>
-<sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3"><article class="qstory" style="padding: 14px 0 16px"><div class="qwhen"><sc-if value="{{ n.fresh }}" hint-placeholder-val="{{ false }}"><b class="qnew">{{ n.fresh }}</b> · </sc-if>{{ n.when }}</div><h4 class="thead" style="font-size: 20px"><span class="{{ n.mark }}">{{ n.head }}</span></h4><p>{{ n.text }}</p><a href="{{ n.url }}" target="_blank" rel="noopener" aria-label="{{ n.label }}" style="display: inline-block; padding-top: 6px">{{ n.source }} ↗</a></article></sc-for>
+<sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3"><article class="qstory" style="padding: 14px 0 16px"><div class="qwhen"><sc-if value="{{ n.fresh }}" hint-placeholder-val="{{ false }}"><b class="qnew">{{ n.fresh }}</b> · </sc-if>{{ n.when }}</div><h4 class="thead" style="font-size: 20px"><span class="{{ n.mark }}">{{ n.head }}</span></h4><p>{{ n.text }}</p><a href="{{ n.url }}" target="_blank" rel="noopener" aria-label="{{ n.label }}" style="display: inline-block; padding-top: 6px">{{ n.source }} ↗</a><sc-if value="{{ n.page }}" hint-placeholder-val="{{ false }}"> <a href="{{ n.page }}" class="tours" style="display: block">All the 2026 results →</a></sc-if></article></sc-for>
 </div></sc-for>
 </div>
 </section>
@@ -1291,7 +1291,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </sc-if>
 <sc-if value="{{ onNews }}" hint-placeholder-val="{{ false }}">
 <nav class="smap" aria-label="All sections">
-<div><h2>Read the news</h2><ul><li><a href="#q-2026">The Big Reads of 2026</a></li><li><a href="#q-top">Top stories</a></li><sc-if value="{{ q.anyWorld }}" hint-placeholder-val="{{ true }}"><li><a href="#q-world">Around the world</a></li></sc-if><li><a href="#q-beyond">Beyond the quarter horse</a></li><li><a href="#q-ranches">From the ranches</a></li></ul></div>
+<div><h2>Read the news</h2><ul><li><a href="#q-2026">The Big Reads of 2026</a></li><li><a href="#q-top">Top stories</a></li><li><a href="https://quarterish.com/2026-ncha-futurity-results">2026 NCHA Futurity results</a></li><sc-if value="{{ q.anyWorld }}" hint-placeholder-val="{{ true }}"><li><a href="#q-world">Around the world</a></li></sc-if><li><a href="#q-beyond">Beyond the quarter horse</a></li><li><a href="#q-ranches">From the ranches</a></li></ul></div>
 <div><h2>On HorseGirly</h2><ul><li><a href="https://horsegirly.com/#board">Foals due in 2027</a></li><li><a href="https://horsegirly.com/stables">Fantasy stable</a></li><li><a href="https://horsegirly.com/sires">Studs and sires</a></li><li><a href="https://horsegirly.com/registered-name-generator">Registered name generator</a></li><li><a href="https://horsegirly.com/katie-van-slyke-horses">Katie’s horses by registered name</a></li></ul></div>
 <div><h2>More from Quarterish</h2><ul><li><a href="#q-about">About</a></li><li><a href="#q-numbers">By the numbers</a></li><li><a href="#q-newsletter">Get our newsletter</a></li><li><a href="#share" onClick="{{ shareOpenUp }}">Contact</a></li><li><a href="#share" onClick="{{ shareFix }}">Breeders: correct a listing</a></li></ul></div>
 </nav>
@@ -1675,7 +1675,7 @@ const TALK = [
 ];
 const NEWS = [
 { title: 'Competitive riding', items: [
-{ updated: '2026-12-27', when: 'Dec 2026 · Cutting', num: ['226', "Harleyy Quinnn's winning score at the NCHA Open Futurity"], name: 'Harleyy Quinnn', head: "Harleyy Quinnn Wins the NCHA Open Futurity", text: 'The red roan filly scored 226, ridden by Michael Cooper. Her sire is Stevie Rey Von. She is registered with the American Paint Horse Association as RVR Harleyy Quinnn.', source: 'Western Bloodstock', url: 'https://westernbloodstock.com/western-bloodstock-sale-graduates-sweep-the-2026-ncha-open-futurity-claiming-100000-in-sale-incentive-payouts/' },
+{ updated: '2026-12-27', when: 'Dec 2026 · Cutting', num: ['226', "Harleyy Quinnn's winning score at the NCHA Open Futurity"], name: 'Harleyy Quinnn', head: "Harleyy Quinnn Wins the NCHA Open Futurity", text: 'The red roan filly scored 226, ridden by Michael Cooper. Her sire is Stevie Rey Von. She is registered with the American Paint Horse Association as RVR Harleyy Quinnn.', source: 'Western Bloodstock', url: 'https://westernbloodstock.com/western-bloodstock-sale-graduates-sweep-the-2026-ncha-open-futurity-claiming-100000-in-sale-incentive-payouts/', page: 'https://quarterish.com/2026-ncha-futurity-results' },
 { updated: '2026-12-27', when: 'Dec 2026 · Reining', num: ['$350,000', "RM Cowboy Gunnachic's prize at the NRHA Futurity"], name: 'RM Cowboy Gunnachic', head: "RM Cowboy Gunnachic Wins $350,000 at the NRHA Futurity", text: 'The win came in the top open class, with Luca Fappani riding. They scored 227½, the high score of the finals, Reining Wire reports. The sire is Gunnatrashya.', source: 'NRHA Futurity', url: 'https://nrhafuturity.com/a-championship-written-in-the-bloodlines-luca-fappani-and-rm-cowboy-gunnachic-win-nrha-level-4-open-futurity/' },
 { when: 'Nov 2026 · AQHA World Show', num: ['3 in a row', "Romeo's Superhorse titles at the AQHA World Show"], name: 'Sumac Gunnabeflashy (Romeo)', head: "Romeo Is Superhorse for the Third Year in a Row", text: 'Superhorse is the title for the open horse with the most points at the show. Romeo, registered as Sumac Gunnabeflashy, is the first to win it three years running. Bud Lyon was the rider. The sire is Gunnatrashya too.', source: 'Equine Chronicle', url: 'https://www.equinechronicle.com/2026-aqha-superhorse/' },
 { when: 'Spring 2026 · Barrel racing', name: 'HP Valentino', head: "Highpoint's HP Valentino Wins a Ruby Buckle Futurity Round", text: 'Cheyenne Wimberley rode the 5-year-old to a time of 16.861 seconds in Oklahoma, worth $8,000 to owner Highpoint Performance Horses. The sire is Winners Version.', source: 'BarrelRacing.com', url: 'https://barrelracing.com/news/wimberley-and-hp-valentino-win-ruby-futurity-round-2/' }
@@ -1914,8 +1914,10 @@ this.setState({ shareOpen: false, sent: false, tried: false, ...(st.sent ? { for
 setTimeout(() => { const el = document.getElementById('share-open'); if (el) el.focus({ preventScroll: true }); }, 60);
 };
 const tip = form.kind === 'A horse or breeder to follow';
+// Another page's Contact link lands here with #share, and opens the form.
+const noteOpen = st.shareOpen ?? (!!live && location.hash === '#share');
 const share = {
-shareShown: !!st.shareOpen, shareClosed: !st.shareOpen, shareOpenUp: openShare(), shareFix: openShare('A correction'), shareIdea: openShare('Feedback on the site'), shareTip: openShare('A horse or breeder to follow'), whoLabel: tip ? 'Ranch, breeder or horse name' : 'Ranch, breeder or horse', linkLabel: tip ? 'Their website or social page' : 'Link to the public post, if there is one',
+shareShown: noteOpen, shareClosed: !noteOpen, shareOpenUp: openShare(), shareFix: openShare('A correction'), shareIdea: openShare('Feedback on the site'), shareTip: openShare('A horse or breeder to follow'), whoLabel: tip ? 'Ranch, breeder or horse name' : 'Ranch, breeder or horse', linkLabel: tip ? 'Their website or social page' : 'Link to the public post, if there is one',
 shareClose: closeShare, shareKey: (e) => { if (e.key === 'Escape') closeShare(); },
 form, setKind: setField('kind'), aboutHorse: feedback ? 'none' : 'flex', noNote: !!st.tried && noNote,
 noteLabel: { 'A correction': 'What should we fix?', 'A horse or breeder to follow': 'Why should we follow them?', 'Feedback on the site': 'What do you like, and what would make it better?' }[form.kind] || "What's the news?",
@@ -2112,7 +2114,7 @@ const barnRows = [...(st.sentBarn ? [st.sentBarn] : []), ...(st.barnRows || []).
 const taken = (name) => nameKey(name) !== nameKey(me.code ? me.listed : '') && barnRows.some((b) => nameKey(b.name) === nameKey(name));
 // A bar at the bottom of the homepage counts the stars and leads on to saving. It goes away once these picks are saved.
 const nPicks = drafted.length, savedPicks = !!me.code && (me.ids === undefined || me.ids === drafted.map((v) => v.id).join('.'));
-const bar = { shown: pageNow === 'home' && !st.shareOpen && nPicks > 0 && !savedPicks, tint: nPicks === MOST_PICKS ? '#F5D977' : '#FFFFFF',
+const bar = { shown: pageNow === 'home' && !noteOpen && nPicks > 0 && !savedPicks, tint: nPicks === MOST_PICKS ? '#F5D977' : '#FFFFFF',
 big: nPicks > MOST_PICKS ? nPicks + ' foals starred.' : nPicks === MOST_PICKS ? "That's five!" : nPicks + ' of ' + MOST_PICKS + ' foals picked.',
 small: nPicks > MOST_PICKS ? 'The league takes ' + MOST_PICKS + ', so remove ' + (nPicks - MOST_PICKS) + '.' : nPicks === MOST_PICKS ? 'Now add a nickname.' : '',
 link: nPicks === MOST_PICKS ? (me.code ? 'Update my stable' : 'Save my stable') : 'See my picks', look: nPicks === MOST_PICKS ? 'go' : '' };
@@ -2202,7 +2204,7 @@ const quarterish = {
 banner: { src: './quarterish-banner.jpg?v=2', at: '100% 50%', alt: 'Dark brown horses in a misty golden field under a soft blue sky', say: 'Horses in the mist.', by: 'Joseph Daniel', url: 'https://unsplash.com/photos/three-people-riding-horses-on-brown-field-during-daytime-7FprFl6VIu8' },
 lead, side: others.slice(0, half), under: others.slice(half), beyond: told.filter((t) => t.beyond), world: told.filter((t) => t.world), anyWorld: told.some((t) => t.world),
 nums: NEWS.flatMap((g) => g.items).filter((n) => n.num).slice(0, 4).map((n, i) => ({ big: n.num[0], what: n.num[1], url: n.url, bg: ['#F2CC72', '#D5E0D0', '#F1D3BB', '#E3DCEB'][i] })),
-groups: NEWS.map((g) => ({ title: g.title, anchor: 'q-' + slug(g.title), items: g.items.filter((n) => !TALK.some((t) => n.name.includes(t.name))).map((n) => ({ ...n, ...freshOf(n), label: n.source + ' on ' + n.name })) })).filter((g) => g.items.length),
+groups: NEWS.map((g) => ({ title: g.title, anchor: 'q-' + slug(g.title), items: g.items.filter((n) => !TALK.some((t) => n.name.includes(t.name))).map((n) => ({ ...n, ...freshOf(n), label: n.source + ' on ' + n.name, page: n.page || '' })) })).filter((g) => g.items.length),
 ranches: updates.filter((u, i) => !UPDATES[i].site).slice(0, 6),
 league: 'Pick five foals due in 2027 and build your own fantasy stable. ' + plural(waiting.length, 'foal') + ' on the way' + (nextDue ? ', the first around ' + new Date(nextDue + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : '') + '. It’s new and still growing, so you’d be one of the first to play.'
 };
