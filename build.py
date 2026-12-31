@@ -143,7 +143,7 @@ foot_hill = re.search(r'<svg class="hill".*?</svg>', source, re.S)[0]
 foot_nav = re.sub(r' onClick="[^"]*"', '', re.search(r'<nav class="smap" aria-label="All pages">.*?</nav>', source, re.S)[0]).replace('"#share"', '"./#share"')
 # Plain pages that borrow the site's masthead: the name generator, and Katie's horses by registered name (text in names/katies-horses.html).
 for made, path, card in [('registered-name-generator', 'registered-name-generator', 'Registered Name Generator | HorseGirly'), ('katies-horses', 'katie-van-slyke-horses', "Katie Van Slyke's Horses by Registered Name | HorseGirly")]:
-    page = open(f'names/{made}.html', encoding='utf8').read().replace('/* names/mix.js goes here */', mix)
+    page = open(f'names/{made}.html', encoding='utf8').read().replace('/* names/mix.js goes here */', mix).replace('/* names/form.js goes here */', open('names/form.js', encoding='utf8').read())
     get = lambda p: re.search(p, page)[1]
     for mark, new in [('<!-- SITE-HEAD -->', '\n'.join([
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',

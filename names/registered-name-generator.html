@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Registered Name Generator for Quarter Horses | HorseGirly</title>
-<meta name="description" content="Free registered name generator for quarter horse foals. Answer fun questions or pick a verb, noun and adjective, and get names that fit AQHA's 20 character limit.">
+<meta name="description" content="Free registered name generator for quarter horse foals. Tell us the foal's color, theme, sire, dam and personality, and get names that fit AQHA's 20 character limit.">
 <link rel="canonical" href="https://horsegirly.com/registered-name-generator">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
@@ -37,10 +37,23 @@ button:hover{background:#fff}
 #f .grp input{background:#fff3ea;border-color:#d98a50}#f .grp label:nth-of-type(3n+2) input{background:#fffae6;border-color:#c9a52f}#f .grp label:nth-of-type(3n) input{background:#fef1f6;border-color:#d97fa1}
 .play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px clamp(28px,4vw,56px);padding-block:22px 28px}
 /* Options with nothing to type: one row of controls, then the names across the full width. */
-.play[data-quick]{grid-template-columns:minmax(0,1fr);gap:16px}.play[data-quick] form{grid-template-columns:minmax(0,300px) auto minmax(0,1fr);align-items:center;gap:10px 16px}.play[data-quick] form .hint{order:1}
+.play[data-quick]{grid-template-columns:minmax(0,1fr);gap:16px}.play[data-quick] form{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 16px}.play[data-quick] form .hint{order:1}
 .privacy{grid-column:1/-1;order:3;max-width:none;border-top:1px solid var(--line);padding-top:12px}.play[data-quick] #again{display:none}#list li>.keep{margin-block:5px}
 .site .barin{max-width:1440px;margin-inline:auto;padding-inline:clamp(20px,3.4vw,48px)}
 form{display:grid;gap:12px;align-content:start}
+.start{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}.start .pick{flex:0 1 300px}
+.fr{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 14px;align-items:center;margin:0;padding:0;border:0}.fr>small,.fr>.ideas{grid-column:2;font-size:14px;line-height:1.4;color:var(--soft)}
+.fr>label,.fr>legend{font-weight:600}.fr>label{display:block}
+.sexes>legend{float:left;padding:0;grid-column:1}.opts{display:flex;flex-wrap:wrap;grid-column:2}
+.opts label{position:relative;display:block;margin:0 -1px 0 0}.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{display:flex;align-items:center;height:44px;padding:0 15px;border:1px solid #A9A398;background:#fff}.opts label:first-child span{border-radius:4px 0 0 4px}.opts label:last-child span{border-radius:0 4px 4px 0}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.opts input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px;position:relative;z-index:1}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}.ideas button{min-height:36px;padding:4px 12px;font-size:14px;border-color:#cdbb74;background:#fffdf3;border-radius:18px}
+/* Each box has its own tint, and the words it gives a name wear the same one. */
+.k-color input{background:#fff3ea;border-color:#d98a50}.k-theme input{background:#fffae6;border-color:#c9a52f}.k-sire input{background:#eef6fb;border-color:#6aa7c8}.k-dam input{background:#fef1f6;border-color:#d97fa1}.k-trait input{background:#f1f6e8;border-color:#8ba65c}
+mark.f-color{background:#ffdcc0}mark.f-theme{background:#ffeea6}mark.f-sire{background:#cfe7f5}mark.f-dam{background:#ffd3e3}mark.f-trait{background:#dbe9c2}mark.f-sex{background:#e6e1da}.n mark[class^=f-]{padding:0 .1em;margin:0 -.02em}
+#list li[data-on] .n:has(mark[class^=f-]){background:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.acts{display:flex;gap:10px}.acts .go{flex:1}.play[data-quick] .acts .go{flex:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grp{display:grid;gap:12px}[hidden]{display:none!important}
 ul{list-style:none;margin:0;padding:0}
@@ -64,13 +77,14 @@ ul{list-style:none;margin:0;padding:0}
 .rules ul{columns:2;column-gap:48px}.rules li{break-inside:avoid;padding-block:5px}
 @media(min-width:760px){.play[data-quick] #list{columns:2;column-gap:clamp(28px,4vw,56px)}.play[data-quick] #list li{break-inside:avoid}}
 /* Wide windows step down the same way the main pages do. */
-@media(min-width:1500px){body{font-size:14px}h1{font-size:21px}h2,.edit input{font-size:20px}.n,.horse .n{font-size:17px}.site .logo.logo{font-size:40px}.site .tagline{font-size:16px}.site .tonews{font-size:13.5px}.site .mname{font-size:14px}label small,.hint,.why,.keep,.slip,.horse small,.look a,.edit label{font-size:13px}input,select,.pick{height:38px}button{min-height:38px;padding:6px 14px}.also button,.keep{min-height:32px;padding:4px 12px}}
-@media(max-width:760px){.play,.horse{grid-template-columns:minmax(0,1fr)}.play[data-quick] form{grid-template-columns:minmax(0,1fr)}.horse button{justify-self:start}.rules ul{columns:1}.edit{grid-template-columns:minmax(0,1fr) auto}.edit .rnd{grid-column:1/-1}.look{margin-left:0}.count{gap:0 14px}.boxes{margin-bottom:6px}.plate{padding-block:14px 8px}.edit input{font-size:21px}}
+@media(min-width:1500px){body{font-size:14px}h1{font-size:21px}h2,.edit input{font-size:20px}.n,.horse .n{font-size:17px}.site .logo.logo{font-size:40px}.site .tagline{font-size:16px}.site .tonews{font-size:13.5px}.site .mname{font-size:14px}label small,.hint,.why,.keep,.slip,.horse small,.look a,.edit label{font-size:13px}input,select,.pick{height:38px}button{min-height:38px;padding:6px 14px}.opts span{height:38px}.fr>small,.ideas button{font-size:13px}.ideas button{min-height:30px;padding:2px 11px}.also button,.keep{min-height:32px;padding:4px 12px}}
+@media(max-width:760px){.start .pick{flex:1 1 100%}.opts label{flex:1 1 auto}.opts span{justify-content:center;padding:0 10px}.play,.horse{grid-template-columns:minmax(0,1fr)}.play[data-quick] form{grid-template-columns:minmax(0,1fr)}.horse button{justify-self:start}.rules ul{columns:1}.edit{grid-template-columns:minmax(0,1fr) auto}.edit .rnd{grid-column:1/-1}.look{margin-left:0}.count{gap:0 14px}.boxes{margin-bottom:6px}.plate{padding-block:14px 8px}.edit input{font-size:21px}}
 @media(max-width:900px){.boxes{width:180px}}
+@media(max-width:480px){.fr{grid-template-columns:minmax(0,1fr)}.fr>small,.fr>.ideas,.opts{grid-column:1}.sexes>legend{float:none}}
 </style></head><body>
 <!-- SITE-HEADER -->
 <header class="intro"><div class="w"><h1>Registered Name Generator</h1>
-<p>Every foal has a barn name, like Opal, and a longer registered name for its papers. Answer what you like, skip the rest, and we’ll come up with the fancy one.</p></div></header>
+<p>Every foal has a barn name, like Opal, and a longer registered name for its papers. Tell us about yours, skip anything you don’t know, and we’ll come up with the fancy one.</p></div></header>
 <section class="plate" id="plate"><div class="w">
 <div class="edit"><button type="button" class="rnd" id="random"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff"/><g fill="#5b3a8c"><circle cx="5" cy="5" r="1.4"/><circle cx="11" cy="5" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/><circle cx="11" cy="11" r="1.4"/></g></svg>Random name</button><label for="edit">Change it by hand<input id="edit" autocomplete="off" spellcheck="false" maxlength="40"></label><button type="button" id="keepbig" aria-label="Keep this one">Keep</button></div>
 <div class="sr" id="big" aria-live="polite"></div>
@@ -78,8 +92,16 @@ ul{list-style:none;margin:0;padding:0}
 <div class="count"><div class="boxes" id="boxes" aria-hidden="true"></div><div class="hint" id="verdict" role="status"></div><p class="look"><a id="look" href="https://quarterhorseresource.com/home">Copy it and look it up ↗</a></p></div>
 <p class="hint" id="lookhint" hidden></p></div></section>
 <main class="w play">
+<div class="start"><h2 id="ask">Tell us about your foal</h2><div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="form">The foal form</option><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="old">Shakespearean English</option><option value="latin">Latin</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div></div>
 <form id="f" autocomplete="off">
-<div class="pick"><span aria-hidden="true">Other naming options</span><select id="mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="old">Shakespearean English</option><option value="latin">Latin</option><option value="an">Adjective + noun (Golden Outlaw)</option><option value="vn">Verb + noun (Chasin Moonlight)</option><option value="nv">Noun + verb (Thunder Rollin)</option><option value="van">Verb + adjective + noun (Ridin Wild Thunder)</option><option value="par">The parents’ names</option></select></div>
+<fieldset class="fr sexes" data-for="form"><legend>Sex</legend><div class="opts" id="fsex">
+<label><input type="radio" name="fsex" value="" checked><span>Not sure</span></label><label><input type="radio" name="fsex" value="filly"><span>Filly</span></label><label><input type="radio" name="fsex" value="colt"><span>Colt</span></label><label><input type="radio" name="fsex" value="gelding"><span>Gelding</span></label></div><small>A filly is a girl and a colt is a boy. A gelding is a boy who can’t be a sire.</small></fieldset>
+<div class="fr k-color" data-for="form"><label for="fcolor">Color</label><input id="fcolor" maxlength="60" placeholder="Palomino" list="coats" aria-describedby="h-color"><small id="h-color">Pick one or describe it your way, like “chocolate with a white face.”</small><datalist id="coats"><option value="Sorrel">Red</option><option value="Chestnut">Red</option><option value="Bay">Brown with a black mane</option><option value="Black"></option><option value="Brown"></option><option value="Palomino">Gold</option><option value="Buckskin">Tan with a black mane</option><option value="Gray"></option><option value="Red roan">Red with white mixed in</option><option value="Blue roan">Black with white mixed in</option><option value="Dun">Tan with a stripe down the back</option><option value="Grullo">Smoky gray</option><option value="Cremello">Cream</option><option value="Spotted"></option></datalist></div>
+<div class="fr k-theme" data-for="form"><label for="ftheme">Theme</label><input id="ftheme" maxlength="80" placeholder="Candy" aria-describedby="h-theme"><small id="h-theme">Do your horses’ names go together? Try “outer space,” or “starts with W.”</small><div class="ideas" id="ideas"></div></div>
+<div class="fr k-sire" data-for="form par"><label for="sire">Sire</label><input id="sire" maxlength="40" placeholder="VS Code Red" aria-describedby="h-sire"><small id="h-sire">The dad. We’ll borrow a word from his name.</small></div>
+<div class="fr k-dam" data-for="form par"><label for="dam">Dam</label><input id="dam" maxlength="40" placeholder="Goody Goody Gumdrops" aria-describedby="h-dam"><small id="h-dam">The mom. We’ll borrow a word from hers too.</small></div>
+<div class="fr k-trait" data-for="form"><label for="ftrait">Personality</label><input id="ftrait" maxlength="120" placeholder="Bossy, with a white star" aria-describedby="h-trait"><small id="h-trait">What makes this foal different? A marking, a habit or a good story all work.</small></div>
+<div class="fr" data-for="form par"><label for="letters">Ranch letters</label><input id="letters" maxlength="3" placeholder="RS" aria-describedby="h-letters"><small id="h-letters">Up to three, for the front of the name, when they fit.</small></div>
 <div class="grp" data-for="an vn nv van"><p class="hint">Add your own words, or leave them blank and we’ll choose.</p>
 <label for="verb" data-for="vn nv van">Verb <small>Something you do</small><input id="verb" maxlength="20" placeholder="Dance"></label>
 <label for="adj" data-for="an van">Adjective <small>A word that describes</small><input id="adj" maxlength="20" placeholder="Golden"></label>
@@ -94,18 +116,14 @@ ul{list-style:none;margin:0;padding:0}
 </div>
 <div class="two" data-for="fun an van"><label for="coat">Foal’s color<select id="coat"><option value="">Not sure yet</option><option value="sorrel">Sorrel (red)</option><option value="bay">Bay (brown, black mane)</option><option value="black">Black</option><option value="palomino">Palomino (gold)</option><option value="buckskin">Buckskin (tan)</option><option value="gray">Gray</option><option value="roan">Roan (white mixed in)</option><option value="dun">Dun (tan, back stripe)</option><option value="cremello">Cremello (cream)</option></select></label>
 <label for="sex" data-for="fun an">Girl or boy?<select id="sex"><option value="">Not sure yet</option><option value="filly">Filly (girl)</option><option value="colt">Colt (boy)</option></select></label></div>
-<div class="grp" data-for="par">
-<label for="sire">Sire (the dad)<input id="sire" maxlength="40" placeholder="VS Code Red"></label>
-<label for="dam">Dam (the mom)<input id="dam" maxlength="40" placeholder="Goody Goody Gumdrops"></label>
-<label for="letters">Ranch letters <small>Up to three, for the front of the name</small><input id="letters" maxlength="3" placeholder="RS"></label></div>
 <p class="hint" data-for="old">Nothing to type. These use words from Shakespeare’s day that we still understand but rarely say. The meanings are under each name.</p>
 <p class="hint" data-for="latin">Nothing to type. The meaning is under each name.</p>
 <p class="hint" data-for="cookie">Nothing to type. We crack two cookies and pull a few names out of the fortunes. The marked words are the ones we used.</p>
-<button class="go" id="go" type="submit">Name my foal</button>
+<div class="acts"><button class="go" id="go" type="submit">Name my foal</button><button type="button" id="clear">Start over</button></div>
 </form>
 <section id="out" aria-label="Name ideas"><h2 id="head">Names to try</h2><p class="hint" id="note" role="status"></p>
 <ul id="list"></ul>
-<div class="row"><button type="button" id="again">Show me more</button><button type="button" id="clear">Clear my answers</button></div>
+<div class="row"><button type="button" id="again">Show me more</button></div>
 <div class="kept" id="keptbox" hidden><h3>Your keepers</h3><ul id="kept"></ul><div class="row"><button type="button" id="copy">Copy the list</button></div></div>
 </section>
 <p class="hint privacy">Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our <a href="#new">New Registered Names</a> section.</p></main>
@@ -326,6 +344,7 @@ function randomName(used, rnd = Math.random) {
   used.clear(); return randomName(used, rnd);
 }
 /* names/mix.js goes here */
+/* names/form.js goes here */
 // Pick a varied handful: one from each kind of idea before repeating a kind.
 function pick(list, count, used, rnd = Math.random) {
   let pool = list.filter(x => !used.has(x.n)); let fresh = false;
@@ -341,8 +360,8 @@ function pick(list, count, used, rnd = Math.random) {
 <script>
 {
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const IDS = ['fruit', 'car', 'fortune', 'gran', 'place', 'saying', 'coat', 'sex', 'sire', 'dam', 'letters', 'mode', 'verb', 'adj', 'noun'];
-const LABEL = { car: 'first car', fruit: 'fruit', fortune: 'fortune cookie', gran: 'great-grandmother', place: 'place', saying: 'saying', sire: 'sire', dam: 'dam', verb: 'verb', adj: 'adjective', noun: 'noun' };
+const IDS = ['fruit', 'car', 'fortune', 'gran', 'place', 'saying', 'coat', 'sex', 'sire', 'dam', 'letters', 'mode', 'verb', 'adj', 'noun', 'fcolor', 'ftheme', 'ftrait'];
+const LABEL = { car: 'first car', fruit: 'fruit', fortune: 'fortune cookie', gran: 'great-grandmother', place: 'place', saying: 'saying', sire: 'sire', dam: 'dam', color: 'color', theme: 'theme', trait: 'personality', verb: 'verb', adj: 'adjective', noun: 'noun' };
 const SAMPLE = { fruit: 'Peaches', fortune: 'A pleasant surprise is waiting for you', gran: 'Opal', place: 'Nashville', saying: 'Bless your heart' };
 const G = 'https://gohorseshow.com/', K = 'https://katievanslyke.net/blogs/news/';
 const KNOWN = ["Allocate Your Assets", "Bodeous Legacy", "Brandys Silver Sheik", "Brendas Doll", "Cool Lookin Lady", "Enticed", "First Thingz First", "Full Metal Jacket", "Gone Commando", "Goody Goody Gumdrops", "Hot Pistol Annie", "Im A Platinum Dream", "Im Cool Lookin", "Ima Riding Solo", "Its A Southern Thing", "Jersey Hottie", "KM Brandy Girl", "La India Elegant", "Machine Made", "Moro Charlotte", "RL Best Of Sudden", "RS Black Ice", "RS Breaking Bad", "RS Full of Elegance", "RS Gumdrop Machine", "RS Have You Met Ted", "RS Kopy Kat", "RS MarryAMillionaire", "RS Red E or Not", "RS Ruby Red Slippers", "RS Son of a Gun", "RS Wanted N Dallas", "Red Carpet Debut", "Red Carpet Rita", "Unbridle Your Dreams", "VS Code Red", "VS The First Lady", "Vested Wishes", "Wild Gypsy Soule", "Willie U"];
@@ -355,8 +374,14 @@ const REAL = [
   ['Unbridle Your Dreams', '', 'Im A Platinum Dream', 'Wild Gypsy Soule', ['Dream'], 'Exactly 20 characters. It just fits.', 'https://corrivalranch.com/horses/unbridle-your-dreams/'],
   ['RS Wanted N Dallas', '', 'VS Code Red', 'Goody Goody Gumdrops', [], 'No shared words at all. That’s allowed too.', 'https://supersires.org/foals/rs-wanted-n-dallas/']
 ];
+const cracked = new Set(), rolled = new Set();
 let shown = [], kept = [], cur = '', used = new Set(), sample = true, list = [];
-const vals = () => Object.fromEntries(IDS.map(i => [i, $(i).value]));
+const vals = () => ({ ...Object.fromEntries(IDS.map(i => [i, $(i).value])), fsex: document.querySelector('[name=fsex]:checked').value });
+const FOAL = { sex: 'filly', color: 'Palomino', theme: 'Candy', sire: 'VS Code Red', dam: 'Goody Goody Gumdrops', trait: 'Bossy, with a white star' };
+const IDEAS = ['Candy', 'Outer space', 'Country music', 'Super heroes', 'Whiskey', 'Old Hollywood', 'Flowers', 'Rodeo', 'Greek myths', 'Starts with W'];
+$('ideas').innerHTML = IDEAS.map(t => `<button type="button">${t}</button>`).join('');
+// "Golden from the color, Gumdrops from the dam."
+const credit = x => { const by = {}; x.bits.forEach(b => { if (b.s) (by[b.s] = by[b.s] || []).push(b.w); }); const l = Object.entries(by).map(([k, w]) => `${w.join(' and ')} from the ${{ sex: 'foal’s sex', trait: 'personality' }[k] || k}`); return l.join(', ') || 'one of ours'; };
 function show(n, fromEdit) {
   cur = n; if (!fromEdit) $('edit').value = n;
   $('big').textContent = n || ' ';
@@ -368,16 +393,24 @@ function show(n, fromEdit) {
 }
 const mark = (t, k) => `<mark class="w${k + 1}">${esc(t)}</mark>`;
 function draw() {
-  $('list').innerHTML = shown.map(x => `<li data-n="${esc(x.n)}">${x.slips ? `<div class="slips">${x.slips.map(s => `<span class="slip">${s.parts.map(p => p.on ? mark(p.t, s.k) : esc(p.t)).join('')}</span>`).join('')}</div>` : ''}<button type="button" data-show><span class="n">${x.bits ? x.bits.map(b => b.w ? mark(b.w, b.k) : esc(b)).join('') : esc(x.n)}</span>${x.bits ? '' : `<span class="why">${esc(x.why.charAt(0).toUpperCase() + x.why.slice(1) + (/[a-z]{2}[A-Z]/.test(x.n) ? (/[.]$/.test(x.why) ? '' : '.') + ' Two words run together, a show name habit.' : ''))}</span>`}</button><button type="button" class="keep" data-keep aria-label="${kept.includes(x.n) ? 'Let go of' : 'Keep'} ${esc(x.n)}">${kept.includes(x.n) ? 'Kept' : 'Keep'}</button></li>`).join('');
+  $('list').innerHTML = shown.map(x => `<li data-n="${esc(x.n)}">${x.slips ? `<div class="slips">${x.slips.map(s => `<span class="slip">${s.parts.map(p => p.on ? mark(p.t, s.k) : esc(p.t)).join('')}</span>`).join('')}</div>` : ''}<button type="button" data-show><span class="n">${x.bits ? x.bits.map(b => b.s ? `<mark class="f-${b.s}">${esc(b.w)}</mark>` : b.w ? mark(b.w, b.k) : esc(b)).join('') : esc(x.n)}</span>${x.bits && !x.ks ? '' : `<span class="why">${esc(x.why.charAt(0).toUpperCase() + x.why.slice(1) + (!x.ks && /[a-z]{2}[A-Z]/.test(x.n) ? (/[.]$/.test(x.why) ? '' : '.') + ' Two words run together, a show name habit.' : ''))}</span>`}</button><button type="button" class="keep" data-keep aria-label="${kept.includes(x.n) ? 'Let go of' : 'Keep'} ${esc(x.n)}">${kept.includes(x.n) ? 'Kept' : 'Keep'}</button></li>`).join('');
   $('keptbox').hidden = !kept.length;
   $('kept').innerHTML = kept.map(n => `<li data-n="${esc(n)}"><span class="n" style="font-size:20px">${esc(n)}</span><button type="button" class="keep" data-keep aria-label="Let go of ${esc(n)}">Remove</button></li>`).join('');
-  $('head').textContent = $('mode').value === 'cookie' ? 'Names from your cookies' : sample ? 'Names from sample answers' : 'Names to try';
+  $('head').textContent = $('mode').value === 'cookie' ? 'Names from your cookies' : sample && $('mode').value === 'form' ? 'Names for a sample foal' : sample ? 'Names from sample answers' : 'Names to try';
 }
 function make(reset) {
   $('also').hidden = true;
   const v = vals(), m = v.mode, only = (...k) => Object.fromEntries(k.map(i => [i, v[i]])), has = k => k.some(i => v[i].trim());
   const Q = ['fruit', 'car', 'fortune', 'gran', 'place', 'saying'], PA = ['sire', 'dam'], W = ['an', 'vn', 'nv', 'van'];
   let r;
+  if (m === 'form') {
+    const mine = { sex: v.fsex, color: v.fcolor, theme: v.ftheme, sire: v.sire, dam: v.dam, trait: v.ftrait }; sample = !Object.values(mine).some(x => x.trim());
+    const f = formNames({ ...(sample ? FOAL : mine), letters: v.letters }), l = f.list.filter(x => !TAKEN.has(squash(x.n))); if (reset) used.clear();
+    const p = formPick(l, used); shown = p.out.map(x => ({ ...x, why: credit(x) })); if (!shown.length && !f.letter) shown = [1, 2].flatMap(() => randomThree(rolled)).filter(x => !TAKEN.has(squash(x.n))).map(x => ({ n: x.n, why: 'a random name' }));
+    const miss = f.unused.map(k => LABEL[k]), and = miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss.at(-1) : miss[0];
+    $('note').textContent = sample ? 'A bossy palomino filly with a white star, by VS Code Red and out of Goody Goody Gumdrops. Fill in the form for your own.' : (miss.length ? `We couldn’t use your ${and} answer${miss.length > 1 ? 's' : ''}. ` : '') + (p.fresh && !reset ? 'That’s all of them, so we started over. ' : '') + (shown.length ? (shown[0].bits ? 'The colors show which answer each word came from.' : 'Here are some random names instead.') : 'Nothing fits. Try another answer or two.');
+    if (shown[0]) show(shown[0].n); draw(); show(cur); return;
+  }
   if (m === 'old' || m === 'latin') {
     sample = false; shown = [1, 2].flatMap(() => (m === 'old' ? oldeNames : latinNames)(cracked).opts).filter(o => !TAKEN.has(squash(o.n)));
     $('note').textContent = 'Pick one to see it above.'; show(shown[0].n); draw(); show(cur); return;
@@ -398,14 +431,15 @@ function make(reset) {
   $('note').textContent = sample ? (m === 'par' ? 'We used VS Code Red and Goody Goody Gumdrops. Add your own pair and press the button.' : 'We used peaches, Opal and Nashville. Add your own answers and press the button.') : !shown.length ? 'Nothing fits in 20 characters. Try a shorter word.' : (miss.length ? `We skipped your ${miss.join(' and ')} answer${miss.length > 1 ? 's' : ''}. We couldn’t make a name from ${miss.length > 1 ? 'them' : 'it'}. ` : '') + (!sample && !miss.length && shown.length && list.every(x => x.g === 'plain') && has(m === 'par' ? PA : Q) ? 'Those answers didn’t fit the rules, so here are some classics. ' : '') + (p.fresh && !reset ? 'That’s all of them, so we started over. ' : '') + 'Pick one to see it above.';
   if (shown[0]) show(shown[0].n); draw(); show(cur);
 }
-const cracked = new Set();
-const groups = () => { $('go').textContent = ({ cookie: 'Crack more cookies', old: 'Hark, more names', latin: 'More Latin names' })[$('mode').value] || 'Name my foal'; $('clear').hidden = /cookie|old|latin/.test($('mode').value); document.querySelector('.play').toggleAttribute('data-quick', $('clear').hidden); document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); }); };
+
+const groups = () => { $('go').textContent = ({ cookie: 'Crack more cookies', old: 'Hark, more names', latin: 'More Latin names' })[$('mode').value] || 'Name my foal'; $('clear').hidden = /cookie|old|latin/.test($('mode').value); $('ask').textContent = { form: 'Tell us about your foal', fun: 'Fun questions', cookie: 'Fortune cookie', old: 'Shakespearean English', latin: 'Latin', par: 'The parents’ names' }[$('mode').value] || 'Build it from words'; document.querySelector('.play').toggleAttribute('data-quick', $('clear').hidden); document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes($('mode').value); }); };
 const keep = n => { kept = kept.includes(n) ? kept.filter(x => x !== n) : [...kept, n]; draw(); show(cur, true); };
 $('real').innerHTML = REAL.map(([n, barn, s, d, m, t, u], i) => { const hi = x => m.reduce((h, w) => h.replace(new RegExp('\\b' + w, 'g'), y => `<mark>${y}</mark>`), x);
   return `<div class="horse"><div><span class="n">${hi(n)}</span><small>${barn ? `${barn} in the barn. ` : ''}<a href="${u}">Source</a></small></div><div>By ${hi(s)}, out of ${hi(d)}.<br><small>${t}</small></div><button type="button" class="keep" data-i="${i}">Use these parents</button></div>`; }).join('');
 $('f').addEventListener('submit', e => { e.preventDefault(); make(true); if (innerWidth <= 760) $('out').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
+$('ideas').addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') return; $('ftheme').value = e.target.textContent; make(true); });
+$('fsex').addEventListener('change', () => make(true));
 $('mode').addEventListener('change', () => { groups(); make(true); });
-const rolled = new Set();
 $('random').onclick = () => { const l = randomThree(rolled).map(o => o.n).filter(n => !TAKEN.has(squash(n))); show(l[0]); $('also').innerHTML = 'Or try ' + l.slice(1).map(n => `<button type="button">${esc(n)}</button>`).join(''); $('also').hidden = false; };
 $('also').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') show(e.target.textContent); });
 $('again').onclick = () => make(false);
@@ -413,10 +447,10 @@ $('clear').onclick = () => { const m = $('mode').value; $('f').reset(); $('mode'
 $('edit').addEventListener('input', e => show(e.target.value, true));
 $('keepbig').onclick = () => { const n = cur.trim(); if (!check(n).length && !TAKEN.has(squash(n)) && !kept.includes(n)) keep(n); };
 for (const id of ['list', 'kept']) $(id).addEventListener('click', e => { const l = e.target.closest('li'); if (!l) return; if (e.target.closest('[data-keep]')) keep(l.dataset.n); else if (e.target.closest('[data-show]')) { show(l.dataset.n); if (innerWidth <= 760) $('plate').scrollIntoView(); } });
-$('real').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const r = REAL[b.dataset.i]; $('sire').value = r[2]; $('dam').value = r[3]; $('mode').value = 'par'; groups(); make(true); $('plate').scrollIntoView(); });
+$('real').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const r = REAL[b.dataset.i]; $('sire').value = r[2]; $('dam').value = r[3]; $('mode').value = 'form'; groups(); make(true); $('plate').scrollIntoView(); });
 $('look').addEventListener('click', () => { const d = ok => { $('lookhint').hidden = false; $('lookhint').textContent = ok ? `Copied “${cur.trim()}”. Paste it into the search there. If a horse comes up, the name is in use.` : `Type “${cur.trim()}” into the search there. If a horse comes up, the name is in use.`; }; try { navigator.clipboard.writeText(cur.trim()).then(() => d(true), () => d(false)); } catch { d(false); } });
 $('copy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(kept.join('\n')); } catch { ok = false; } $('copy').textContent = ok ? 'Copied' : 'Copy didn’t work here'; setTimeout(() => $('copy').textContent = 'Copy the list', 2000); };
-const start = d => { if (d && d.v) { IDS.forEach(i => { $(i).value = d.v[i] || (i === 'mode' ? 'fun' : ''); }); kept = d.kept || []; } groups(); make(true); if (d && d.cur) show(d.cur); };
+const start = d => { if (d && d.v) { IDS.forEach(i => { $(i).value = d.v[i] || (i === 'mode' ? 'form' : ''); }); const x = document.querySelector(`[name=fsex][value="${/^(filly|colt|gelding)$/.test(d.v.fsex) ? d.v.fsex : ''}"]`); x.checked = true; kept = d.kept || []; } groups(); make(true); if (d && d.cur) show(d.cur); };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ v: vals(), kept, cur }));
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
