@@ -14,9 +14,10 @@ BEEHIIV = """
 <script>
 (function () {
   function old(host) { host.closest('.qmail').setAttribute('data-old', ''); }
-  function look() {
-    var host = document.querySelector('#dc-root #bee');
-    if (!host || host.firstChild) return;
+  // Two places on Quarterish: the newsletter box, and the one above the signature in About.
+  function look() { document.querySelectorAll('#dc-root #bee, #dc-root #bee2').forEach(fill); }
+  function fill(host) {
+    if (host.firstChild) return;
     var form = document.createElement('script');
     form.async = true;
     form.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js';
