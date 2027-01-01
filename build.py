@@ -14,7 +14,7 @@ BEEHIIV = """
 <script>
 (function () {
   function old(host) { host.closest('.qmail').setAttribute('data-old', ''); }
-  // Two places on Quarterish: the newsletter box, and the one above the signature in About.
+  // Two places on Quarterish: the newsletter box, and the one below the letter in About.
   function look() { document.querySelectorAll('#dc-root #bee, #dc-root #bee2').forEach(fill); }
   function fill(host) {
     if (host.firstChild) return;
@@ -72,6 +72,9 @@ def swap(pattern, new):
 for name, file, path, short, about in PAGES:
     s = source
     own = SPLIT and name == 'quarterish'  # Quarterish on its own website
+    if SPLIT and not own:  # Quarterish's signed About section stays out of HorseGirly's code
+        s, n = re.subn(r'<section id="q-about".*?</section>', '', s, flags=re.S)
+        assert n == 1
     swap(r'const KATIES = \[\];', katies(SITE if own else './'))
     v = '?v=5' if own else ''
     home, brand = (NEWS, 'Quarterish') if own else (SITE, 'HorseGirly')
