@@ -47,5 +47,15 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
   fs.writeFileSync(file, html.replace('<body>\n', () => '<body>\n<div id="plain">' + copy + '</div>\n' + swap + '\n'));
   console.log(file + ': added a plain copy, ' + copy.length + ' characters');
   }));
+  // The plain pages (name generator, Katie's horses) borrow the finished menu from the homepage. Search opens there.
+  for (const file of fs.readdirSync(__dirname).filter((f) => f.endsWith('.html'))) {
+    const page = fs.readFileSync(path.join(__dirname, file), 'utf8'), spot = page.match(/<!-- SITE-MENU (\w+) -->/);
+    if (!spot) continue;
+    const nav = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').match(/<nav class="bar"[\s\S]*?<\/nav>/)[0]
+      .replace('class="bar"', 'class="bar site"').replace(/href="#/g, 'href="./#')
+      .replace(/<button type="button" id="menu-search"[^>]*>([\s\S]*?)<\/button>/, '<a href="./#search" class="mseek" style="text-decoration:none">$1</a>')
+      .replace(new RegExp('(data-m="' + spot[1] + '">.*?aria-current=)"false"'), '$1"page"');
+    fs.writeFileSync(path.join(__dirname, file), page.replace(spot[0], () => nav));
+  }
   await browser.close(); server.close();
 })().catch((e) => { console.error(e); process.exit(1); });

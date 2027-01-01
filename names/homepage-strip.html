@@ -1,38 +1,48 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap');
-#names{align-self:center;position:relative}
-.rng{font:12px/1.4 'Libre Franklin',system-ui,sans-serif;color:#1e1c1a}
+#names{align-self:center;position:relative;margin-left:auto}
+.rng{font:13px/1.45 'Libre Franklin',system-ui,sans-serif;color:#1e1c1a}
 .rng *{box-sizing:border-box;min-width:0}.rng [hidden]{display:none!important}
-.rng a{color:inherit;text-underline-offset:3px}
-.rng button{font:inherit;color:inherit;cursor:pointer;margin:0}
-.rng .chip{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;font-size:14px;border:1px solid #d8d3c8;border-radius:16px;background:#fff;font-weight:500;white-space:nowrap}.rng .chip svg{transition:transform .2s}.rng .chip[aria-expanded=true] svg{transform:rotate(180deg)}.rng .chip:hover{border-color:#1e1c1a}
-.rng .dots{display:flex;border-radius:3px;overflow:hidden}.rng .dots i{width:6px;height:14px;background:#8fcbe6}.rng .dots i:nth-child(2){background:#ffb27d}.rng .dots i:nth-child(3){background:#fbd85d}.rng .dots i:nth-child(4){background:#f7a8c4}
-.rng output{display:grid;gap:3px}.rng output div{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.rng output small{font:12px/18px 'Libre Franklin',system-ui,sans-serif;color:#625d55}.rng .means{display:flex;flex-wrap:wrap;gap:2px 16px;padding:8px 10px;width:100%;background:#fffdf7;border:1px solid #ddd5c3;border-radius:2px}.rng .means b{font-weight:600}.rng .top{display:flex;align-items:center;gap:14px}.rng .rnd{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border:0;border-radius:4px;background:#5b3a8c;color:#fff;font-size:14px;font-weight:600}.rng .rnd:hover{background:#472c70}.rng .or{margin:12px 0 5px;color:#625d55}
-.rng .blk{display:flex;gap:4px}.rng #rng-first{display:contents}
-.rng .blk>*,.rng .blk input{font:inherit;font-weight:500;height:30px;border:0;border-radius:3px;margin:0;color:#1e1c1a}
-.rng .pick{flex:0 0 auto;position:relative;display:flex;align-items:center;padding:0 24px 0 9px;white-space:nowrap;background:#8fcbe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 14 14' fill='none' stroke='%231e1c1a' stroke-width='1.8'%3E%3Cpath d='M2 4.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center}
-.rng .pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.rng .pick:hover{background-color:#7cbfde}.rng .pick:focus-within{outline:2px solid #1e1c1a;outline-offset:2px}
-.rng .blk input{flex:1 1 98px;width:0;padding:0 7px;border:1px solid;cursor:text}
-.rng .blk input:nth-child(1){background:#fff3ea;border-color:#d98a50}.rng .blk input:nth-child(2){background:#fffae6;border-color:#c9a52f}.rng .blk input:nth-child(3){background:#fef1f6;border-color:#d97fa1}
-.rng .blk input::placeholder{color:#6b625a;font-weight:400;opacity:1}
-.rng .blk .go{padding:0 9px;background:#0f6b57;color:#fff;font-weight:600;white-space:nowrap}.rng .blk .go:hover{background:#0a5344}
-.rng output{font:15px/18px 'Courier Prime','Courier New',Courier,monospace;overflow-wrap:anywhere}
-.rng .slips{display:flex;gap:8px;margin-top:10px}.rng .slip{flex:1 1 0;padding:8px 10px;background:#fffdf7;border:1px solid #ddd5c3;border-radius:2px;font-size:13px;line-height:1.45;text-align:center;text-wrap:balance}.rng mark{color:inherit;border-radius:2px;padding:0 3px;font-weight:600}.rng output mark{font-weight:400;padding:0;border-radius:0}.rng .w1{background:#ffd9bd}.rng .w2{background:#ffd3e3}
-.rng p{margin:0;color:#625d55}.rng p+p{margin-top:6px}
+.rng a{color:inherit;text-underline-offset:3px}.rng button{font:inherit;color:inherit;cursor:pointer;margin:0}
+.rng .chip{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;font-size:14px;border:1px solid #d5d0c8;border-radius:2px;background:#fff;font-weight:500;white-space:nowrap}.rng .chip svg{transition:transform .2s}.rng .chip[aria-expanded=true] svg{transform:rotate(180deg)}.rng .chip:hover,.rng .chip[aria-expanded=true]{border-color:#1e1c1a}
+.rng .rng-dots{display:flex;overflow:hidden}.rng .rng-dots i{width:6px;height:14px;background:#8fcbe6}.rng .rng-dots i:nth-child(2){background:#ffb27d}.rng .rng-dots i:nth-child(3){background:#fbd85d}.rng .rng-dots i:nth-child(4){background:#f7a8c4}
+.rng .rng-box{position:absolute;z-index:14;right:0;top:calc(100% + 8px);width:min(680px,calc(100vw - 40px));display:grid;grid-template-columns:minmax(0,1fr) 232px;background:#fff;border:1px solid #1e1c1a}
+.rng .rng-box:not(.on){display:none}
+.rng .rng-make{padding:16px;display:grid;gap:10px;align-content:start}
+.rng .rng-side{padding:16px;border-left:1px solid #d5d0c8;display:grid;gap:10px;align-content:start}
+.rng .rng-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rng .rng-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:36px;padding:0 12px;border:1px solid #1e1c1a;border-radius:2px;background:#fff;color:#1e1c1a;font-weight:600;white-space:nowrap;text-decoration:none}.rng .rng-btn:hover{background:#f4f0e8}
+.rng .rng-buy,.rng .rng-go{background:#1e1c1a;border-color:#1e1c1a;color:#fff}.rng .rng-buy:hover,.rng .rng-go:hover{background:#3d3933}
+.rng .rng-btn select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.rng .rng-btn:focus-within{outline:2px solid #1e1c1a;outline-offset:2px}
+.rng .rng-or{border-top:1px solid #e6e1d6;padding-top:10px;color:#625d55}.rng .rng-or b{color:#1e1c1a;font-weight:600}.rng .rng-ownit{display:grid;gap:10px}.rng .rng-or button{border:0;background:none;padding:0;min-height:20px;font-weight:600;color:#1e1c1a;text-decoration:underline;text-decoration-color:#b3ad9f;text-underline-offset:3px}
+.rng #rng-first{display:grid;gap:8px}.rng #rng-first:empty{display:none}
+.rng .rng-ask{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:10px;font-weight:500}
+.rng .rng-ask input{font:inherit;font-weight:400;width:100%;height:34px;margin:0;padding:0 10px;border:1px solid #8f897e;border-radius:2px;background:#fdf9f0;color:#1e1c1a;cursor:text}.rng .rng-ask input::placeholder{color:#736d64;opacity:1}.rng .rng-ask input:focus{background:#fff}
+.rng .rng-out{display:block;border:1px solid #d5d0c8;padding:2px 12px}.rng .rng-out:empty{display:none}
+.rng .rng-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 12px;padding:5px 0;border-bottom:1px solid #e6e1d6}
+.rng .rng-name{font:15px/20px 'Courier Prime','Courier New',Courier,monospace;overflow-wrap:anywhere}.rng .rng-row small{font-size:12px;color:#625d55;white-space:nowrap}.rng .rng-row small.rng-why{grid-column:1/-1;white-space:normal;padding-bottom:2px}
+.rng .rng-copy,.rng .rng-again{border:0;background:none;padding:5px 0;text-decoration:underline;text-decoration-color:#b3ad9f;text-underline-offset:3px;font-weight:500}.rng .rng-copy{min-width:46px;text-align:right}.rng .rng-copy:hover,.rng .rng-again:hover{text-decoration-color:currentColor}
+.rng .rng-again{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:#1e1c1a}
+.rng .rng-tip{padding:7px 0}
+.rng .rng-slips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;border-bottom:1px solid #e6e1d6}.rng .rng-slip{flex:1 1 140px;padding:7px 9px;background:#fdf9f0;border:1px solid #e0d9ca;text-align:center;text-wrap:balance}
+.rng .rng-means{display:flex;flex-wrap:wrap;gap:2px 16px}.rng .rng-means b{font-weight:600}
+.rng mark{color:inherit;padding:0 2px;font-weight:600}.rng .rng-name mark{font-weight:400;padding:0}.rng .w1{background:#e5dcf2}.rng .w2{background:#f0e6cf}
+.rng .rng-side .rng-btn{padding:0 4px}.rng .rng-side strong{font-size:15px;font-weight:600}.rng .rng-side p{margin:0;color:#4a453e;text-wrap:pretty}
 .rng :focus-visible{outline:2px solid #1e1c1a;outline-offset:2px}
-#names{margin-left:auto}.rng .play:not(.on){display:none}.rng .more{margin-top:12px}
-.rng .play{position:absolute;z-index:14;right:0;top:calc(100% + 8px);width:min(590px,calc(100vw - 40px));padding:12px;background:#fff;border:1px solid #d8d3c8;border-radius:4px;box-shadow:0 6px 24px rgba(30,28,26,.16)}
-@media (min-width:1000px){#names{margin-left:0}.rng .play{right:auto;left:0}}
-@media (max-width:700px){#names{flex:1 1 100%;order:-1;margin:0 0 2px}.rng .chip{height:38px}.rng .play{position:static;width:auto;margin:8px 0 6px;box-shadow:none}
-.rng .blk{flex-wrap:wrap}.rng .blk>*,.rng .blk input{height:44px;font-size:16px}.rng .pick{flex:1 1 100%;padding-left:12px;background-position:right 12px center}.rng .blk input{flex:1 1 40%;padding:0 11px}.rng .blk .go{flex:1 1 100%}.rng .top{flex-direction:column;align-items:stretch;gap:8px}.rng .rnd{height:46px;font-size:16px}.rng .slips{flex-direction:column}.rng .slip{flex:auto;font-size:15px}.rng output{min-height:20px;font-size:16px}}
+@media (min-width:1160px){#names{margin-left:0}.rng .rng-box{right:auto;left:0}}
+@media (max-width:700px){#names{flex:1 1 100%;order:-1;margin:0 0 2px}.rng .chip{height:40px}.rng .rng-box{position:static;width:auto;margin:8px 0 6px;grid-template-columns:minmax(0,1fr)}.rng .rng-side{border-left:0;border-top:1px solid #d5d0c8}
+.rng{font-size:14px}.rng .rng-btn{height:46px;font-size:15px}.rng .rng-ask input{height:44px;font-size:16px}.rng .rng-name{font-size:16px}.rng .rng-copy,.rng .rng-again{min-height:44px}.rng .rng-row{padding:0}}
+@media (max-width:430px){.rng .rng-box input{padding:0 7px}.rng .rng-two{grid-template-columns:minmax(0,1fr)}.rng .rng-row{gap:0 10px}.rng .rng-row small i{display:none}}
 </style>
 <section class="rng" id="rng" aria-label="Registered Name Generator, a game"><form autocomplete="off">
-<button type="button" class="chip" id="rng-chip" aria-expanded="false" aria-controls="rng-play"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Registered Name Generator<svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="#1e1c1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.500l5 5 5-5"/></svg></button>
-<div class="play" id="rng-play"><div class="top"><button type="button" class="rnd" id="rng-random"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff"/><g fill="#5b3a8c"><circle cx="5" cy="5" r="1.4"/><circle cx="11" cy="5" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/><circle cx="11" cy="11" r="1.4"/></g></svg>Random</button><output id="rng-name" aria-live="polite"></output></div>
-<div class="or">Or make it yours</div><div class="blk"><span class="pick"><span aria-hidden="true">Other naming options</span><select id="rng-mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="old">Shakespearean English</option><option value="latin">Latin</option><option value="an">Adjective + noun</option><option value="vn">Verb + noun</option><option value="nv">Noun + verb</option><option value="van">Verb + adj. + noun</option><option value="par">The parents’ names</option></select></span><span id="rng-first"></span><button class="go" id="rng-go" type="submit">Name it</button></div><div class="slips" id="rng-slips" aria-live="polite" hidden></div>
-<div class="more"><p><a href="/registered-name-generator">Open the full page</a> for more questions and ideas.</p>
-<p>Names fit AQHA’s 20 characters, but may be taken. Look one up free on <a href="https://quarterhorseresource.com/home">Quarter Horse Resource</a>.</p>
-<p>Your answers stay on this page. We don’t send, share or save them. But feel free to @ mention us on social media if you come up with a name, and we’ll feature your horse in our New Registered Names section.</p></div></div>
+<button type="button" class="chip" id="rng-chip" aria-expanded="false" aria-controls="rng-play"><span class="rng-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Registered Name Generator<svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="#1e1c1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.500l5 5 5-5"/></svg></button>
+<div class="rng-box" id="rng-play"><div class="rng-make">
+<div class="rng-two" id="rng-top"><button type="button" class="rng-btn rng-buy" id="rng-random"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff"/><g fill="#1e1c1a"><circle cx="5" cy="5" r="1.4"/><circle cx="11" cy="5" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/><circle cx="11" cy="11" r="1.4"/></g></svg>Random</button><span class="rng-btn"><span aria-hidden="true">Other naming options</span><svg aria-hidden="true" width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="#1e1c1a" stroke-width="1.8"><path d="M2 4.500l5 5 5-5"/></svg><select id="rng-mode" aria-label="Other naming options"><option value="fun">Fun questions</option><option value="cookie">Fortune cookie</option><option value="old">Shakespearean English</option><option value="latin">Latin</option><option value="an">Adjective + noun</option><option value="vn">Verb + noun</option><option value="nv">Noun + verb</option><option value="van">Verb + adj. + noun</option><option value="par">The parents’ names</option></select></span></div>
+<div class="rng-or">Or make it yours: <b id="rng-kind"></b><button type="button" id="rng-back" hidden></button></div>
+<div class="rng-ownit" id="rng-own"><div id="rng-first"></div><button class="rng-btn rng-go" id="rng-go" type="submit">Name it</button></div><div class="rng-out" id="rng-name" role="status"></div></div>
+<div class="rng-side"><strong>Want custom ideas?</strong><a class="rng-btn" href="/registered-name-generator">Open the full name builder →</a>
+<p>Names fit AQHA’s 20-character limit but may be taken. Check free on <a href="https://quarterhorseresource.com/home">Quarter Horse Resource</a>.</p>
+<p>We never send or save your answers. If you register one, tag us and we may feature your horse.</p></div></div>
 </form></section>
 <script>
 {
@@ -257,44 +267,57 @@ const KNOWN = ["Allocate Your Assets", "Bodeous Legacy", "Brandys Silver Sheik",
 const $ = i => host.querySelector('#rng-' + i), sq = s => s.toLowerCase().replace(/[^a-z0-9]/g, ''), TAKEN = new Set(KNOWN.map(sq));
 const FIELD = { car: ['Your first car', 'Mustang'], fruit: ['Favorite fruit', 'Peaches'], fortune: ['Last fortune cookie', 'A pleasant surprise is waiting for you'], gran: ['Great-grandmother’s name', 'Opal'], place: ['Where you’d go tomorrow', 'Nashville'], saying: ['What you always say', 'Bless your heart'], verb: ['Verb', 'Dance'], adj: ['Adjective', 'Golden'], noun: ['Noun', 'Whiskey'], sire: ['Sire (the dad)', 'VS Code Red'], dam: ['Dam (the mom)', 'Goody Goody Gumdrops'], letters: ['Ranch letters', 'RS'] };
 const USE = { cookie: [], old: [], latin: [], fun: ['fruit', 'car', 'gran'], an: ['adj', 'noun'], vn: ['verb', 'noun'], nv: ['noun', 'verb'], van: ['verb', 'adj', 'noun'], par: ['sire', 'dam', 'letters'] };
-const SHORT = { car: 'First car', gran: 'Great-grandma' };
+const SHORT = { fruit: 'Favorite fruit', car: 'First car', gran: 'Great-grandma', sire: 'Sire (dad)', dam: 'Dam (mom)' };
 const V = {}, used = new Set(); let turns = {};
-const input = k => `<input id="rng-${k}" data-k="${k}" maxlength="${k === 'letters' ? 3 : 200}" aria-label="${FIELD[k][0]}" placeholder="${SHORT[k] || FIELD[k][0]}">`;
+const input = k => `<label class="rng-ask">${SHORT[k] || FIELD[k][0]}<input id="rng-${k}" data-k="${k}" maxlength="${k === 'letters' ? 3 : 200}" placeholder="like ${FIELD[k][1]}"></label>`;
 const shown = () => USE[$('mode').value].slice(0, 3);
 function fields() {
   $('first').innerHTML = shown().map(input).join('');
   host.querySelectorAll('[data-k]').forEach(e => { e.value = V[e.dataset.k] || ''; });
-  say(''); $('slips').hidden = true;
+  place('go'); $('name').innerHTML = ''; $('kind').textContent = $('mode').selectedOptions[0].textContent.toLowerCase().replace('shakespearean english', 'Shakespearean English').replace('latin', 'Latin');
   $('go').textContent = ({ cookie: 'Crack two cookies', old: 'Hark, a name', latin: 'Name it in Latin' })[$('mode').value] || 'Name it';
 }
 // Fortune cookies: two fortunes, with the words that made the name marked in both places.
 const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), cracked = new Set();
-const mark = (t, k) => `<mark class="w${k + 1}">${esc(t)}</mark>`, slip = s => `<span class="slip">${s.parts.map(p => p.on ? mark(p.t, s.k) : esc(p.t)).join('')}</span>`;
-const say = t => { $('name').innerHTML = t ? `<span>${esc(t)}</span>` : ''; };
-const names = l => { $('name').innerHTML = l.map(o => `<span>${o.bits ? o.bits.map(b => b.w ? mark(b.w, b.k) : esc(b)).join('') : esc(o.n)}</span>${o.why && $('mode').value === 'latin' ? `<small>${esc(o.why)}</small>` : ''}`.replace(/^(.*<small>.*)$/, '<div>$1</div>')).join(''); };
+const mark = (t, k) => `<mark class="w${k + 1}">${esc(t)}</mark>`, slip = s => `<span class="rng-slip">${s.parts.map(p => p.on ? mark(p.t, s.k) : esc(p.t)).join('')}</span>`;
+const say = t => { place('go'); $('name').innerHTML = `<div class="rng-tip">${esc(t)}</div>`; };
+// The names open right under the button that made them.
+// Random's names take the place of the questions, so the box stays one size. The link brings the questions back.
+const place = by => { const r = by === 'random'; if (r) $('top').after($('name')); else $('own').after($('name')); $('own').hidden = $('kind').hidden = r; $('back').hidden = !r; $('back').textContent = $('kind').textContent; };
+const names = (l, by, extra = '') => { place(by); const again = by === 'random' ? 'Spin again' : ({ cookie: 'Crack two more', old: 'Hark, another', latin: 'More Latin' })[$('mode').value] || 'Spin again';
+  $('name').innerHTML = extra + l.map(o => `<div class="rng-row"><span class="rng-name">${o.bits ? o.bits.map(b => b.w ? mark(b.w, b.k) : esc(b)).join('') : esc(o.n)}</span><small>${o.n.length} of 20<i style="font-style:normal"> characters</i></small><button type="button" class="rng-copy" data-copy="${esc(o.n)}" aria-label="Copy ${esc(o.n)}">Copy</button>${o.why && by !== 'random' && $('mode').value === 'latin' ? `<small class="rng-why">${esc(o.why)}</small>` : ''}</div>`).join('')
+    + `<button type="button" class="rng-again" data-again="${by}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 8a5.500 5.500 0 1 1-1.700-4M13.500 1.500v3h-3"/></svg>${again}</button>`; };
 function cookie() {
   let c; do { c = crack(cracked); c.opts = c.opts.filter(o => !TAKEN.has(sq(o.n))); } while (c.opts.length < 2);
-  names(c.opts); $('slips').innerHTML = c.slips.map(slip).join(''); $('slips').hidden = false;
+  names(c.opts, 'go', `<div class="rng-slips">${c.slips.map(slip).join('')}</div>`);
 }
 // Two or three names, made from the visitor's own answers, only when they ask for it.
 function go() {
   if ($('mode').value === 'cookie') return cookie();
-  if ($('mode').value === 'latin') return names(latinNames(cracked).opts);
-  if ($('mode').value === 'old') { const r = oldeNames(cracked); names(r.opts); $('slips').innerHTML = `<div class="means">${r.words.map(([w, m]) => `<span><b>${esc(w)}</b> ${esc(m)}</span>`).join('')}</div>`; $('slips').hidden = false; return; }
+  if ($('mode').value === 'latin') return names(latinNames(cracked).opts, 'go');
+  if ($('mode').value === 'old') { const r = oldeNames(cracked); names(r.opts, 'go', `<div class="rng-slips rng-means">${r.words.map(([w, m]) => `<span><b>${esc(w)}</b> ${esc(m)}</span>`).join('')}</div>`); return; }
   const m = $('mode').value, keys = shown(), a = Object.fromEntries(keys.map(k => [k, V[k] || '']));
-  if (keys.length && !keys.some(k => a[k].trim())) { say('Fill in a box, or press Random'); $('first').querySelector('input').focus(); return; }
+  if (keys.length && !keys.some(k => a[k].trim())) { say('Fill in a box above, or press Random.'); $('first').querySelector('input').focus(); return; }
   const list = mixNames(m, a).list.filter(x => x.g !== 'plain' && !TAKEN.has(sq(x.n)));
-  if (!list.length) return say('Try another word');
+  if (!list.length) return say('Try another word.');
   const few = list.filter(x => !/^solo/.test(x.g)).length < 6;
   let left = list.filter(x => !used.has(x.n) || few && !/^solo/.test(x.g)); if (left.length < 8) { used.clear(); left = list; }
-  const got = three(left, turns); got.forEach(x => used.add(x.n)); names(got);
+  const got = three(left, turns); got.forEach(x => used.add(x.n)); names(got, 'go');
 }
 const root = host.querySelector('#rng');
 root.addEventListener('input', e => { if (e.target.dataset.k) { V[e.target.dataset.k] = e.target.value; used.clear(); turns = {}; } });
 root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); go(); });
 $('mode').addEventListener('change', () => { used.clear(); turns = {}; fields(); });
 const rolled = new Set();
-$('random').onclick = () => { names(randomThree(rolled).filter(o => !TAKEN.has(sq(o.n)))); $('slips').hidden = true; };
+const spin = () => names(randomThree(rolled).filter(o => !TAKEN.has(sq(o.n))), 'random');
+$('random').onclick = spin;
+$('back').onclick = e => { e.stopPropagation(); place('go'); $('name').innerHTML = ''; ($('first').querySelector('input') || $('go')).focus(); };
+$('name').addEventListener('click', async e => {
+  e.stopPropagation(); // the button pressed is about to be replaced, so the page would think this was a click outside
+  const a = e.target.closest('[data-again]'), c = e.target.closest('[data-copy]');
+  if (a) { if (a.dataset.again === 'random') spin(); else go(); const n = $('name').querySelector('[data-again]'); if (n) n.focus({ preventScroll: true }); }
+  if (c) { let ok = true; try { await navigator.clipboard.writeText(c.dataset.copy); } catch { ok = false; const g = getSelection(), t = document.createRange(); t.selectNodeContents(c.parentNode.querySelector('.rng-name')); g.removeAllRanges(); g.addRange(t); } c.textContent = ok ? 'Copied' : 'Selected'; setTimeout(() => { c.textContent = 'Copy'; }, 1800); }
+});
 // A small button opens the game.
 const open = on => { $('play').classList.toggle('on', on); $('chip').setAttribute('aria-expanded', on); };
 $('chip').onclick = () => open(!$('play').classList.contains('on'));
