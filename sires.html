@@ -1267,38 +1267,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <div style="margin-top: 10px; font-size: 15px"><a href="{{ siresPage.href }}" onClick="{{ siresPage.go }}" style="display: inline-block; padding: 10px 0">See the sires →</a></div>
 </section>
 </div>
-<section id="q-about" class="qsec" aria-labelledby="q-about-title">
-<div class="kick">About Quarterish</div><h2 id="q-about-title" class="qh2" style="margin-bottom: 8px">What is Quarterish?</h2>
-<div class="wstory">
-<p>Dear reader,</p>
-<p>As a military brat, I spent formative years at a ranch near Nellis Air Force Base in Las Vegas, Nevada, cleaning stalls in exchange for riding privileges. My love of horses never went away.</p>
-<p>But between a full-time job and life’s demands, it’s easy to miss key stories. So I built Quarterish, a news aggregator for the Quarter Horse industry. Each story gets a short summary and a link directly to the source. No one can pay to get on the page.</p>
-<p>There are wonderful stories being told every day that may never reach beyond the people who already know where to look. I’d like to help more people find them, and find your content.</p>
-<p style="break-after:avoid">With deep appreciation,</p>
-<p style="margin:2px 0 4px;break-after:avoid"><img src="./signature.png" alt="" width="170" height="85" style="display:block"></p>
-<p style="line-height:1.4;break-after:avoid">Kate<br><span style="color:#62564A">Founder, Quarterish</span></p>
-<div class="qmail wmail"><p class="wlab">Get the newsletter</p><div class="qmdo">
-<div id="bee2"></div>
-<sc-if value="{{ mail.asking }}" hint-placeholder-val="{{ true }}"><form noValidate onSubmit="{{ mail.send }}">
-<label for="q-mail2">Your email</label>
-<div class="qmrow"><input id="q-mail2" type="email" placeholder="Your email" autocomplete="email" maxlength="120" value="{{ mail.value }}" onChange="{{ mail.set }}" aria-invalid="{{ mail.bad }}"><button type="submit" aria-disabled="{{ mail.busy }}">{{ mail.word }}</button></div>
-<sc-if value="{{ mail.bad }}" hint-placeholder-val="{{ false }}"><p role="alert" class="qmerr">That doesn’t look like an email address. Please check it.</p></sc-if>
-<sc-if value="{{ mail.failed }}" hint-placeholder-val="{{ false }}"><p role="alert" class="qmerr">That didn’t go through. Please try again in a minute.</p></sc-if>
-</form></sc-if>
-<sc-if value="{{ mail.done }}" hint-placeholder-val="{{ false }}"><p role="status" class="qmok"><b>You’re on the list.</b></p></sc-if>
-</div></div>
-</div>
-<details id="q-allowed" class="qask"><summary>See other news aggregators</summary>
-<div class="qabout">
-<div><ul>
-<li><a href="https://news.google.com/" target="_blank" rel="noopener">Google News ↗</a> <span style="color: #6B645A">top stories from everywhere</span></li>
-<li><a href="https://www.techmeme.com/" target="_blank" rel="noopener">Techmeme ↗</a> <span style="color: #6B645A">technology, since 2005</span></li>
-<li><a href="https://www.memeorandum.com/" target="_blank" rel="noopener">Memeorandum ↗</a> <span style="color: #6B645A">politics</span></li>
-<li><a href="https://ground.news/" target="_blank" rel="noopener">Ground News ↗</a> <span style="color: #6B645A">how different outlets cover one story</span></li>
-<li><a href="https://flipboard.com/" target="_blank" rel="noopener">Flipboard ↗</a> <span style="color: #6B645A">stories sorted by what you love</span></li>
-</ul></div>
-</div></details>
-</section>
+
 </main>
 </sc-if>
 
