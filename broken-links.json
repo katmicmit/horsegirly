@@ -1,14 +1,11 @@
 {
-  "broken": [
-    "https://supersires.org/stallion-service-sale/",
-    "https://supersires.org/foals/rs-wanted-n-dallas/"
-  ],
+  "broken": [],
   "unsafe": [],
   "down": {
-    "https://supersires.org/stallion-service-sale/": 2,
+    "https://supersires.org/stallion-service-sale/": 1,
     "https://supersires.org/stallion/outlaw-enterprise/": 1,
     "https://www.suncircuit.com/": 1,
-    "https://supersires.org/foals/rs-wanted-n-dallas/": 2
+    "https://supersires.org/foals/rs-wanted-n-dallas/": 1
   },
   "safety": {
     "on": "2027-01-01",
