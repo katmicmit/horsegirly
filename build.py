@@ -49,6 +49,16 @@ PAGES = [
      "league and ranch news, with a link to every source"),
 ]
 
+# Quarterish's category pages. Their stories and menu come from CATS in the design file; a new page needs a line here too.
+CATS = [
+    ('shows', 'Quarter Horse Show News: Reining, Cutting and Barrels | Quarterish', "Quarter horse show results: reining, cutting, barrel racing, rodeo, halter and the AQHA World Show, in short summaries with a link to every source."),
+    ('racing', 'Quarter Horse Racing News: Futurities and Champions | Quarterish', "Quarter horse racing news: futurity winners, AQHA champions, leading racing sires and the Triple Crown's move to Texas, with a link to every source."),
+    ('breeding', 'Quarter Horse Breeding and Sales News: Sires and Prices | Quarterish', "Quarter horse breeding and sales news: top prices, leading sires and AQHA breeding rules, in short summaries with a link to every source."),
+] if SPLIT else []
+# Only on Quarterish: its menu, and "(What's an aggregator?)", which shows through a visitor's first day and then stays away in that browser (Kate, January 1, 2027).
+MENU = '\n<script id="q-menu">' + open('quarterish-pages/menu.js', encoding='utf8').read() + """
+try{var k='q-first-visit',d=new Date().toDateString(),f=localStorage.getItem(k);if(!f)localStorage.setItem(k,d);else if(f!==d)document.documentElement.setAttribute('data-back','')}catch(e){}</script>"""
+
 # Katie's horses for the search box on both sites: registered name, barn name, facts, address. Foals in the list by year join when the main list doesn't have them.
 def katies(base):
     say, rows, seen = (lambda t: html.unescape(re.sub(r'<[^>]+>', '', t)).strip()), [], set()
@@ -69,8 +79,10 @@ def swap(pattern, new):
     s, n = re.subn(pattern, lambda m: new, s, count=1)
     assert n == 1, pattern
 
-for name, file, path, short, about in PAGES:
+for name, file, path, short, about in PAGES + [('quarterish', c + '.html', c, t, a) for c, t, a in CATS]:
     s = source
+    cat = path if path in [c[0] for c in CATS] else ''
+    title = short if cat else titles[name]
     own = SPLIT and name == 'quarterish'  # Quarterish on its own website
     if SPLIT and not own:  # Quarterish's signed About section stays out of HorseGirly's code
         s, n = re.subn(r'<section id="q-about".*?</section>', '', s, flags=re.S)
@@ -79,10 +91,14 @@ for name, file, path, short, about in PAGES:
     v = '?v=5' if own else ''
     home, brand = (NEWS, 'Quarterish') if own else (SITE, 'HorseGirly')
     if own:
-        file, path = SPLIT + '/index.html', ''
+        file, path = SPLIT + '/' + (file if cat else 'index.html'), cat
         s = s.replace('src="./banner.jpg"', 'src="data:,"')  # HorseGirly's banner never shows there
-    swap(r'<html lang="en">', f'<html lang="en" data-page="{name}"' + (f' data-other="{SITE if own else NEWS}"' if SPLIT else '') + '>')
-    swap(r'<title>.*?</title>', f'<title>{titles[name]}</title>')
+    if own:  # Plain white pages, and the menu's letters in every weight between 400 and 600
+        s = re.sub(r'#(FDFCFA|FAF8F5)\b', '#FFFFFF', s).replace('Libre+Franklin:wght@400;500;600', 'Libre+Franklin:wght@400..600')
+    else:
+        swap(r'(?s)<style data-look="quarterish">.*?</style>\n', '')
+    swap(r'<html lang="en">', f'<html lang="en" data-page="{name}"' + (f' data-cat="{cat}"' if cat else '') + (f' data-other="{SITE if own else NEWS}"' if SPLIT else '') + '>')
+    swap(r'<title>.*?</title>', f'<title>{title}</title>')
     swap(r'<meta name="description"[^>]*>', '\n'.join([
         f'<meta name="description" content="{about}">',
         f'<link rel="canonical" href="{home}{path}">',
@@ -106,12 +122,12 @@ for name, file, path, short, about in PAGES:
             {'@type': 'WebSite', '@id': home + '#site', 'name': brand, 'alternateName': 'Quarterish News' if own else 'HorseGirly Foal Watch',
              'url': home, 'description': about if own else PAGES[0][4], 'publisher': {'@id': home + '#org'}},
             {'@type': 'Organization', '@id': home + '#org', 'name': brand, 'url': home, 'logo': home + 'apple-touch-icon.png'},
-            {'@type': 'CollectionPage', '@id': home + path + '#page', 'name': titles[name], 'url': home + path, 'description': about,
+            {'@type': 'CollectionPage', '@id': home + path + '#page', 'name': title, 'url': home + path, 'description': about,
              'isPartOf': {'@id': home + '#site'}, 'dateModified': datetime.date.today().isoformat()}]}) + '</script>',
     ]))
     tag = '<script src="./support.js"></script>'
     # Without this line the page fetches itself a second time. Right after an update that second copy can be newer than the first, and their styles mix.
-    swap(re.escape(tag), '<script>window.__resources={}</script>\n' + tag + '\n<script src="./links.js" defer></script>' + (BEEHIIV + NEW_YEAR if own else '\n<script src="./names.js" defer></script>' + (BEEHIIV + NEW_YEAR_HG if name == 'home' else '')))
+    swap(re.escape(tag), '<script>window.__resources={}</script>\n' + tag + '\n<script src="./links.js" defer></script>' + (MENU if cat else MENU + BEEHIIV + NEW_YEAR if own else '\n<script src="./names.js" defer></script>' + (BEEHIIV + NEW_YEAR_HG if name == 'home' else '')))
     # The page's own styles, so the plain copy looks right before the page starts.
     helmet = re.search(r'<helmet>(.*?)</helmet>', s, re.S)[1].strip()
     swap(r'</head>', helmet + '\n<style>x-dc{display:none}</style>\n' + GOOGLE_APP + '\n</head>')
@@ -185,4 +201,4 @@ def sitemap(folder, urls):
         + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 sitemap('', [SITE + p[2] for p in PAGES if not (SPLIT and p[0] == 'quarterish')] + [SITE + 'registered-name-generator', SITE + 'katie-van-slyke-horses'])
 if SPLIT:
-    sitemap(SPLIT + '/', [NEWS] + sorted(NEWS + f[:-10] for f in os.listdir('quarterish-pages') if f.endswith('.body.html')))  # extra pages: run quarterish-pages/build_page.py after prerender.cjs
+    sitemap(SPLIT + '/', [NEWS] + [NEWS + c[0] for c in CATS] + sorted(NEWS + f[:-10] for f in os.listdir('quarterish-pages') if f.endswith('.body.html')))  # extra pages: run quarterish-pages/build_page.py after prerender.cjs

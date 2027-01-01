@@ -11,14 +11,18 @@ head = index[:index.index('</head>')]
 plain = index[index.index('<div id="plain">'):index.index('<script>new MutationObserver')]
 top = plain[plain.index('<header>'):plain.index('<main ')]
 foot = plain[plain.index('<svg class="hill"'):plain.index('</footer>') + 9]
-# Search, the wide-page switch and the note form only work on the homepage.
-top = re.sub(r'<button type="button" id="menu-search".*?</button>', '', top, flags=re.S)
+# Search opens on the front page. The wide-page switch and the note form only work there.
+top, n = re.subn(r'<button type="button" id="menu-search"[^>]*>(.*?)</button>', r'<a href="#search" class="mseek" style="text-decoration:none">\1</a>', top, flags=re.S)
+assert n == 1
+if path == '2027-show-dates':
+    top = re.sub(r'(data-m="cal">.*?aria-current=)"false"', r'\1"page"', top, count=1, flags=re.S)
 foot = re.sub(r'<div class="fside">.*?</div>', '', foot, flags=re.S)
 top = re.sub(r'<h1 class="tagline"(.*?)</h1>', r'<span class="tagline"\1</span>', top, flags=re.S)
 base = SITE if draft else './'
 fix = lambda h: h.replace('href="#', f'href="{base}#').replace('href="./"', f'href="{base}"')
-styles = '\n'.join(re.findall(r'<style>.*?</style>', head, re.S))
+styles = '\n'.join(re.findall(r'<style[^>]*>.*?</style>', head, re.S))
 fonts = re.search(r'<link rel="stylesheet" href="https://fonts[^>]*>', head)[0]
+menu = re.search(r'<script id="q-menu">.*?</script>', head, re.S)[0]
 gsa = re.search(r"<script>if\(navigator\.userAgent.*?</script>", head)[0]
 data = json.dumps({'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebPage', '@id': SITE + path, 'url': SITE + path, 'name': title.split(' | ')[0], 'description': about, 'isPartOf': {'@id': SITE + '#site'}, 'publisher': {'@id': SITE + '#org'}, 'dateModified': datetime.date.today().isoformat()},
@@ -46,6 +50,7 @@ html = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {fonts}
 {styles}
+{menu}
 </head><body>
 {strip}<div class="qpage" style="font-family:'Libre Franklin',system-ui,sans-serif;color:#1E1C1A;font-size:16px;line-height:1.5">
 {fix(top)}{body if not draft else fix(body)}{fix(foot)}
