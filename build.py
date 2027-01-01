@@ -31,8 +31,10 @@ BEEHIIV = """
 </script>"""
 # The Google app on iPhone and iPad draws its address bar over the top of the page and doesn't tell the page. Only there, leave room for it.
 GOOGLE_APP = "<script>if(navigator.userAgent.indexOf('GSA/')>-1&&navigator.userAgent.indexOf('Android')<0)document.documentElement.setAttribute('data-gsa','')</script>\n<style>html[data-gsa] body{padding-top:64px}html[data-gsa]{scroll-padding-top:124px}</style>"
-# The New Year greeting on Quarterish (December 2026). Delete names/newyear.js to drop it.
+# The New Year stars and greeting on both homepages (December 2026). Delete names/newyear.js to drop them.
 NEW_YEAR = '\n<script>' + open('names/newyear.js', encoding='utf8').read() + '</script>' if os.path.exists('names/newyear.js') else ''
+# HorseGirly's stars use its own rose and peach in place of Quarterish's blues.
+NEW_YEAR_HG = NEW_YEAR.replace("'#2F5661'", "'#A04E55'").replace("'#8FB3BA'", "'#E3A38C'")
 PAGES = [
     ('home', 'index.html', '', 'Foal Watch 2027 | HorseGirly',
      "A fan-made watchlist of quarter horse foals due in 2027: parents, due dates and arrivals from Running Springs "
@@ -93,7 +95,7 @@ for name, file, path, short, about in PAGES:
     ]))
     tag = '<script src="./support.js"></script>'
     # Without this line the page fetches itself a second time. Right after an update that second copy can be newer than the first, and their styles mix.
-    swap(re.escape(tag), '<script>window.__resources={}</script>\n' + tag + '\n<script src="./links.js" defer></script>' + (BEEHIIV + NEW_YEAR if own else '\n<script src="./names.js" defer></script>' + (BEEHIIV if name == 'home' else '')))
+    swap(re.escape(tag), '<script>window.__resources={}</script>\n' + tag + '\n<script src="./links.js" defer></script>' + (BEEHIIV + NEW_YEAR if own else '\n<script src="./names.js" defer></script>' + (BEEHIIV + NEW_YEAR_HG if name == 'home' else '')))
     # The page's own styles, so the plain copy looks right before the page starts.
     helmet = re.search(r'<helmet>(.*?)</helmet>', s, re.S)[1].strip()
     swap(r'</head>', helmet + '\n<style>x-dc{display:none}</style>\n' + GOOGLE_APP + '\n</head>')
