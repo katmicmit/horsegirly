@@ -581,15 +581,15 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 <div class="menurow"><div class="strip">
 <sc-for list="{{ q.menu }}" as="m" hint-placeholder-count="7"><div class="mi" data-m="{{ m.id }}"><a href="{{ m.href }}" class="mname" aria-current="{{ m.now }}">{{ m.name }}</a><button type="button" class="mchev" aria-expanded="false" aria-controls="{{ m.panel }}" aria-label="{{ m.label }}"><svg class="chev" aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#6B645A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.500l5 5 5-5"></path></svg></button></div></sc-for>
 </div>
-<button type="button" id="menu-search" class="mseek" onClick="{{ seek.toggle }}" aria-expanded="{{ seek.inMenu }}" aria-controls="search-panel"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.750"></circle><path d="M10.500 10.500l4 4"></path></svg>Search</button>
+<button type="button" id="menu-search" class="mseek" onClick="{{ seek.toggle }}" aria-expanded="{{ seek.inMenu }}" aria-controls="search-panel"><span class="sopen"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.750"></circle><path d="M10.500 10.500l4 4"></path></svg>Search</span><span class="sshut">Close<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"></path></svg></span></button>
 </div>
 <sc-if value="{{ seek.inMenu }}" hint-placeholder-val="{{ false }}"><div id="search-panel" class="spanel" onKeyDown="{{ seek.key }}">
 <form class="seekin" role="search" onSubmit="{{ seek.submit }}"><button type="submit" aria-label="Search" title="Search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1E1C1A" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.750"></circle><path d="M10.500 10.500l4 4"></path></svg></button><input type="search" id="seek" value="{{ seek.q }}" onChange="{{ seek.type }}" aria-label="Search horses, ranches and news" placeholder="Search horses or news" autocomplete="off" enterkeyhint="search"></form>
 <sc-if value="{{ seek.some }}" hint-placeholder-val="{{ false }}"><div id="hits" class="hits">
-<div role="status" style="padding: 0 18px 6px; font-size: 14px; color: #6B645A">{{ seek.say }}</div>
+<div role="status" class="hsay">{{ seek.say }}</div>
 <sc-for list="{{ seek.groups }}" as="g" hint-placeholder-count="2">
-<div style="border-top: 1px solid #E6E1D6; padding: 8px 0 6px"><div class="kick" style="padding: 0 18px">{{ g.title }}</div>
-<sc-for list="{{ g.items }}" as="h" hint-placeholder-count="3"><button type="button" class="hit" onClick="{{ h.go }}"><span style="display: block; font-size: 15px; font-weight: 500">{{ h.title }}</span><span style="display: block; font-size: 14px; color: #6B645A">{{ h.sub }}</span></button></sc-for>
+<div class="hgroup"><div class="kick">{{ g.title }}</div>
+<sc-for list="{{ g.items }}" as="h" hint-placeholder-count="3"><button type="button" class="hit" onClick="{{ h.go }}"><span class="hname">{{ h.title }}</span><span class="hsub">{{ h.sub }}</span></button></sc-for>
 </div>
 </sc-for>
 </div></sc-if>
