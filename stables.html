@@ -254,7 +254,6 @@ html[data-wide] .qpage .qwnum{display:none}
 html[data-wide] .qpage .qstory p{max-width:68ch}
 html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}html[data-wide] #q-ranches>.kick,html[data-wide] #q-ranches>.qh2{grid-column:1/-1}}
 @media (prefers-reduced-motion: reduce){.fold,.chev{transition:none}}
-.qpage .qolder{margin:22px 0 0;font-size:14px}.qpage .qolder a{color:#1E1C1A;text-decoration:none}.qpage .qolder b{font-family:Newsreader,Georgia,serif;font-size:17px;font-weight:600;color:#2F5661}.qpage .qolder a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 /* NEW YEAR BORDER: decoration for The Big Reads of 2026. off.py takes it off, with its lines in the page. */
 #q-2026{position:relative;margin:28px 0 40px;padding:28px 14px 24px}.nystars{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);pointer-events:none}
 .nydrink{position:absolute;right:44px;bottom:0;transform:translateY(50%);box-sizing:border-box;height:32px;padding:0 12px 1px 10px;display:flex;align-items:center;gap:7px;border:1.5px solid #D9A531;border-radius:4px;background:#FDFCFA;color:#1E1C1A;font:600 13px/1 "Libre Franklin",system-ui,sans-serif;white-space:nowrap;cursor:pointer}.nydrink:hover{border-color:#2F5661}.nydrink svg{flex:none}.nydrink>span:not(.nysay){display:none}.nydrink .nysay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nydrink rect{fill:#E3B23C;transform-origin:50% 11px;transform:scaleY(.4);transition:transform .3s}html[data-drink="0"] .nyd0,html:not([data-drink]) .nyd1,html[data-drink="1"] .nyd1,html[data-drink="2"] .nyd2,html[data-drink="3"] .nyd3{display:block !important}html[data-drink="0"] .nydrink rect{transform:scaleY(0)}html[data-drink="2"] .nydrink rect{transform:scaleY(.7)}html[data-drink="3"] .nydrink rect{transform:none}@media (pointer:coarse){.nydrink{height:38px;font-size:14px}}@media (max-width:640px){.nydrink{right:50%;transform:translate(50%,50%)}}
@@ -500,7 +499,6 @@ html[data-wide] .qpage .qwnum{display:none}
 html[data-wide] .qpage .qstory p{max-width:68ch}
 html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}html[data-wide] #q-ranches>.kick,html[data-wide] #q-ranches>.qh2{grid-column:1/-1}}
 @media (prefers-reduced-motion: reduce){.fold,.chev{transition:none}}
-.qpage .qolder{margin:22px 0 0;font-size:14px}.qpage .qolder a{color:#1E1C1A;text-decoration:none}.qpage .qolder b{font-family:Newsreader,Georgia,serif;font-size:17px;font-weight:600;color:#2F5661}.qpage .qolder a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 /* NEW YEAR BORDER: decoration for The Big Reads of 2026. off.py takes it off, with its lines in the page. */
 #q-2026{position:relative;margin:28px 0 40px;padding:28px 14px 24px}.nystars{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);pointer-events:none}
 .nydrink{position:absolute;right:44px;bottom:0;transform:translateY(50%);box-sizing:border-box;height:32px;padding:0 12px 1px 10px;display:flex;align-items:center;gap:7px;border:1.5px solid #D9A531;border-radius:4px;background:#FDFCFA;color:#1E1C1A;font:600 13px/1 "Libre Franklin",system-ui,sans-serif;white-space:nowrap;cursor:pointer}.nydrink:hover{border-color:#2F5661}.nydrink svg{flex:none}.nydrink>span:not(.nysay){display:none}.nydrink .nysay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nydrink rect{fill:#E3B23C;transform-origin:50% 11px;transform:scaleY(.4);transition:transform .3s}html[data-drink="0"] .nyd0,html:not([data-drink]) .nyd1,html[data-drink="1"] .nyd1,html[data-drink="2"] .nyd2,html[data-drink="3"] .nyd3{display:block !important}html[data-drink="0"] .nydrink rect{transform:scaleY(0)}html[data-drink="2"] .nydrink rect{transform:scaleY(.7)}html[data-drink="3"] .nydrink rect{transform:none}@media (pointer:coarse){.nydrink{height:38px;font-size:14px}}@media (max-width:640px){.nydrink{right:50%;transform:translate(50%,50%)}}
@@ -1182,7 +1180,6 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </div>
 </section>
 
-<p class="qolder"><a href="./news-of-2026">Older stories: <b>Hoofprints, the news of 2026</b> →</a></p>
 <div class="qsec qpair">
 <section id="q-numbers" aria-labelledby="q-numbers-title">
 <h2 id="q-numbers-title" class="kick" style="margin-bottom: 10px">By the numbers</h2>
@@ -1289,7 +1286,7 @@ html[data-wide] .qpage #q-ranches{display:grid;grid-template-columns:repeat(2,mi
 </sc-if>
 <sc-if value="{{ onNews }}" hint-placeholder-val="{{ false }}">
 <nav class="smap" aria-label="All sections">
-<div><h2>Read the news</h2><ul><li><a href="#q-2026">The Big Reads of 2026</a></li><li><a href="#q-top">Top stories</a></li><li><a href="https://quarterish.com/2026-ncha-futurity-results">2026 NCHA Futurity results</a></li><sc-if value="{{ q.anyWorld }}" hint-placeholder-val="{{ true }}"><li><a href="#q-world">Around the world</a></li></sc-if><li><a href="#q-beyond">Beyond the quarter horse</a></li><li><a href="#q-ranches">From the ranches</a></li><li><a href="./news-of-2026">The news of 2026</a></li></ul></div>
+<div><h2>Read the news</h2><ul><li><a href="#q-2026">The Big Reads of 2026</a></li><li><a href="#q-top">Top stories</a></li><li><a href="https://quarterish.com/2026-ncha-futurity-results">2026 NCHA Futurity results</a></li><sc-if value="{{ q.anyWorld }}" hint-placeholder-val="{{ true }}"><li><a href="#q-world">Around the world</a></li></sc-if><li><a href="#q-beyond">Beyond the quarter horse</a></li><li><a href="#q-ranches">From the ranches</a></li></ul></div>
 <div><h2>On HorseGirly</h2><ul><li><a href="https://horsegirly.com/#board">Foals due in 2027</a></li><li><a href="https://horsegirly.com/stables">Fantasy stable</a></li><li><a href="https://horsegirly.com/sires">Studs and sires</a></li><li><a href="https://horsegirly.com/registered-name-generator">Registered name generator</a></li><li><a href="https://horsegirly.com/katie-van-slyke-horses">Katie’s horses by registered name</a></li></ul></div>
 <div><h2>More from Quarterish</h2><ul><li><a href="#q-about">About</a></li><li><a href="#q-numbers">By the numbers</a></li><li><a href="#q-newsletter">Get our newsletter</a></li><li><a href="#share" onClick="{{ shareOpenUp }}">Contact</a></li><li><a href="#share" onClick="{{ shareFix }}">Breeders: correct a listing</a></li></ul></div>
 </nav>
@@ -1544,8 +1541,8 @@ const UPDATES = [
 { site: true, on: '2026-12-25', text: 'Added to Foal Watch, with 12 foals due in May and June.', src: HQH },
 { site: true, on: '2026-12-25', text: 'Added to Foal Watch, with 3 foals due from February to April.', src: VC },
 { on: '2026-12-23', text: 'Sophie (Ima Riding Solo) is carrying her own foal by VS Code Red (Waylon), due April 19.', src: VID_DEC },
-{ past: true, on: '2026-11-18', text: 'Four foals by MT One Shotta Header (Buckshot) are coming in 2027. The ranch keeps a free waiting list, and a $500 deposit is due only after the foal is born.', src: { ...HQH, url: HQH_NEWS, linkText: 'Read the ranch news', linkWord: 'Read the ranch news' } },
-{ past: true, on: '2026-10-18', text: 'Katie won Level 1 Amateur Western Riding at the Quarter Horse Congress on Nothin Compares.', src: { ...KATIE, url: 'https://gohorseshow.com/2026/10/2026-all-american-quarter-horse-congress-daily-video-recaps-day-12/', linkWord: 'Read the recap', linkText: 'Read the recap' } }
+{ on: '2026-11-18', text: 'Four foals by MT One Shotta Header (Buckshot) are coming in 2027. The ranch keeps a free waiting list, and a $500 deposit is due only after the foal is born.', src: { ...HQH, url: HQH_NEWS, linkText: 'Read the ranch news', linkWord: 'Read the ranch news' } },
+{ on: '2026-10-18', text: 'Katie won Level 1 Amateur Western Riding at the Quarter Horse Congress on Nothin Compares.', src: { ...KATIE, url: 'https://gohorseshow.com/2026/10/2026-all-american-quarter-horse-congress-daily-video-recaps-day-12/', linkWord: 'Read the recap', linkText: 'Read the recap' } }
 ];
 
 // Stallion news that isn't about a foal on the list. Newest first. Only say what a public source backs up.
@@ -1589,7 +1586,7 @@ const TALK_KINDS = ['More', 'Blogs and newsletters', 'TikTok', 'Instagram', 'You
 // Comments on the horse protection rule close at the end of December 31, 2026. After that the story changes its own wording.
 const RULE_OPEN = new Date() < new Date('2027-01-01T04:59:00Z');
 const TALK = [
-{ past: true, name: 'Denver', when: 'Show stallion · Nov 2026', head: 'Denver Goes From Show Prospect to AQHA World Show Winner', text: 'Katie Van Slyke bought the red roan, registered as First Thingz First, in 2024. She showed him to a World Show win in November 2026.', links: [
+{ name: 'Denver', when: 'Show stallion · Nov 2026', head: 'Denver Goes From Show Prospect to AQHA World Show Winner', text: 'Katie Van Slyke bought the red roan, registered as First Thingz First, in 2024. She showed him to a World Show win in November 2026.', links: [
 ['GoHorseShow, 2026', 'https://gohorseshow.com/2026/11/2026-aqha-world-championship-show-daily-video-recaps-day-16/', 'His World Show wins'],
 ['InStride Edition', 'https://instrideedition.com/first-thingz-first-with-his-show-career-well-underway-2021-stallion-moves-to-the-breeding-shed/', 'His show record and breeding career'],
 ['GoHorseShow, 2024', 'https://gohorseshow.com/2024/05/katie-van-slyke-purchases-royally-bred-stallion-prospect-first-thingz-first/', 'The day Katie bought him']], horse: 'First Thingz First' },
@@ -1634,7 +1631,7 @@ const TALK = [
 ['StallioneSearch', 'https://www.stallionesearch.com/racing-news/luxury-sin-tacha-leads-dulce-sin-tacha-exacta-in-los-alamitos-two-million-futurity', 'How the race was won'],
 ['Paulick Report, on Yahoo Sports', 'https://sports.yahoo.com/horse-racing/articles/winning-rider-three-other-jockeys-201321403.html', 'The fines and suspensions'],
 ['StallioneSearch, Dec 23', 'https://www.stallionesearch.com/headline-news/four-jockeys-sanctioned-following-los-alamitos-two-million-futurity', 'The whip rule']] },
-{ past: true, added: '2026-12-29', name: 'Cowboys Flying', when: 'Racing · Nov 2026', head: 'Cowboys Flying Finishes the Year Undefeated', text: 'The 2-year-old gelding won all eight of his races, including the $3 million All American Futurity. He earned $2,513,793, which AQHA calls a single-season record. He cost $53,000 as a yearling.', links: [
+{ added: '2026-12-29', name: 'Cowboys Flying', when: 'Racing · Nov 2026', head: 'Cowboys Flying Finishes the Year Undefeated', text: 'The 2-year-old gelding won all eight of his races, including the $3 million All American Futurity. He earned $2,513,793, which AQHA calls a single-season record. He cost $53,000 as a yearling.', links: [
 ['AQHA', 'https://www.aqha.com/widget/-/texas-classic-futurity', 'The record and his last win'],
 ['StallioneSearch, November', 'https://www.stallionesearch.com/racing-news/cowboys-flying-remains-undefeated-with-dramatic-usd1-million-texas-classic-futurity-g1-victory', 'The Texas Classic Futurity'],
 ['StallioneSearch, All American', 'https://www.stallionesearch.com/racing-news/cowboys-flying-stays-perfect-with-usd3-million-all-american-futurity-g1-victory', 'The $3 million race']] },
@@ -1647,7 +1644,7 @@ const TALK = [
 { added: '2026-12-29', name: 'Buyer beware', when: 'Online sales · Dec 2026', head: 'Texas Cattle Group Warns of a Fake Horse Sale Website', text: 'The Texas & Southwestern Cattle Raisers Association says valleyhorseranch.com, promoted in an ad, offers horses that don’t exist. Buyers wire money, then get asked for more to cover insurance. Past victims lost about $5,000 each on average. Its advice: check the seller and ranch yourself before you pay.', links: [
 ['Cattle Raisers Association', 'https://tscra.org/tscra-warns-of-fraudulent-online-horse-sale-websites/', 'The December 9 warning and the red flags'],
 ['AGDAILY, on Yahoo News', 'https://www.yahoo.com/news/us/articles/authorities-warn-horse-sale-scam-160854086.html', 'How the horse photos were traced']] },
-{ past: true, added: '2026-12-27', name: 'Copper and Copper', when: 'Rodeo · Oct 2026', head: 'Two Horses Named Copper Are Rodeo Horses of the Year', text: 'Hezaluckysonofagun, ridden by Jake Long, won for heeling in team roping. Oke Colours, ridden by Rylee George, won for breakaway roping. Both go by Copper.', links: [
+{ added: '2026-12-27', name: 'Copper and Copper', when: 'Rodeo · Oct 2026', head: 'Two Horses Named Copper Are Rodeo Horses of the Year', text: 'Hezaluckysonofagun, ridden by Jake Long, won for heeling in team roping. Oke Colours, ridden by Rylee George, won for breakaway roping. Both go by Copper.', links: [
 ['AQHA, heel horse', 'https://www.aqha.com/-/2026-nutrena-heel-horse-of-the-year-presented-by-aqha', "Meet Jake Long's Copper"],
 ['AQHA, breakaway horse', 'https://www.aqha.com/-/2026-nutrena-breakaway-roping-horse-of-the-year-presented-by-aqha', "Meet Rylee George's Copper"],
 ['WPRA', 'https://wpra.com/2026-nutrena-horse-of-the-year-presented-by-aqha/', 'The October announcement']] },
@@ -1661,11 +1658,11 @@ const TALK = [
 { world: true, added: '2026-12-28', name: 'Peligrosita Eagle', when: 'Mexico · Oct 2026', head: 'Peligrosita Eagle Wins Two Futurities in Mexico City', text: 'The filly won the Futurity Subasta Selecta by half a length in August, then the Futurity Desafío Crianza Mexicana by a head in October, StallioneSearch reports.', links: [
 ['StallioneSearch, August', 'https://www.stallionesearch.com/racing-news/peligrosita-eagle-reigns-supreme-in-the-subasta-selecta-futurity-rg2', 'The August win'],
 ['StallioneSearch, October', 'https://www.stallionesearch.com/racing-news/peligrosita-eagle-rallies-to-win-futurity-desafio-crianza-mexicana-in-photo-finish', 'The photo finish']] },
-{ past: true, beyond: true, name: 'Thoroughbreds', when: 'Oct 2026', head: 'Fewer Thoroughbred Foals Are Expected in 2027', text: 'The Jockey Club projects 16,500 foals in North America, about 500 fewer than in 2026.', links: [
+{ beyond: true, name: 'Thoroughbreds', when: 'Oct 2026', head: 'Fewer Thoroughbred Foals Are Expected in 2027', text: 'The Jockey Club projects 16,500 foals in North America, about 500 fewer than in 2026.', links: [
 ['Thoroughbred Daily News', 'https://www.thoroughbreddailynews.com/foal-crop-drops-again-sierra-leone-is-most-active-sire', 'The report and the busiest sires'],
 ['Racing Post', 'https://www.racingpost.com/bloodstock/bloodstock-news/international/north-american-foal-crop-forecast-to-fall-to-16500-by-2027-as-mares-covered-drop-30-per-cent-in-11-years-a5nho7X8uxla/', 'The 11-year trend'],
 ['The Racing Biz', 'https://www.theracingbiz.com/2026/10/13/jockey-club-projects-smaller-27-foal-crop/', 'The numbers in short']], topic: 'Thoroughbred' },
-{ past: true, name: 'AQHA rules', when: 'Mar 2026', head: 'AQHA Drops Its Two-Year Rule on Frozen Semen and Embryos', text: 'Breeders had two years to use them after a horse died. The rule covered horses born in 2015 or later. Members voted 259 to 143 to end it.', links: [
+{ name: 'AQHA rules', when: 'Mar 2026', head: 'AQHA Drops Its Two-Year Rule on Frozen Semen and Embryos', text: 'Breeders had two years to use them after a horse died. The rule covered horses born in 2015 or later. Members voted 259 to 143 to end it.', links: [
 ['Solo Select Horses', 'https://www.soloselecthorses.com/news/aqha-2-year-rule-is-removed', 'The vote count'],
 ['Sports Illustrated', 'https://www.si.com/fannation/rodeo/news/aqha-rescinds-controversial-two-year-rule-2026-convention-las-vegas', 'Arguments on both sides'],
 ['Horse Nation', 'https://www.horsenation.com/2026/03/17/aqha-drops-the-two-year-rule-reshaping-the-future-of-quarter-horse-breeding/', 'What the rule said'],
@@ -1675,14 +1672,14 @@ const NEWS = [
 { title: 'Competitive riding', items: [
 { updated: '2026-12-27', when: 'Dec 2026 · Cutting', num: ['226', "Harleyy Quinnn's winning score at the NCHA Open Futurity"], name: 'Harleyy Quinnn', head: "Harleyy Quinnn Wins the NCHA Open Futurity", text: 'The red roan filly scored 226, ridden by Michael Cooper. Her sire is Stevie Rey Von. She is registered with the American Paint Horse Association as RVR Harleyy Quinnn.', source: 'Western Bloodstock', url: 'https://westernbloodstock.com/western-bloodstock-sale-graduates-sweep-the-2026-ncha-open-futurity-claiming-100000-in-sale-incentive-payouts/', page: 'https://quarterish.com/2026-ncha-futurity-results' },
 { updated: '2026-12-27', when: 'Dec 2026 · Reining', num: ['$350,000', "RM Cowboy Gunnachic's prize at the NRHA Futurity"], name: 'RM Cowboy Gunnachic', head: "RM Cowboy Gunnachic Wins $350,000 at the NRHA Futurity", text: 'The win came in the top open class, with Luca Fappani riding. They scored 227½, the high score of the finals, Reining Wire reports. The sire is Gunnatrashya.', source: 'NRHA Futurity', url: 'https://nrhafuturity.com/a-championship-written-in-the-bloodlines-luca-fappani-and-rm-cowboy-gunnachic-win-nrha-level-4-open-futurity/' },
-{ past: true, when: 'Nov 2026 · AQHA World Show', num: ['3 in a row', "Romeo's Superhorse titles at the AQHA World Show"], name: 'Sumac Gunnabeflashy (Romeo)', head: "Romeo Is Superhorse for the Third Year in a Row", text: 'Superhorse is the title for the open horse with the most points at the show. Romeo, registered as Sumac Gunnabeflashy, is the first to win it three years running. Bud Lyon was the rider. The sire is Gunnatrashya too.', source: 'Equine Chronicle', url: 'https://www.equinechronicle.com/2026-aqha-superhorse/' },
-{ past: true, when: 'Spring 2026 · Barrel racing', name: 'HP Valentino', head: "Highpoint's HP Valentino Wins a Ruby Buckle Futurity Round", text: 'Cheyenne Wimberley rode the 5-year-old to a time of 16.861 seconds in Oklahoma, worth $8,000 to owner Highpoint Performance Horses. The sire is Winners Version.', source: 'BarrelRacing.com', url: 'https://barrelracing.com/news/wimberley-and-hp-valentino-win-ruby-futurity-round-2/' }
+{ when: 'Nov 2026 · AQHA World Show', num: ['3 in a row', "Romeo's Superhorse titles at the AQHA World Show"], name: 'Sumac Gunnabeflashy (Romeo)', head: "Romeo Is Superhorse for the Third Year in a Row", text: 'Superhorse is the title for the open horse with the most points at the show. Romeo, registered as Sumac Gunnabeflashy, is the first to win it three years running. Bud Lyon was the rider. The sire is Gunnatrashya too.', source: 'Equine Chronicle', url: 'https://www.equinechronicle.com/2026-aqha-superhorse/' },
+{ when: 'Spring 2026 · Barrel racing', name: 'HP Valentino', head: "Highpoint's HP Valentino Wins a Ruby Buckle Futurity Round", text: 'Cheyenne Wimberley rode the 5-year-old to a time of 16.861 seconds in Oklahoma, worth $8,000 to owner Highpoint Performance Horses. The sire is Winners Version.', source: 'BarrelRacing.com', url: 'https://barrelracing.com/news/wimberley-and-hp-valentino-win-ruby-futurity-round-2/' }
 ] },
 { title: 'Top studs', items: [
 { when: 'Jul to Sep 2026', num: ['$228,593', "Won by Good Better Best's foals from July to September"], name: 'Good Better Best', head: "Good Better Best's Foals Win the Most in Hunter Under Saddle", text: 'They won $228,593 from July to September, the most of any sire. He is the sire of the foal Ariel is carrying.', source: 'StallionCompare', url: 'https://stallioncompare.com/article/q3-2026-leading-sires' },
 { when: '2026 season', name: 'Heart Stoppin', head: "Heart Stoppin Is the 2026 Super Sire of the Year", text: 'The title comes from Super Sires, a show program.', source: 'Super Sires', url: 'https://supersires.org/stallion-service-sale/' },
-{ past: true, when: 'Nov 2026 · AQHA World Show', name: 'First Thingz First (Denver)', head: "Katie Van Slyke and Denver Win at the AQHA World Show", text: 'She showed First Thingz First, her own stallion, to a win in Level 3 Amateur Performance Halter Stallions. He also won the Level 3 Open class, shown by Adam Wainscott. He is the sire of three foals on Foal Watch.', source: 'GoHorseShow', url: 'https://gohorseshow.com/2026/11/2026-aqha-world-championship-show-daily-video-recaps-day-16/' },
-{ past: true, when: 'Aug 2026 · Fastrack online sale', name: 'One Valiant Hero', head: "Highpoint Performance Horses Buys One Valiant Hero for $74,000", text: 'The 15-year-old racing sire brought the top price of the sale. Highpoint is also where Katie Van Slyke\'s stallions stand.', source: 'Stallion eSearch', url: 'https://www.stallionesearch.com/sales-news/one-valiant-hero-tops-usd423-000-fastrack-august-mixed-online-sale' }
+{ when: 'Nov 2026 · AQHA World Show', name: 'First Thingz First (Denver)', head: "Katie Van Slyke and Denver Win at the AQHA World Show", text: 'She showed First Thingz First, her own stallion, to a win in Level 3 Amateur Performance Halter Stallions. He also won the Level 3 Open class, shown by Adam Wainscott. He is the sire of three foals on Foal Watch.', source: 'GoHorseShow', url: 'https://gohorseshow.com/2026/11/2026-aqha-world-championship-show-daily-video-recaps-day-16/' },
+{ when: 'Aug 2026 · Fastrack online sale', name: 'One Valiant Hero', head: "Highpoint Performance Horses Buys One Valiant Hero for $74,000", text: 'The 15-year-old racing sire brought the top price of the sale. Highpoint is also where Katie Van Slyke\'s stallions stand.', source: 'Stallion eSearch', url: 'https://www.stallionesearch.com/sales-news/one-valiant-hero-tops-usd423-000-fastrack-august-mixed-online-sale' }
 ] },
 { title: 'Top foals and young horses', items: [
 { when: 'Dec 2026 · NCHA Futurity Sales', name: 'Third Quarter', head: "Third Quarter Sells for $2.1 Million", text: 'The sale company calls the price for this 2-year-old red roan mare an industry record. Her sire is Third Edge.', source: 'Western Bloodstock', url: 'https://westernbloodstock.com/day-1-reports-2-1-million-dollar-sale/' },
@@ -1828,13 +1825,7 @@ const stable = { onMine: !onShared, onShared, mine: openStable('mine'), shared: 
 title: onShared ? 'Shared selections' : 'My fantasy foal selections',
 intro: onShared ? 'To join: star up to five foals, then save your stable with a nickname and your state.' : 'Star up to five foals, then save your stable with a made-up nickname and your state.' };
 // The ranch chooser sits under the list, so a choice opens the ranch and scrolls up to it once it has unfolded.
-// Stories marked `past` live on the 2026 news page (quarterish-pages/news-of-2026.body.html). Old links and search results lead there.
-const storyId = (t) => 'q-story-' + slug(t.head);
-const PAST = new Set([...TALK, ...NEWS.flatMap((g) => g.items)].filter((t) => t.past).map(storyId));
-const pastUrl = (id) => (pageNow === 'quarterish' ? './' : 'https://quarterish.com/') + 'news-of-2026#' + id;
-if (pageNow === 'quarterish' && PAST.has(location.hash.slice(1))) location.replace(pastUrl(location.hash.slice(1)));
 const goTo = (id, change) => {
-if (PAST.has(id)) { location.href = pastUrl(id); return; }
 clearTimeout(this.menuTimer);
 if (crosses(id)) { location.href = hrefOf(id); return; }
 const moved = turnTo(pageOf(id));
@@ -2201,19 +2192,19 @@ moreStables: barnRows.length > shownStables, showMore: () => this.setState({ sho
 const recent = (iso) => !!iso && daysTo(iso) >= -1;
 const freshOf = (t) => ({ fresh: recent(t.added) ? 'New' : recent(t.updated) ? 'Updated' : '', mark: recent(t.added) ? 'qmark' : '' });
 const told = TALK.map((t) => ({ ...t, ...freshOf(t), label: 'Coverage of ' + t.head, anchor: 'q-story-' + slug(t.head), ours: '', go: undefined, ...ourLink(t), links: t.links.map(([source, url, adds]) => ({ source, url, adds })), talk: TALK_KINDS.filter((what) => (t.talk || {})[what]).map((what) => ({ what, items: t.talk[what].map(([name, url], i, all) => ({ name, url, after: i < all.length - 1 ? ', ' : '' })) })) }));
-const horseNews = told.filter((t) => !t.beyond && !t.world && !t.past);
+const horseNews = told.filter((t) => !t.beyond && !t.world);
 const lead = horseNews.find((t) => t.lead) || horseNews[0];
 // About half the other stories sit beside the top story, so the two columns end near each other.
 const half = Math.max(2, Math.floor((horseNews.length - 1) / 2));
 // Newest first, by the month at the end of each story's date line.
 const monthOf = (t) => Date.parse('1 ' + t.when.split(' · ').pop()) || 0;
-const others = horseNews.filter((t) => t !== lead).sort((a, b) => !!b.mark - !!a.mark || monthOf(b) - monthOf(a));
+const others = horseNews.filter((t) => t !== lead).sort((a, b) => monthOf(b) - monthOf(a));
 const quarterish = {
 banner: { src: './quarterish-banner.jpg?v=2', at: '100% 50%', alt: 'Dark brown horses in a misty golden field under a soft blue sky', say: 'Horses in the mist.', by: 'Joseph Daniel', url: 'https://unsplash.com/photos/three-people-riding-horses-on-brown-field-during-daytime-7FprFl6VIu8' },
-lead, side: others.slice(0, half), under: others.slice(half), beyond: told.filter((t) => t.beyond && !t.past).sort((a, b) => !!b.mark - !!a.mark), world: told.filter((t) => t.world), anyWorld: told.some((t) => t.world),
+lead, side: others.slice(0, half), under: others.slice(half), beyond: told.filter((t) => t.beyond), world: told.filter((t) => t.world), anyWorld: told.some((t) => t.world),
 nums: NEWS.flatMap((g) => g.items).filter((n) => n.num).slice(0, 4).map((n, i) => ({ big: n.num[0], what: n.num[1], url: n.url, bg: ['#F2CC72', '#D5E0D0', '#F1D3BB', '#E3DCEB'][i] })),
-groups: NEWS.map((g) => ({ title: g.title, anchor: 'q-' + slug(g.title), chosen: st.at === 'q-' + slug(g.title) ? 'chosen' : '', items: g.items.filter((n) => !n.past && !TALK.some((t) => n.name.includes(t.name))).map((n) => ({ ...n, ...freshOf(n), label: n.source + ' on ' + n.name, page: n.page || '' })) })).filter((g) => g.items.length),
-ranches: updates.filter((u, i) => !UPDATES[i].site && !UPDATES[i].past).slice(0, 6),
+groups: NEWS.map((g) => ({ title: g.title, anchor: 'q-' + slug(g.title), chosen: st.at === 'q-' + slug(g.title) ? 'chosen' : '', items: g.items.filter((n) => !TALK.some((t) => n.name.includes(t.name))).map((n) => ({ ...n, ...freshOf(n), label: n.source + ' on ' + n.name, page: n.page || '' })) })).filter((g) => g.items.length),
+ranches: updates.filter((u, i) => !UPDATES[i].site).slice(0, 6),
 league: 'Pick five foals due in 2027 and build your own fantasy stable. ' + plural(waiting.length, 'foal') + ' on the way' + (nextDue ? ', the first around ' + new Date(nextDue + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : '') + '. It’s new and still growing, so you’d be one of the first to play.'
 };
 // The width button, on wide windows only. The choice stays in this browser.
@@ -2282,14 +2273,14 @@ let seekGroups = [], close = false;
 if (seekOpen && wanted.length) {
 const longDate = (iso) => iso ? new Date(iso + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
 const clip = (t) => t.length > 110 ? t.slice(0, 110).replace(/\s+\S*$/, '') + '...' : t;
-NEWS.forEach((g) => g.items.forEach((n) => fav('Horse news', n.name, ((t) => t ? (t.past ? storyId(t) : 'q-top') : n.past ? storyId(n) : 'q-' + slug(g.title))(TALK.find((t) => n.name.includes(t.name))))));
+NEWS.forEach((g) => g.items.forEach((n) => fav('Horse news', n.name, TALK.some((t) => n.name.includes(t.name)) ? 'q-top' : 'q-' + slug(g.title))));
 const saved = (group) => Object.values(favs).filter((f) => f.group === group);
 const newsBy = Object.fromEntries(NEWS.flatMap((g) => g.items.map((n) => [n.name, n])));
 const entries = [
 ['Ranches', people.map((n) => { const v = all.find((x) => x.ranch === n); return { title: n, sub: 'Breeder: ' + v.breeder + ' · ' + plural(foalCount(n), 'foal'), also: v.place, go: () => goTo('ranch-' + slug(n), { ...ranchView, opened: { ...opened, [n]: true } }) }; })],
 ['Foals', all.map((v, i) => { const f = FOALS[i]; return { title: v.fav.title, sub: [barnOf(f.dam), barnOf(f.sire)].filter(Boolean).join(' × ') + (barnOf(f.dam) || barnOf(f.sire) ? ' · ' : '') + v.fav.sub + ' · ' + (v.sub ? v.sub + ' · ' : '') + v.ranch, also: [v.barns, v.carrier, f.ds, f.dd, v.breeder, longDate(f.born || f.due)].join(' '), go: v.fav.go }; })],
 ['Sires', sires.map((x) => ({ title: x.name, sub: (barnOf(x.name) ? barnOf(x.name) + ' · ' : '') + x.label, also: [x.from, SIRES[x.name].ss, SIRES[x.name].sd, x.stands, x.standsPlace, 'stud stallion'].join(' '), go: x.fav.go }))],
-['Horse news', saved('Horse news').map((f) => { const n = newsBy[f.title]; return { title: n.head, sub: n.when, also: n.name + ' ' + n.text + ' ' + n.source, go: n.past ? () => goTo(storyId(TALK.find((t) => n.name.includes(t.name)) || n)) : f.go }; })],
+['Horse news', saved('Horse news').map((f) => { const n = newsBy[f.title]; return { title: n.head, sub: n.when, also: n.name + ' ' + n.text + ' ' + n.source, go: f.go }; })],
 ['Around the horse world', TALK.map((t) => ({ title: t.head, sub: t.name + ' · ' + t.when, also: t.text + ' ' + t.links.map((k) => k[0] + ' ' + k[2]).join(' '), go: () => goTo('q-story-' + slug(t.head)) }))],
 ['Latest updates', updates.map((u) => ({ title: u.ranch + ', ' + u.day, sub: clip(u.text), also: u.text + ' ' + u.breeder, go: u.fav.go }))],
 ['Foals of the future', saved('Stud news').map((f) => ({ title: f.title, sub: 'Frozen embryos, not yet carried', also: f.title.split(' × ').map(barnOf).join(' ') + ' embryo Katie Van Slyke Running Springs', go: f.go }))],
