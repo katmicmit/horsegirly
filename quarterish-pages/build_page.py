@@ -23,6 +23,7 @@ fix = lambda h: h.replace('href="#', f'href="{base}#').replace('href="./"', f'hr
 styles = '\n'.join(re.findall(r'<style[^>]*>.*?</style>', head, re.S))
 fonts = re.search(r'<link rel="stylesheet" href="https://fonts[^>]*>', head)[0]
 menu = re.search(r'<script id="q-menu">.*?</script>', head, re.S)[0]
+links = re.search(r'<script src="\./links\.js[^>]*></script>', head)[0]
 gsa = re.search(r"<script>if\(navigator\.userAgent.*?</script>", head)[0]
 data = json.dumps({'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebPage', '@id': SITE + path, 'url': SITE + path, 'name': title.split(' | ')[0], 'description': about, 'isPartOf': {'@id': SITE + '#site'}, 'publisher': {'@id': SITE + '#org'}, 'dateModified': datetime.date.today().isoformat()},
@@ -40,7 +41,7 @@ live = f'''<meta name="description" content="{about}">
 <meta property="og:image" content="{SITE}preview-quarterish.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{data}</script>
-<script src="./links.js" defer></script>
+{links}
 {gsa}'''
 prev = '<meta name="claude:search" content="Private draft of a Quarterish results page for the 2026 NCHA Futurity: champions table, short summaries and source links.">'
 strip = '<p style="margin:0;padding:4px 16px;background:#2F5661;color:#fff;font:12px/1.4 system-ui,sans-serif;text-align:center">Private draft. Not on the website.</p>' if draft else ''
