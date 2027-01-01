@@ -53,9 +53,9 @@
 
   // ---- the border ----
   var sky, stars = [], dirty = true, size = '', lastDraw = 0, clock = 0;
-  function scatter(w, h, holes) {
+  function scatter(w, h, holes, over) { // over: how far outside the section the side stars sit, when they play over the page margins (Quarterish)
     var seed = 2027, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    var phone = w < 640, out = [], corner = phone ? 15 : 19;
+    var phone = w < 640, out = [], corner = over ? Math.min(19, over) : phone ? 15 : 19;
     function add(x, y, r, room, big) {
       var c = rnd(), color = c < .64 ? GOLD[Math.floor(rnd() * 3)] : c < .86 ? SLATE : PALE, k = rnd();
       var kind = big || r > 10 ? (big || k < .5 ? 'atom' : k < .75 ? 'eight' : 'four') : r > 5 ? (k < .4 ? 'four' : k < .7 ? 'eight' : k < .85 ? 'six' : 'atom') : r > 2.6 ? 'four' : 'dot';
@@ -77,7 +77,8 @@
         if (s[1] < 7 && half > 12) { var t = 1.3 + rnd() * 2.2; put(along + rnd() * 6 - 3, off > 0 ? off - s[1] - t - 4 - rnd() * 4 : off + s[1] + t + 4 + rnd() * 4, t, half - 6); }
       });
     }
-    var hx = phone ? 15 : 19, hy = phone ? 9 : 19, shift = phone ? -3 : 0;
+    var hx = phone ? 15 : 19, hy = phone ? 9 : 19, shift = phone && !over ? -3 : 0;
+    if (over) { hx = 13; hy = Math.min(19, over - 1); }
     side(w, hx, function (a, o, r, m) { add(a, o, r, m); });
     side(w, hx, function (a, o, r, m) { add(a, h + o, r, m); });
     side(h, hy, function (a, o, r, m) { add(shift + o, a, r, m); });
@@ -95,17 +96,17 @@
     var box = sky.getBoundingClientRect();
     if (!box.width || ((box.bottom < 0 || box.top > innerHeight) && !dirty)) { lastDraw = now; return; }
     if (!bye && box.top < innerHeight - 60) curtain();
-    var g = sky.getContext('2d'), d = Math.min(2, window.devicePixelRatio || 1), is = sky.offsetWidth + 'x' + sky.offsetHeight;
+    var wide = sky.parentNode.id === 'q-2026', ix = wide ? -sky.offsetLeft / 2 : 20, g = sky.getContext('2d'), d = Math.min(2, window.devicePixelRatio || 1), is = sky.offsetWidth + 'x' + sky.offsetHeight;
     if (dirty || is !== size) {
       size = is; dirty = false; sky.width = box.width * d; sky.height = box.height * d;
       var holes = [];
-      sky.parentNode.querySelectorAll('.nydrink, .nygreet').forEach(function (e) { var b = e.getBoundingClientRect(); if (b.width) holes.push([b.left - box.left - 28, b.top - box.top - 24, b.right - box.left - 12, b.bottom - box.top - 16]); });
+      sky.parentNode.querySelectorAll('.nydrink, .nygreet').forEach(function (e) { var b = e.getBoundingClientRect(); if (b.width) holes.push([b.left - box.left - ix - 8, b.top - box.top - 24, b.right - box.left - ix + 8, b.bottom - box.top - 16]); });
       var s = document.querySelector('#dc-root .qfind .seekin'), b = s && s.getBoundingClientRect();
-      if (b && b.width) holes.push([b.left - box.left - 23, b.top - box.top - 23, b.right - box.left - 17, b.bottom - box.top - 17]);
-      stars = scatter(box.width - 40, box.height - 40, holes);
+      if (b && b.width) holes.push([b.left - box.left - ix - 3, b.top - box.top - 23, b.right - box.left - ix + 3, b.bottom - box.top - 17]);
+      stars = scatter(box.width - 2 * ix, box.height - 40, holes, wide ? ix : 0);
     }
     clock += Math.min(.1, (now - lastDraw) / 1000) * [0, 1, 1.75, 2.6][level]; lastDraw = now;
-    g.setTransform(d, 0, 0, d, 20 * d, 20 * d); g.clearRect(-20, -20, box.width, box.height);
+    g.setTransform(d, 0, 0, d, ix * d, 20 * d); g.clearRect(-ix, -20, box.width, box.height);
     var depth = [0, .3, .45, .6][level], every = [1, 5.2, 4.6, 4][level];
     stars.forEach(function (s) {
       var k = 1, turn = s.tilt, flash = 0;
