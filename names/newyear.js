@@ -4,6 +4,17 @@
   var start = window.NY_AT || Date.UTC(2027, 0, 1, 5), end = start + 864e5, root = document.documentElement, due = false, timer, party = 0;
   var GOLD = ['#E3B23C', '#D9A531', '#C98F1F'], SLATE = '#2F5661', PALE = '#8FB3BA';
   function keep(k, v) { try { if (v !== undefined) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch (e) { return null; } }
+  // The show plays once a visit: SHOW seconds after the stars first come into view, everything fades so people can read. Tapping the button gives it a fresh SHOW seconds.
+  // Later pages in the same visit open without it, in their everyday spacing.
+  var SHOW = 10, over = !!keep('ny-seen'), bye;
+  if (over) { root.setAttribute('data-nyoff', ''); return; }
+  function curtain() {
+    clearTimeout(bye);
+    bye = setTimeout(function () {
+      keep('ny-seen', '1'); over = true; root.setAttribute('data-nyfade', '');
+      document.querySelectorAll('.nyconfetti').forEach(function (c) { c.remove(); });
+    }, SHOW * 1000);
+  }
   // 0 Designated Driver (still), 1 First Drink, 2 Second Drink, 3 Midnight Toast.
   var drink = keep('ny-drink');
   drink = /^[0-3]$/.test(drink) ? +drink : window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
@@ -11,7 +22,7 @@
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.nydrink')) return;
     root.setAttribute('data-drink', drink = (drink + 1) % 4);
-    keep('ny-drink', drink); party = 0; dirty = true;
+    keep('ny-drink', drink); party = 0; dirty = true; curtain();
     if (drink === 3) fireworks();
     if (drink === 0) document.querySelectorAll('.nyconfetti').forEach(function (c) { c.remove(); });
   });
@@ -75,13 +86,15 @@
     return out;
   }
   function paint(now) {
+    if (over) return setTimeout(function () { sky = null; stars = []; }, 2000);
     requestAnimationFrame(paint);
     if (!sky || !sky.isConnected) { sky = document.querySelector('.nystars'); dirty = true; if (!sky) return; }
     if (document.hidden || now - lastDraw < 30) return;
     var level = drink && now < party ? 3 : drink;
-    if (!level && !dirty && sky.offsetWidth + 'x' + sky.offsetHeight === size) return;
+    if (!level && bye && !dirty && sky.offsetWidth + 'x' + sky.offsetHeight === size) return;
     var box = sky.getBoundingClientRect();
     if (!box.width || ((box.bottom < 0 || box.top > innerHeight) && !dirty)) { lastDraw = now; return; }
+    if (!bye && box.top < innerHeight - 60) curtain();
     var g = sky.getContext('2d'), d = Math.min(2, window.devicePixelRatio || 1), is = sky.offsetWidth + 'x' + sky.offsetHeight;
     if (dirty || is !== size) {
       size = is; dirty = false; sky.width = box.width * d; sky.height = box.height * d;
@@ -120,6 +133,7 @@
   // ---- midnight ----
   function check() {
     clearTimeout(timer);
+    if (over) return;
     var now = Date.now(), on = now >= start && now < end;
     if (on !== root.hasAttribute('data-ny')) { root.toggleAttribute('data-ny', on); dirty = true; }
     if (on && !keep('ny27')) { keep('ny27', '1'); due = true; }
@@ -127,6 +141,7 @@
     if (now < end) timer = setTimeout(check, Math.min(20000, Math.max(50, (now < start ? start : end) - now)));
   }
   function fireworks() {
+    if (over) return;
     if (document.querySelector('.nyconfetti')) return;
     var c = document.createElement('canvas'), g = c.getContext('2d'), w = innerWidth, h = innerHeight, d = Math.min(2, window.devicePixelRatio || 1), bits = [], began, last, phone = w < 640;
     var colors = GOLD.concat([SLATE, PALE, '#F2CC72', '#FFC928']);
