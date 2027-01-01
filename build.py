@@ -55,7 +55,7 @@ def katies(base):
     page = open('names/katies-horses.html', encoding='utf8').read()
     for at, name, barn, text in re.findall(r'<li id="([^"]+)"><details><summary><h3>(.*?)</h3>(?: <span>(.*?)</span>)?</summary><p>(.*?)</p>', page):
         rows.append([say(name), say(barn), say(text).replace('Barn name not confirmed. ', '').split('. ')[0].rstrip('.'), base + 'katie-van-slyke-horses#' + at])
-    assert len(rows) == page.count('<summary>')
+    assert len(rows) == page.count('<summary><h3>')
     seen = {r[0] for r in rows}
     for at, row in re.findall(r'<li id="([^"]+)">(<div class="n".*?)</li>', page, re.S):
         c = {k: say(v).replace('not found', '') for k, v in re.findall(r'<div class="(\w)"[^>]*>(.*?)</div>', row, re.S)}
