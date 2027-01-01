@@ -1,7 +1,7 @@
 """Builds index.html (the homepage), sires.html, stables.html, quarterish.html (served at /sires, /stables and /quarterish) and sitemap.xml from the design file: python3 build.py path/to/ArrivalsBoard.dc.html
 With a second folder, python3 build.py design.dc.html ../quarterish, Quarterish becomes its own website there, at quarterish.com, and quarterish.html here only forwards to it.
 Then run: node prerender.cjs in each folder, which adds a plain copy of each page for search engines."""
-import os, datetime, json, re, sys
+import html, os, datetime, json, re, sys
 
 SITE, NEWS = 'https://horsegirly.com/', 'https://quarterish.com/'
 SPLIT = sys.argv[2] if len(sys.argv) > 2 else ''
@@ -49,6 +49,21 @@ PAGES = [
      "league and ranch news, with a link to every source"),
 ]
 
+# Katie's horses for the search box on both sites: registered name, barn name, facts, address. Foals in the list by year join when the main list doesn't have them.
+def katies(base):
+    say, rows, seen = (lambda t: html.unescape(re.sub(r'<[^>]+>', '', t)).strip()), [], set()
+    page = open('names/katies-horses.html', encoding='utf8').read()
+    for at, name, barn, text in re.findall(r'<li id="([^"]+)"><details><summary><h3>(.*?)</h3>(?: <span>(.*?)</span>)?</summary><p>(.*?)</p>', page):
+        rows.append([say(name), say(barn), say(text).replace('Barn name not confirmed. ', '').split('. ')[0].rstrip('.'), base + 'katie-van-slyke-horses#' + at])
+    assert len(rows) == page.count('<summary>')
+    seen = {r[0] for r in rows}
+    for at, row in re.findall(r'<li id="([^"]+)">(<div class="n".*?)</li>', page, re.S):
+        c = {k: say(v).replace('not found', '') for k, v in re.findall(r'<div class="(\w)"[^>]*>(.*?)</div>', row, re.S)}
+        if c['n'] not in seen:
+            facts = c['k'] + (f", by {c['s']}" if c['s'] else '') + (f" out of {c['d']}" if c['d'] else '')
+            rows.append([c['n'] or c['b'], c['b'] if c['n'] else '', facts, base + 'katie-van-slyke-horses#' + at])
+    return 'const KATIES = ' + json.dumps(rows, ensure_ascii=False) + ';'
+
 def swap(pattern, new):
     global s
     s, n = re.subn(pattern, lambda m: new, s, count=1)
@@ -57,9 +72,7 @@ def swap(pattern, new):
 for name, file, path, short, about in PAGES:
     s = source
     own = SPLIT and name == 'quarterish'  # Quarterish on its own website
-    if SPLIT and not own:  # Quarterish's signed About section stays out of HorseGirly's code
-        s, n = re.subn(r'<section id="q-about".*?</section>', '', s, flags=re.S)
-        assert n == 1
+    swap(r'const KATIES = \[\];', katies(SITE if own else './'))
     v = '?v=5' if own else ''
     home, brand = (NEWS, 'Quarterish') if own else (SITE, 'HorseGirly')
     if own:
