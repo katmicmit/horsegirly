@@ -1,19 +1,24 @@
 {
-  "broken": [],
+  "broken": [
+    "https://supersires.org/stallion-service-sale/",
+    "https://supersires.org/stallion/outlaw-enterprise/",
+    "https://www.suncircuit.com/",
+    "https://supersires.org/foals/rs-wanted-n-dallas/"
+  ],
   "unsafe": [],
   "down": {
-    "https://supersires.org/stallion-service-sale/": 1,
-    "https://supersires.org/stallion/outlaw-enterprise/": 1,
-    "https://www.suncircuit.com/": 1,
-    "https://supersires.org/foals/rs-wanted-n-dallas/": 1
+    "https://supersires.org/stallion-service-sale/": 2,
+    "https://supersires.org/stallion/outlaw-enterprise/": 2,
+    "https://www.suncircuit.com/": 2,
+    "https://supersires.org/foals/rs-wanted-n-dallas/": 2
   },
   "safety": {
-    "on": "2027-01-01",
+    "on": "2027-01-02",
     "services": {
       "Quad9": "working",
       "Cloudflare": "working"
     },
-    "sites": 79,
+    "sites": 81,
     "flagged": {},
     "notChecked": []
   },
